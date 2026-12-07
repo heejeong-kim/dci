@@ -710,14 +710,14 @@
 .hero-track a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 .hero-track .is-soon { cursor: default; }
 
-/* 모든 교시 표지의 세로 크기 통일: 목표 문장 수 차이를 공통 최소 높이로 흡수 */
-.lesson-page .hero-main, .lesson-page .hero-goals { min-height: 220px; }
+/* 모든 교시 표지의 세로 크기 통일: 학습 목표는 최대 4개, 목표 개수 차이와 태그 줄을 공통 최소 높이로 흡수 */
+.lesson-page .hero-main, .lesson-page .hero-goals { box-sizing: border-box; min-height: 300px; }
 @media (max-width: 1200px) {
-  .lesson-page .hero-main { min-height: 220px; }
-  .lesson-page .hero-goals { min-height: 300px; }
+  .lesson-page .hero-main { min-height: 340px; }
+  .lesson-page .hero-goals { min-height: 340px; }
 }
 @media (max-width: 600px) {
-  .lesson-page .hero-main { min-height: 270px; }
+  .lesson-page .hero-main { min-height: 400px; }
   .lesson-page .hero-goals { min-height: 400px; }
 }
 
@@ -904,6 +904,7 @@
 /* 2교시: 기본·심화 배지, 단축키, 함께 만들기 */
 .lesson-page .lv { display: inline-block; margin-left: 6px; padding: 3px 9px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 11.5px; font-weight: 700; vertical-align: 2px; }
 .lesson-page .lv.lv-adv { background: var(--accent); }
+.lesson-page .lv.lv-must { background: #b3261e; }
 .lesson-page kbd { padding: 1px 6px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; background: #fff; font: 600 12.5px/1.4 var(--f-head); color: var(--ink); }
 .lesson-page .sub-title .opt { margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--warm); color: var(--muted); font-size: 12px; font-weight: 700; vertical-align: 3px; }
 .lesson-page .build-target { max-width: 760px; }
@@ -1245,6 +1246,7 @@
 .lesson-page .lesson-body > .block > .block-step.bs-together { border-color: #cfe0c8; background: #eef5ea; color: #3f6b36; }
 .lesson-page .lesson-body > .block > .block-step.bs-solo { border-color: #ecd9a8; background: #fbf3dc; color: #8a5a10; }
 .lesson-page .lesson-body > .block > .block-step.bs-ref { border-color: #c7dfdc; background: #e8f3f1; color: #28645f; }
+.lesson-page .lesson-body > .block > .block-step.bs-adv { border-color: #cdd3e6; background: #eceff8; color: #3a4a86; }
 .lesson-page .lesson-body > .block > .block-step.bs-wrap { border-color: #dcd5cc; background: #f2efea; color: #5f5b56; }
 /* 답변 예시 토글: AI가 돌려준 결과(세이지 그린, 프롬프트 참고 토글과 구분) */
 .lesson-page details.answer-example { margin-top: 12px; padding: 14px 18px; border: 1px solid #cdd8c9; border-left: 4px solid #6f8668; border-radius: 12px; background: #f4f7f2; }
@@ -1722,10 +1724,23 @@
 .lesson-page .pc-flow .dl-sample { align-self: flex-start; margin-top: auto; }
 
 /* 4교시 2.3 API 블록: 2.2와 같은 시작점·들여쓰기를 두고 배경색만 다르게 */
-.lesson-page .lesson-body > .block > .sub-title ~ .api-block, .lesson-page .lesson-body > .block > .demo-block ~ .api-block { margin: 18px -22px 28px; margin-left: -22px !important; padding: 6px 22px 10px; border-radius: 16px; background: #eaf1f8; }
+.lesson-page .lesson-body > .block > h2 ~ .api-block, .lesson-page .lesson-body > .block > .sub-title ~ .api-block, .lesson-page .lesson-body > .block > .demo-block ~ .api-block { margin: 18px -22px 28px; margin-left: -22px !important; padding: 6px 22px 10px; border-radius: 16px; background: #eaf1f8; }
 .lesson-page .api-block > .sub-title { margin-top: 12px !important; }
 .lesson-page .api-block > :not(.sub-title):not(script) { margin-left: 44px; }
 @media (max-width: 760px) {
-  .lesson-page .lesson-body > .block > .sub-title ~ .api-block, .lesson-page .lesson-body > .block > .demo-block ~ .api-block { margin-left: -14px !important; margin-right: -14px; padding-left: 14px; padding-right: 14px; }
+  .lesson-page .lesson-body > .block > h2 ~ .api-block, .lesson-page .lesson-body > .block > .sub-title ~ .api-block, .lesson-page .lesson-body > .block > .demo-block ~ .api-block { margin-left: -14px !important; margin-right: -14px; padding-left: 14px; padding-right: 14px; }
   .lesson-page .api-block > :not(.sub-title):not(script) { margin-left: 0; }
 }
+.lesson-page .shot-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; margin-top: 14px; }
+.lesson-page .shot-row > figure.shot { flex: 1 1 280px; max-width: 420px; margin: 0; }
+.lesson-page .shot-row > figure.shot img { display: block; width: 100%; height: auto; }
+
+/* 히어로: 이 교시에서 배우는 것 태그 */
+/* 학습 목표 박스 아래 끝선에 맞춰 왼쪽 열 맨 아래에 붙임 */
+.lesson-hero .hero-main { align-self: stretch; display: flex; flex-direction: column; }
+.hero-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 8px; margin-top: auto; padding-top: 26px; max-width: 640px; }
+.hero-tags-label { flex: 0 0 100%; font: 700 12.5px/1 var(--f-head); color: #8a837b; letter-spacing: .02em; }
+.hero-tags ul { display: contents; margin: 0; padding: 0; list-style: none; }
+.hero-tags li { display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border-radius: 999px; background: rgba(201,130,105,.14); color: var(--accent-dark, #a9654e); font: 700 14px/1 var(--f-head); }
+.hero-tags li::before { content: "#"; margin-right: 4px; opacity: .6; }
+@media (max-width: 600px) { .hero-tags li { height: 30px; padding: 0 12px; font-size: 13px; } }
