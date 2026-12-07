@@ -1,1 +1,173 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f3">
+  <title>실무 중심 바이브코딩 교육 | 대전창조경제혁신센터</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/lesson.css">
+</head>
+<body>
+  <div class="page">
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="brand" href="index.html" aria-label="강의 메인으로">
+          <img src="https://ccei.creativekorea.or.kr/daejeon/resources/images/common/logo_daejeon.png" alt="대전창조경제혁신센터 로고">
+          <span class="nav-title">실무 중심 바이브코딩 교육</span>
+        </a>
+        <a class="nav-cta" href="#curriculum">강의교안 바로가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </header>
 
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-inner">
+          <div class="hero-content">
+            <div class="eyebrow">PRACTICAL VIBE CODING</div>
+            <h1 id="hero-title">현장의 아이디어를<br><span class="highlight">작동하는 결과물</span>로</h1>
+            <div class="facts" aria-label="교육 정보">
+              <span class="fact">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17"/></svg>
+                일시 · 12월 10일(목) · 09:00–18:00
+              </span>
+              <span class="fact">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                장소 · 대전창조경제혁신센터 라운지
+              </span>
+              <span class="fact">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6M23 11h-6"/></svg>
+                대상 · 임직원 약 30명
+              </span>
+              <span class="fact">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg>
+                AI 도구 · OpenAI Codex
+              </span>
+            </div>
+          </div>
+
+          <div class="visual">
+            <div class="hero-glow glow-a" aria-hidden="true"></div><div class="hero-glow glow-b" aria-hidden="true"></div>
+            <div class="visual-orbit" aria-hidden="true"><i class="orbit-node node-a"></i><i class="orbit-node node-b"></i></div>
+            <div class="word-cloud" role="list" aria-label="바이브코딩 전에 알아두면 좋은 IT 기본 말">
+              <span class="cloud-word c1" tabindex="0" style="--x:50%;--y:47%;--s:40px;--d:0.0s" data-tip="말로 지시하면 AI가 코드를 만들어 주는 개발 방식">바이브코딩<em>Vibe Coding</em></span>
+              <span class="cloud-word c2" tabindex="0" style="--x:25%;--y:21%;--s:26px;--d:-0.7s" data-tip="AI에게 주는 지시문. 공문처럼 목적·조건을 분명히">프롬프트<em>Prompt</em></span>
+              <span class="cloud-word c0" tabindex="0" style="--x:77%;--y:22%;--s:32px;--d:-1.4s" data-tip="프로그램끼리 정보를 주고받는 약속. 식당의 주문서">API</span>
+              <span class="cloud-word c3" tabindex="0" style="--x:52%;--y:10%;--s:18px;--d:-2.1s" data-tip="만든 서비스를 인터넷에 올려 URL로 공유하는 일">배포<em>Deploy</em></span>
+              <span class="cloud-word c3" tabindex="0" style="--x:12%;--y:44%;--s:23px;--d:-2.8s" data-tip="요청을 받아 처리하는 컴퓨터. 식당의 주방">서버<em>Server</em></span>
+              <span class="cloud-word c4" tabindex="0" style="--x:87%;--y:47%;--s:19px;--d:-3.5s" data-tip="사용자가 보고 누르는 화면. 식당의 홀">프론트엔드<em>Frontend</em></span>
+              <span class="cloud-word c3" tabindex="0" style="--x:50%;--y:67%;--s:21px;--d:-4.2s" data-tip="기관이 누구나 쓰도록 공개한 데이터">공공데이터<em>Open Data</em></span>
+              <span class="cloud-word c2" tabindex="0" style="--x:24%;--y:78%;--s:21px;--d:-4.9s" data-tip="정보를 표처럼 쌓아두는 저장소. 식당의 창고">데이터베이스<em>DB</em></span>
+              <span class="cloud-word c1" tabindex="0" style="--x:76%;--y:77%;--s:22px;--d:-5.6s" data-tip="공개된 API. 공공데이터포털이 대표적">OpenAPI</span>
+              <span class="cloud-word c5" tabindex="0" style="--x:7%;--y:30%;--s:16px;--d:-6.3s" data-tip="메뉴와 정보를 목적에 따라 나누고 묶는 설계">정보 구조<em>IA</em></span>
+              <span class="cloud-word c0" tabindex="0" style="--x:10%;--y:66%;--s:17px;--d:-7.0s" data-tip="오늘 실습에 쓰는 AI 코딩 도구">Codex</span>
+              <span class="cloud-word c5" tabindex="0" style="--x:93%;--y:30%;--s:16px;--d:-7.7s" data-tip="핵심 기능만 담아 먼저 만들어 보는 첫 버전">MVP<em>최소 기능 제품</em></span>
+              <span class="cloud-word c2" tabindex="0" style="--x:88%;--y:66%;--s:16px;--d:-8.4s" data-tip="사용자가 화면을 거쳐 목적을 이루는 이동 순서">유저 플로우<em>User Flow</em></span>
+              <span class="cloud-word c5" tabindex="0" style="--x:50%;--y:90%;--s:15px;--d:-9.1s" data-tip="문제가 생긴 위치와 이유. AI에게 그대로 전달">오류 메시지<em>Error</em></span>
+              <span class="cloud-word c5" tabindex="0" style="--x:30%;--y:4%;--s:15px;--d:-9.8s" data-tip="무엇을·누구를 위해·어떻게 만들지 정리한 서비스 설계도">PRD<em>요구사항 정의서</em></span>
+              <span class="cloud-word c5" tabindex="0" style="--x:52%;--y:29%;--s:15px;--d:-10.5s" data-tip="메뉴를 큰 항목과 하위 항목으로 나무처럼 펼쳐 정리한 그림">메뉴 구조도<em>Menu Tree</em></span>
+            </div>
+            <p class="cloud-caption" aria-live="polite"><b>바이브코딩</b><span>단어에 마우스를 올리면 뜻이 보여요</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="curriculum" aria-labelledby="curriculum-title">
+        <div class="section-heading">
+          <div><span class="section-kicker">PROGRAM</span><h2 id="curriculum-title">강의 커리큘럼</h2></div>
+          <span class="section-index">01 / CURRICULUM</span>
+        </div>
+
+        <ol class="process" aria-label="교육 진행 흐름"><li><span>01</span>개념·사례</li><li><span>02</span>웹·샘플</li><li><span>03</span>아이디어·PRD</li><li><span>04</span>화면·데이터 불러오기</li><li><span>05</span>핵심 기능 만들기</li><li><span>06</span>기록 저장·점검</li><li><span>07</span>시연·회고</li></ol>
+        <ol class="curri-grid" aria-label="교시별 커리큘럼">
+            <li class="curri-card st-0">
+              <div class="curri-thumb"><img src="assets/thumbs/curri-00-v2.jpg" alt="" loading="lazy" width="960" height="600"></div>
+              <div class="curri-body">
+                <div class="curri-meta"><span class="stage-chip">준비</span><span class="curri-time">사전 점검</span></div>
+                <h3 class="curri-title"><a class="curri-link" href="pages/lesson-00.html">실습 환경 준비<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></h3>
+                <ul class="curri-points"><li>Codex 설치·로그인</li><li>실습 폴더 설정하기</li><li>README.md 만들어 보기</li></ul>
+                <p class="curri-make"><span>함께 만드는 것</span>실습 준비 완료</p>
+              </div>
+            </li>
+            <li class="curri-card st-a">
+              <div class="curri-thumb"><img src="assets/thumbs/curri-01-v2.jpg" alt="" loading="lazy" width="960" height="600"></div>
+              <div class="curri-body">
+                <div class="curri-meta"><span class="stage-chip">분석</span><span class="curri-time">1교시</span></div>
+                <h3 class="curri-title"><a class="curri-link" href="pages/lesson-01.html">바이브코딩과 서비스 기초<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></h3>
+                <ul class="curri-points"><li>바이브코딩 개념과 흐름</li><li>서비스·데이터·보안 용어</li><li>화면(UI) 용어로 고쳐 보기</li></ul>
+                <p class="curri-make"><span>함께 만드는 것</span>서비스 분석 메모</p>
+              </div>
+            </li>
+            <li class="curri-card st-a">
+              <div class="curri-thumb"><img src="assets/thumbs/curri-02-v2.jpg" alt="" loading="lazy" width="960" height="600"></div>
+              <div class="curri-body">
+                <div class="curri-meta"><span class="stage-chip">분석</span><span class="curri-time">2교시</span></div>
+                <h3 class="curri-title"><a class="curri-link" href="pages/lesson-02.html">뜯어보고 말로 만드는 웹<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></h3>
+                <ul class="curri-points"><li>서비스 뜯어보기</li><li>말로 만들고 고치기</li><li>샘플 3개 만들기</li></ul>
+                <p class="curri-make"><span>함께 만드는 것</span>지원사업 추천 길잡이 + TO DO·포트폴리오·브랜드 홈페이지</p>
+              </div>
+            </li>
+            <li class="curri-card st-b">
+              <div class="curri-thumb"><img src="assets/thumbs/curri-03-v2.jpg" alt="" loading="lazy" width="960" height="600"></div>
+              <div class="curri-body">
+                <div class="curri-meta"><span class="stage-chip">기획</span><span class="curri-time">3교시</span></div>
+                <h3 class="curri-title"><a class="curri-link" href="pages/lesson-03.html">실무 문제 정의와 PRD<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></h3>
+                <ul class="curri-points"><li>실무 아이디어 찾고 고르기</li><li>MVP·데이터 단계 정하기</li><li>PRD·AGENTS.md 작성</li></ul>
+                <p class="curri-make"><span>함께 만드는 것</span>내 과제 PRD.md·AGENTS.md</p>
+              </div>
+            </li>
+            <li class="curri-card st-a">
+              <div class="curri-thumb"><img src="assets/thumbs/curri-04-v2.jpg" alt="" loading="lazy" width="960" height="600"></div>
+              <div class="curri-body">
+                <div class="curri-meta"><span class="stage-chip">구현</span><span class="curri-time">4교시</span></div>
+                <h3 class="curri-title"><a class="curri-link" href="pages/lesson-04.html">화면과 데이터 불러오기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></h3>
+                <ul class="curri-points"><li>디자인 시스템 정하기</li><li>프로토타입 만들기</li><li>준비한 CSV·공공데이터 불러오기</li></ul>
+                <p class="curri-make"><span>함께 만드는 것</span>공고 데이터를 불러오는 화면</p>
+              </div>
+            </li>
+            <li class="curri-card st-a">
+              <div class="curri-thumb"><img src="assets/thumbs/curri-05-v2.jpg" alt="" loading="lazy" width="960" height="600"></div>
+              <div class="curri-body">
+                <div class="curri-meta"><span class="stage-chip">구현</span><span class="curri-time">5교시</span></div>
+                <h3 class="curri-title"><a class="curri-link" href="pages/lesson-05.html">핵심 기능 만들기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></h3>
+                <ul class="curri-points"><li>검색·매칭·비교</li><li>현황 대시보드</li><li>스킬 만들기</li></ul>
+                <p class="curri-make"><span>함께 만드는 것</span>작동하는 프로토타입</p>
+              </div>
+            </li>
+            <li class="curri-card st-a">
+              <div class="curri-thumb"><img src="assets/thumbs/curri-06-v2.jpg" alt="" loading="lazy" width="960" height="600"></div>
+              <div class="curri-body">
+                <div class="curri-meta"><span class="stage-chip">구현</span><span class="curri-time">6교시</span></div>
+                <h3 class="curri-title"><a class="curri-link" href="pages/lesson-06.html">기록 저장과 점검<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></h3>
+                <ul class="curri-points"><li>구글 시트로 기록 저장</li><li>보안 확인</li><li>점검하고 오류 고치기</li></ul>
+                <p class="curri-make"><span>함께 만드는 것</span>기록이 시트에 쌓이는 레이더</p>
+              </div>
+            </li>
+            <li class="curri-card st-b">
+              <div class="curri-thumb"><img src="assets/thumbs/curri-07-v2.jpg" alt="" loading="lazy" width="960" height="600"></div>
+              <div class="curri-body">
+                <div class="curri-meta"><span class="stage-chip">공유</span><span class="curri-time">7교시</span></div>
+                <h3 class="curri-title"><a class="curri-link" href="pages/lesson-07.html">시연·회고와 Q&amp;A<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></h3>
+                <ul class="curri-points"><li>짝 테스트와 시연</li><li>만든 과정 회고</li><li>현업 적용 계획</li></ul>
+                <p class="curri-make"><span>함께 만드는 것</span>시연 결과 + 회고 메모</p>
+              </div>
+            </li>
+        </ol>
+        <p class="agenda-note">※ 실습은 공개 자료와 가상 데이터로만 진행하며, 개인정보·내부 자료 입력과 지원사업 선정·심사 판단, 실제 행정 시스템 변경은 다루지 않습니다.</p>
+      </section>
+
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <p class="credit">COPYRIGHT (C) 2026 KIM HEE JEONG  ALL RIGHTS RESERVED.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/script.js" defer></script>
+  <script src="js/top.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>창업 지원사업 레이더</title>
+<link rel="stylesheet" href="css/style.css"><script src="data/data.js" defer></script><script src="js/script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header><div class="shell top"><a class="brand" href="#radar"><span class="brand-icon" aria-hidden="true">◎</span> 창업 지원사업 레이더</a>
+<nav class="tabs" aria-label="주요 화면"><a href="#radar" data-tab="radar">레이더</a><a href="#status/overview" data-tab="status">현황</a><a href="#scraps" data-tab="scraps">스크랩 공고 <span class="nav-count" id="scrap-count" aria-label="스크랩 0건">0</span></a><a href="#comparisons" data-tab="comparisons">비교 이력</a></nav></div></header>
+<div class="shell app-status" id="app-status" role="status" aria-live="polite"></div>
+<input id="import-file" type="file" accept=".json,application/json" hidden>
+<main id="main" class="shell" tabindex="-1"></main>
+<div class="top-button-area shell"><button type="button" class="floating-share export-share" id="export-scraps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></svg><span>내보내기</span></button><button type="button" class="floating-share import-share" id="import-scraps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M4 16v5h16v-5"/></svg><span>불러오기</span></button><button class="back-to-top" id="back-to-top" type="button" aria-label="페이지 맨 위로 이동">TOP</button></div>
+<aside id="compare-bar" class="compare-bar" aria-label="비교할 공고" hidden><div class="compare-bar-heading"><strong>공고 비교</strong><span>최대 5개 · 2개부터 비교</span></div><ul id="compare-bar-items"></ul><button type="button" class="button primary-search" id="open-comparison" disabled>비교하기 (0/5)</button><button type="button" class="button" id="close-compare-bar" aria-label="비교 선택 모두 비우고 닫기">닫기 ×</button><p id="compare-status" role="status" aria-live="polite"></p></aside>
+<dialog id="comparison-dialog" aria-labelledby="comparison-title"><div class="comparison-heading"><h2 id="comparison-title">공고 비교</h2><form method="dialog"><button class="button" aria-label="공고 비교 닫기">닫기 ×</button></form></div><p id="comparison-context" class="muted"></p><p id="comparison-save-status" role="status"></p><div id="comparison-content"></div></dialog>
+<noscript>이 화면을 보려면 브라우저의 JavaScript 사용을 허용해 주세요.</noscript>
+</body></html>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c98269">
+  <title>실습 환경 준비 | 실무 중심 바이브코딩 교육</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/lesson.css">
+  <link rel="stylesheet" href="../css/lesson-theme.css">
+</head>
+<body class="lesson-page">
+  <div class="page">
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="brand" href="../index.html" aria-label="교육 메인으로">
+          <img src="https://ccei.creativekorea.or.kr/daejeon/resources/images/common/logo_daejeon.png" alt="대전창조경제혁신센터 로고">
+          <span class="nav-title">실무 중심 바이브코딩 교육</span>
+        </a>
+        <a class="nav-cta" href="../index.html#curriculum">커리큘럼<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </header>
+
+    <main class="lesson">
+      <!-- 교안 표지 -->
+      <section class="lesson-hero">
+        <div class="lesson-inner hero-grid">
+          <div class="hero-main">
+            <h1>실습 환경 준비</h1><nav class="hero-nav" aria-label="교시 이동"><ol class="hero-track"><li class="is-prep is-now" aria-current="step"><a href="lesson-00.html" aria-label="사전 점검으로 이동"><span>사전 점검</span></a></li><li><a href="lesson-01.html" aria-label="1교시로 이동"><span>1교시</span></a></li><li><a href="lesson-02.html" aria-label="2교시로 이동"><span>2교시</span></a></li><li><a href="lesson-03.html" aria-label="3교시로 이동"><span>3교시</span></a></li><li><a href="lesson-04.html" aria-label="4교시로 이동"><span>4교시</span></a></li><li><a href="lesson-05.html" aria-label="5교시로 이동"><span>5교시</span></a></li><li><a href="lesson-06.html" aria-label="6교시로 이동"><span>6교시</span></a></li><li><a href="lesson-07.html" aria-label="7교시로 이동"><span>7교시</span></a></li></ol></nav>
+          </div>
+          <div class="hero-goals">
+            <h2><svg class="goal-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>이 시간이 끝나면</h2>
+            <ol><li>Codex 데스크톱 앱 설치를 확인한다.</li><li>실습 폴더를 프로젝트로 추가할 수 있다.</li><li>프롬프트로 내 폴더에 파일을 만든다.</li><li>좋은 프롬프트의 6가지로 요청할 수 있다.</li></ol>
+          </div>
+        </div>
+      </section>
+
+      <div class="lesson-inner lesson-body">
+      <!-- 목차·TOP 버튼: 1번 섹션 제목 줄 오른쪽에서 시작해 스크롤을 따라다님 -->
+      <nav class="toc-float dock" aria-label="교안 목차">
+      <div class="toc-panel" id="toc-panel" hidden>
+      <p>목차</p>
+      <ol><li><a href="#sec-1">Codex 설치 확인하기</a></li><li><a href="#sec-2">프로젝트 만들고 로컬로 작업하기</a></li><li><a href="#sec-3">프롬프트 작성하기</a></li><li><a href="#sec-4">스스로 점검</a></li></ol>
+      </div>
+      <div class="toc-panel lesson-panel" id="lesson-panel" hidden>
+      <p>교시 이동</p>
+      <ol><li><a href="lesson-01.html"><em>1교시</em>바이브코딩과 서비스 기초</a></li><li><a href="lesson-02.html"><em>2교시</em>뜯어보고 말로 만드는 웹</a></li><li><a href="lesson-03.html"><em>3교시</em>실무 문제 정의와 PRD</a></li><li><a href="lesson-04.html"><em>4교시</em>구현 ① 화면과 데이터 불러오기</a></li><li><a href="lesson-05.html"><em>5교시</em>구현 ② 핵심 기능 만들기</a></li><li><a href="lesson-06.html"><em>6교시</em>구현 ③ 기록 저장과 점검</a></li><li><a href="lesson-07.html"><em>7교시</em>시연·회고와 Q&amp;A</a></li></ol>
+      </div>
+      <div class="dock-btns"><button type="button" class="toc-fab" aria-expanded="false" aria-controls="toc-panel" aria-label="목차 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/></svg><span>목차</span></button><button type="button" class="toc-fab lesson-fab" aria-expanded="false" aria-controls="lesson-panel" aria-label="교시 이동 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M4 12h10M4 17h10"/><path d="m17 9 3 3-3 3"/></svg><span>교시</span></button></div>
+      </nav>
+
+        <!-- 실습 1 -->
+        <section id="sec-1" class="block">
+          <span class="block-step bs-practice">실습</span>
+          <h2>Codex 설치 확인하기</h2>
+          <h3 class="sub-title"><span class="sub-num">1.1</span>데스크톱 앱 설치 확인</h3>
+          <p class="desc">내 컴퓨터에 <b>Codex 데스크톱 앱</b>이 설치되어 있는지 확인하고, 없으면 <b>chatgpt.com/codex</b>에서 내려받아 설치한 뒤 ChatGPT 계정으로 로그인합니다.</p>
+          <div class="shot-pair shot-trio"><figure class="shot"><img src="../assets/lesson00-codex-app2.png" alt="Codex 앱 왼쪽 위 메뉴에서 ChatGPT와 Codex 중 Codex가 선택된 화면" loading="lazy"></figure></div>
+        </section>
+
+        <!-- 실습 2 -->
+        <section id="sec-2" class="block">
+          <span class="block-step bs-practice">실습</span>
+          <h2>프로젝트 만들고 로컬로 작업하기</h2>
+          <h3 class="sub-title"><span class="sub-num">2.1</span>실습 폴더 만들기</h3>
+          <p class="desc">오늘 만들 결과물을 모아 둘 <b>본인만의 실습 폴더</b>를 내 컴퓨터에 만듭니다.</p>
+          <ul class="checks"><li>원하는 위치에 알아보기 쉬운 이름으로 폴더를 만듭니다 (예: 문서 &gt; <b>vibe-coding</b>)</li></ul>
+          <aside class="callout warn folder-warn"><b>주의</b><ul><li>수업 중 만드는 프로젝트 폴더는 모두 이 폴더 안에 만듭니다</li><li>개인 자료나 업무 원본이 든 폴더는 실습 폴더로 쓰지 않습니다</li></ul></aside>
+          <h3 class="sub-title"><span class="sub-num">2.2</span>Codex에 프로젝트 추가하기</h3>
+          <p class="desc">만든 실습 폴더를 Codex의 프로젝트로 추가합니다.</p>
+          <ul class="checks"><li>왼쪽 메뉴 <b>프로젝트</b> 오른쪽의 <b>+(새 프로젝트)</b>를 누릅니다</li><li><b>프로젝트 이름</b>을 넣고, 소스 폴더의 <b>추가</b>를 눌러 2.1에서 만든 <b>내 실습 폴더</b>를 고릅니다</li><li><b>프로젝트 만들기</b>를 누른 뒤, 왼쪽 프로젝트 목록에서 방금 만든 프로젝트를 눌러 새 채팅 화면이 열리는지 봅니다</li></ul>
+          <div class="shot-pair shot-trio"><figure class="shot"><img src="../assets/lesson00-new-project-btn.png" alt="Codex 왼쪽 메뉴의 프로젝트 오른쪽 + 버튼에 새 프로젝트 안내가 뜬 화면" loading="lazy"></figure><figure class="shot"><img src="../assets/lesson00-modal-empty.png" alt="빈 프로젝트 만들기 창: 프로젝트 이름 입력칸, 소스 폴더의 추가 버튼, 프로젝트 만들기 버튼" loading="lazy"></figure><figure class="shot"><img src="../assets/lesson00-modal-selected-v3.png" alt="프로젝트 만들기 창에 프로젝트 이름을 넣고 소스 폴더로 실습 폴더를 추가한 화면" loading="lazy"></figure></div>
+          <ul class="checks"><li>프로젝트를 만든 뒤에도 왼쪽 목록에서 프로젝트 이름 옆 <b>···</b>를 누르고 <b>편집</b>을 고르면, <b>폴더 추가</b>로 소스 폴더를 더 넣을 수 있습니다</li></ul>
+          <div class="shot-pair shot-trio"><figure class="shot"><img src="../assets/lesson00-project-menu-v3.png" alt="왼쪽 프로젝트 이름 옆 ··· 메뉴에서 편집을 고르는 화면" loading="lazy"></figure><figure class="shot"><img src="../assets/lesson00-modal-edit2-v3.png" alt="프로젝트 편집 창: 프로젝트 이름, 소스 폴더 목록과 폴더 추가, 저장 버튼" loading="lazy"></figure></div>
+          <aside class="ref-box ref-place"><b class="ref-label">참고</b><p class="ref-title">소스 폴더 위치 · 이 컴퓨터와 클라우드</p><ul><li><b>이 컴퓨터(Local)</b><span>내 컴퓨터 폴더에서 바로 작업하며, 오늘 실습은 이 방식입니다</span></li><li><b>클라우드(Cloud)</b><span>OpenAI 서버의 작업 공간에서 실행되며, 보통 GitHub 저장소를 연결해 씁니다</span></li></ul></aside>
+          <aside class="ref-box ref-place ref-model"><b class="ref-label">참고</b><p class="ref-title">모델 선택</p><div class="ref-body"><figure class="shot"><img src="../assets/lesson00-model-level.png" alt="입력창 오른쪽 아래 모델 이름을 눌러 연 창: Light 단계 슬라이더와 모델 이름" loading="lazy"></figure><ul><li><b>여는 곳</b><span>입력창 오른쪽 아래의 모델 이름을 누릅니다</span></li><li><b>단계</b><span>슬라이더로 Light 같은 단계를 고르며, 단계가 높을수록 깊게 생각하는 대신 느려지는 경우가 많습니다</span></li><li><b>모델 바꾸기</b><span>창 가운데 모델 이름 옆 <b class="inline">&gt;</b>를 누르면 다른 모델을 고를 수 있습니다</span></li><li><b>기본</b><span>잘 모를 때는 처음 설정을 그대로 써도 됩니다</span></li></ul></div></aside>
+          <p class="done-check"><b>완료 확인</b> 왼쪽 프로젝트 목록에 <b>만든 프로젝트</b>가 보이고 선택되어 있으면 다음으로 넘어갑니다.</p>
+          <h3 class="sub-title"><span class="sub-num">2.3</span>README.md 만들고 확인하기</h3>
+          <p class="desc">만든 프로젝트 창에서 프롬프트로 <b>README.md</b>를 만들고, 열어서 내용을 확인합니다.</p>
+          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>왼쪽에서 만든 프로젝트를 고르고, 입력창 아래 <b>Local</b>이 선택됐는지 봅니다</li><li>프롬프트를 보냅니다</li><li>내 실습 폴더에서 <b>README.md</b>를 열어 폴더 이름·만든 날짜·용도가 적혀 있는지 봅니다</li></ul><div class="prompt"><pre>나는 코딩을 모르는 초보자야.
+이 폴더에 README.md 파일을 만들어줘.
+이 폴더는 바이브코딩 수업 실습 폴더이고, 수업 중 만드는 프로젝트를 모아 둘 거야.
+README.md에는 폴더 이름, 만든 날짜, 이 폴더의 용도를 짧게 적어줘.
+다 만들면 파일이 어디에 생겼는지 알려줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
+          <ul class="checks"><li>파일을 만들거나 명령을 실행하기 전에 허락을 묻는 창이 뜨는 경우가 많으니 내용을 읽고 허용합니다</li></ul>
+          <p class="done-check"><b>완료 확인</b> 내 실습 폴더에 <b>README.md</b>가 있고 내용이 적혀 있으면 실습 환경 준비가 끝난 것입니다.</p>
+          <aside class="callout tip"><b>핵심</b> Codex는 <b>추가한 프로젝트 폴더</b> 안에서 로컬로 작업하므로, 실습 전용 폴더만 프로젝트로 추가합니다.</aside>
+        </section>
+
+        <!-- 스스로 점검 -->
+        <section id="sec-3" class="block">
+          <span class="block-step bs-concept">개념</span>
+          <h2>프롬프트 작성하기</h2>
+          <h3 class="sub-title"><span class="sub-num">3.1</span>좋은 프롬프트의 6가지</h3>
+          <p class="desc"><b>무엇을·왜·어디까지·어떻게 되면 끝인지</b>를 알려 주면 원하는 결과에 가까워지기 쉽습니다.</p>
+          <div class="kgrid six rows-align" style="--r:4"><article class="kcard"><span class="kcard-tag">① 목표·이유</span><h4>무엇을, 왜 하려는지</h4><dl><div><dt>아쉬운 예</dt><dd>"README.md 만들어줘"</dd></div><div><dt>좋은 예</dt><dd>"나중에 다시 봐도 무슨 폴더인지 알 수 있게 README.md를 만들어줘"</dd></div></dl></article><article class="kcard"><span class="kcard-tag">② 맥락</span><h4>누가, 지금 어디까지 했는지</h4><dl><div><dt>아쉬운 예</dt><dd>"파일 만들어줘"</dd></div><div><dt>좋은 예</dt><dd>"나는 코딩을 모르는 초보자야. 수업 실습 폴더를 정리하고 있어"</dd></div></dl></article><article class="kcard"><span class="kcard-tag">③ 범위·제약</span><h4>건드리지 말 곳과 하지 말 것</h4><dl><div><dt>아쉬운 예</dt><dd>조건 없이 요청</dd></div><div><dt>좋은 예</dt><dd>"다른 파일은 그대로 두고, 개인정보는 쓰지 마"</dd></div></dl></article><article class="kcard"><span class="kcard-tag">④ 완료 기준</span><h4>어떻게 되면 끝인지</h4><dl><div><dt>아쉬운 예</dt><dd>"보기 좋게 해줘"</dd></div><div><dt>좋은 예</dt><dd>"폴더 이름·만든 날짜·용도 세 줄이면 돼"</dd></div></dl></article><article class="kcard"><span class="kcard-tag">⑤ 확인 맡기기</span><h4>끝나면 스스로 점검하기</h4><dl><div><dt>아쉬운 예</dt><dd>"잘 되게 해줘"</dd></div><div><dt>좋은 예</dt><dd>"다 만들면 직접 열어 확인하고, 안 된 부분은 알려줘"</dd></div></dl></article><article class="kcard"><span class="kcard-tag">⑥ 모를 때</span><h4>애매할 때 어떻게 할지</h4><dl><div><dt>아쉬운 예</dt><dd>말 없이 맡기기</dd></div><div><dt>좋은 예</dt><dd>"애매한 점이 있으면 먼저 물어봐"</dd></div></dl></article></div>
+          <h3 class="sub-title"><span class="sub-num">3.2</span>기본 틀에 채워 쓰기</h3>
+          <p class="desc">아래 틀의 <b>{ }</b> 자리를 채워 쓰거나, 같은 내용을 <b>말하듯 풀어 써도</b> 6가지를 빠뜨리지 않을 수 있습니다.</p>
+          <div class="prompt-pair"><div class="pp-col"><h4 class="mini-title">틀에 맞춰 쓰기</h4><div class="prompt"><pre>나는 코딩을 모르는 초보자야. <span class="prompt-placeholder">{지금 하는 일 한 줄}</span>
+<span class="prompt-placeholder">{만들거나 고칠 것}</span>을(를) 해줘. <span class="prompt-placeholder">{왜 필요한지}</span> 때문이야.
+- 지킬 것: <span class="prompt-placeholder">{예: 다른 파일은 그대로 둬}</span>
+- 이렇게 되면 완료: <span class="prompt-placeholder">{예: 세 줄로 짧게}</span>
+다 되면 직접 확인해 보고, <span class="prompt-placeholder">{바뀐 파일과 확인할 방법}</span>을 쉬운 말로 알려줘. 애매한 점은 먼저 물어봐.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div><div class="pp-col"><h4 class="mini-title">말하듯 풀어 쓰기</h4><div class="prompt"><pre>나는 코딩을 모르는 초보자인데, 지금 바이브코딩 수업 실습 폴더를 정리하고 있어.
+나중에 다시 봐도 무슨 폴더인지 알 수 있게 README.md 파일을 하나 만들어 줄래?
+다른 파일은 건드리지 말고, 폴더 이름이랑 만든 날짜, 이 폴더를 어디에 쓰는지만 세 줄 정도로 짧게 적어 주면 돼.
+다 만들면 직접 열어 확인해 보고, 어떤 파일이 생겼는지와 내가 어떻게 확인하면 되는지 쉬운 말로 알려줘. 애매한 점이 있으면 먼저 물어봐 줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div></div>
+          <h3 class="sub-title"><span class="sub-num">3.3</span>대화하며 고치기</h3>
+          <p class="desc">한 번에 완성하려 하기보다 <b>결과를 보고 바꿀 점만</b> 이어서 말합니다.</p>
+          <ul class="checks"><li>결과를 확인한 뒤 <b>"제목만 더 크게 해줘"</b>처럼 바꿀 점을 이어서 말합니다</li><li>오류가 나면 <b>화면 캡처나 오류 메시지</b>를 그대로 붙여 넣고 고쳐 달라고 합니다</li><li>마음에 들지 않으면 <b>"방금 바꾼 것을 되돌려줘"</b>라고 말합니다</li></ul>
+          <aside class="callout tip"><b>핵심</b> 결과를 보며 <b>확인할 수 있는 만큼씩</b> 이어서 다듬을수록 원하는 모습에 가까워지기 쉽습니다.</aside>
+        </section>
+
+        <section id="sec-4" class="block wrap-block">
+          <span class="block-step bs-wrap">정리</span>
+          <div class="wrapup">
+            <h2>스스로 점검</h2>
+            <div class="selfcheck">
+            <label><input type="checkbox"> Codex 데스크톱 앱에 로그인된 첫 화면을 확인했다</label>
+            <label><input type="checkbox"> 내 실습 폴더를 Codex 프로젝트로 추가했다</label>
+            <label><input type="checkbox"> 프로젝트 창에서 프롬프트로 README.md를 만들었다</label>
+            <label><input type="checkbox"> README.md를 열어 내용을 확인했다</label>
+            <label><input type="checkbox"> 좋은 프롬프트의 6가지(목표·이유, 맥락, 범위·제약, 완료 기준, 확인 맡기기, 모를 때)를 말할 수 있다</label>
+            </div>
+          </div>
+        </section>
+        <nav class="lesson-pager" aria-label="교시 이동"><a class="pager-link prev" href="../index.html#curriculum"><span class="pager-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>처음으로</span><strong>강의 커리큘럼</strong></a><a class="pager-link next" href="lesson-01.html"><span class="pager-label">다음 교시<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><strong><em>1교시</em>바이브코딩과 서비스 기초</strong></a></nav>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <p class="credit">COPYRIGHT (C) 2026 KIM HEE JEONG  ALL RIGHTS RESERVED.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="../js/lesson.js" defer></script>
+  <script src="../js/top.js" defer></script>
+</body>
+</html>
