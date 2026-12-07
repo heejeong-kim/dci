@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#c98269">
-  <title>4교시 · 구현 ① 화면과 데이터 불러오기 | 실무 중심 바이브코딩 교육</title>
+  <title>4교시 · 구현 ① 화면 만들고 데이터 다루기 | 실무 중심 바이브코딩 교육</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -28,11 +28,11 @@
       <section class="lesson-hero">
         <div class="lesson-inner hero-grid">
           <div class="hero-main">
-            <h1>구현 ① 화면과 데이터 불러오기</h1><nav class="hero-nav" aria-label="교시 이동"><ol class="hero-track"><li class="is-prep"><a href="lesson-00.html" aria-label="사전 점검으로 이동"><span>사전 점검</span></a></li><li class="is-done"><a href="lesson-01.html" aria-label="1교시로 이동"><span>1교시</span></a></li><li class="is-done"><a href="lesson-02.html" aria-label="2교시로 이동"><span>2교시</span></a></li><li class="is-done"><a href="lesson-03.html" aria-label="3교시로 이동"><span>3교시</span></a></li><li class="is-now" aria-current="step"><a href="lesson-04.html" aria-label="4교시로 이동"><span>4교시</span></a></li><li><a href="lesson-05.html" aria-label="5교시로 이동"><span>5교시</span></a></li><li><a href="lesson-06.html" aria-label="6교시로 이동"><span>6교시</span></a></li><li><a href="lesson-07.html" aria-label="7교시로 이동"><span>7교시</span></a></li></ol></nav>
+            <h1>구현 ① 화면 만들고 데이터 다루기</h1><nav class="hero-nav" aria-label="교시 이동"><ol class="hero-track"><li class="is-prep"><a href="lesson-00.html" aria-label="사전 점검으로 이동"><span>사전 점검</span></a></li><li class="is-done"><a href="lesson-01.html" aria-label="1교시로 이동"><span>1교시</span></a></li><li class="is-done"><a href="lesson-02.html" aria-label="2교시로 이동"><span>2교시</span></a></li><li class="is-done"><a href="lesson-03.html" aria-label="3교시로 이동"><span>3교시</span></a></li><li class="is-now" aria-current="step"><a href="lesson-04.html" aria-label="4교시로 이동"><span>4교시</span></a></li><li><a href="lesson-05.html" aria-label="5교시로 이동"><span>5교시</span></a></li><li><a href="lesson-06.html" aria-label="6교시로 이동"><span>6교시</span></a></li><li><a href="lesson-07.html" aria-label="7교시로 이동"><span>7교시</span></a></li></ol></nav>
           </div>
           <div class="hero-goals">
             <h2><svg class="goal-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>이 시간이 끝나면</h2>
-            <ol><li>DESIGN.md를 정하고 프로토타입을 만든다.</li><li>CSV를 JSON으로 바꿔 불러올 수 있다.</li><li>입주기업을 넣고 API 연결 과정을 이해한다.</li></ol>
+            <ol><li>DESIGN.md를 정하고 프로토타입을 만든다.</li><li>CSV를 JSON으로 바꿔 불러올 수 있다.</li><li>스크랩을 로컬 스토리지에 저장한다.</li><li>내 레이더의 화면과 문구를 다듬는다.</li></ol>
           </div>
         </div>
       </section>
@@ -41,11 +41,11 @@
       <nav class="toc-float dock" aria-label="교안 목차">
       <div class="toc-panel" id="toc-panel" hidden>
       <p>목차</p>
-      <ol><li><a href="#sec-1">가상 데이터로 프로토타입 만들기</a></li><li><a href="#sec-2">준비한 CSV·공개 데이터 불러오기</a></li><li><a href="#sec-3">데이터로 첫 기능 붙이기</a></li><li><a href="#sec-4">내 레이더 다듬기</a></li><li><a href="#sec-summary">스스로 점검</a></li></ol>
+      <ol><li><a href="#sec-1">프로토타입 만들기</a></li><li><a href="#sec-2">데이터 불러오고 저장하기 I</a></li><li><a href="#sec-3">내 레이더 다듬기</a></li><li><a href="#sec-summary">스스로 점검</a></li></ol>
       </div>
       <div class="toc-panel lesson-panel" id="lesson-panel" hidden>
       <p>교시 이동</p>
-      <ol><li><a href="lesson-01.html"><em>1교시</em>바이브코딩과 서비스 기초</a></li><li><a href="lesson-02.html"><em>2교시</em>뜯어보고 말로 만드는 웹</a></li><li><a href="lesson-03.html"><em>3교시</em>실무 문제 정의와 PRD</a></li><li><a href="lesson-04.html" aria-current="page"><em>4교시</em>구현 ① 화면과 데이터 불러오기</a></li><li><a href="lesson-05.html"><em>5교시</em>구현 ② 핵심 기능 만들기</a></li><li><a href="lesson-06.html"><em>6교시</em>구현 ③ 기록 저장과 점검</a></li><li><a href="lesson-07.html"><em>7교시</em>시연·회고와 Q&amp;A</a></li></ol>
+      <ol><li><a href="lesson-01.html"><em>1교시</em>바이브코딩과 서비스 기초</a></li><li><a href="lesson-02.html"><em>2교시</em>뜯어보고 말로 만드는 웹</a></li><li><a href="lesson-03.html"><em>3교시</em>실무 문제 정의와 PRD</a></li><li><a href="lesson-04.html" aria-current="page"><em>4교시</em>구현 ① 화면 만들고 데이터 다루기</a></li><li><a href="lesson-05.html"><em>5교시</em>구현 ② 핵심 기능 만들기</a></li><li><a href="lesson-06.html"><em>6교시</em>구현 ③ 기록 저장과 점검</a></li><li><a href="lesson-07.html"><em>7교시</em>시연·회고와 Q&amp;A</a></li></ol>
       </div>
       <div class="toc-panel help-panel" id="help-panel" hidden>
       <p>막혔을 때</p>
@@ -60,120 +60,72 @@
 
         <section id="sec-1" class="block">
           <span class="block-step bs-together">함께 실습</span>
-          <h2>가상 데이터로 프로토타입 만들기</h2>
-          <aside class="start-box"><span class="start-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>시작 전</span><p><b>startup-radar</b> 프로젝트에 연결하고, 폴더에 <b>PRD.md</b>·<b>AGENTS.md</b>·<b>CHANGELOG.md</b>가 있는지, PRD.md에 정한 내용이 반영되어 있는지 확인합니다.</p></aside>
-          <aside class="start-box order-note"><span class="start-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13M14 4l3 3-3 3M20 17H7M10 14l-3 3 3 3"/></svg>순서 바꾸기</span><p>3교시 4.2에서 받은 작업 순서는 바꿔도 됩니다. 우리는 <b>가상 데이터로 화면부터</b> 만들고, 준비한 CSV 데이터는 2장에서 연결합니다.</p></aside>
+          <h2>프로토타입 만들기</h2>
+          <aside class="start-box"><span class="start-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>시작 전</span><p><b>startup-radar</b> 폴더에 <b>PRD.md</b>·<b>AGENTS.md</b>가 있는지 확인합니다.</p></aside>
           <h3 class="sub-title"><span class="sub-num">1.1</span>디자인 시스템 먼저 정하기</h3>
-          <div class="desc-row"><p class="desc">화면을 만들기 전에 <b>디자인 시스템(Design System)</b>을 <b>DESIGN.md</b>로 정해 둡니다.</p><div class="map-head"><a class="dl-sample" href="lesson-01.html#design-system" target="_blank" rel="noopener" aria-label="1교시 디자인 시스템 새 창으로 열기">1교시 디자인 시스템 참고<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div></div>
-          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>프롬프트를 보내고 추천 5가지를 표로 비교합니다</li><li>그중 하나를 골라 번호로 답하고, Codex가 질문하면 <b>원하는 모습</b>을 답합니다</li><li>폴더에 <b>DESIGN.md</b>가 생겼는지 봅니다</li></ul><div class="prompt"><span class="tip-q prompt-tip" tabindex="0" role="button" aria-label="이 프롬프트 설명 보기" data-tip="이 프롬프트는 이렇게 짜여 있습니다&#10;· PRD.md를 읽고 서비스에 어울리는 디자인 방향 5가지를 받습니다&#10;· 이름·분위기·주요 색·이유를 한 표로 비교합니다&#10;· 하나를 고르면 색·글자·여백·컴포넌트·모션을 DESIGN.md로 저장합니다&#10;· 모르는 게 있으면 AI가 먼저 묻게 합니다"></span><pre class="has-tips">이 폴더의 PRD.md를 읽고, 이 서비스에 어울리는 디자인 시스템 방향을 5가지 추천해줘.
-방향마다 이름, 분위기, 주요 색 3가지, 어울리는 이유를 한 표로 비교해서 보여 줘.
-내가 하나를 고르면 그 방향으로 색, 글자 크기, 여백, 컴포넌트(버튼·카드 등) 모양을 표로 정리하고, 1교시에서 본 모션(Motion) 규칙도 함께 적어서 DESIGN.md 파일로 저장해줘.
-정하기 전에 더 알아야 할 게 있으면 나에게 먼저 물어봐 줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
+          <div class="desc-row"><p class="desc"><b>디자인 시스템(Design System)</b>을 <b>DESIGN.md</b>로 정해 두고, <b>getdesign.md</b>에서 마음에 드는 디자인을 가져와 적용합니다. 이 파일은 <b>언제든 바꿀 수 있습니다</b>.</p></div>
+          <aside class="ref-box ref-sm ref-find"><b class="ref-label">직접 찾기</b><p class="ref-title">getdesign.md에서 원하는 디자인 찾기</p><ul><li><a href="https://getdesign.md" target="_blank" rel="noopener noreferrer">getdesign.md <span aria-hidden="true">↗</span></a><span>유명 서비스의 디자인을 DESIGN.md로 정리한 모음. 미리 보고 마음에 드는 파일을 받습니다</span></li><li><a href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener noreferrer">Awesome DESIGN.md <span aria-hidden="true">↗</span></a><span>같은 모음의 깃허브 원본. 폴더에서 DESIGN.md 파일을 내려받습니다</span></li></ul><p class="ref-note">다른 회사의 로고·브랜드 색을 그대로 쓰지 말고 분위기 참고용으로만 씁니다</p></aside><div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>사이트에서 마음에 드는 디자인을 골라 <b>DESIGN.md 내용</b>을 복사합니다</li><li>프롬프트의 <b>{ }</b> 자리에 붙여 넣어 보냅니다. 내 과제는 <span class="prompt-swap">색이 다른 부분</span>(폴더 이름)도 바꿉니다</li><li>폴더에 <b>DESIGN.md</b>가 생기고 요약이 나오는지 봅니다</li></ul><div class="prompt"><pre>나는 디자인 용어를 잘 모르는 초보자야. 아래 [DESIGN.md 내용]을 <span class="prompt-swap">startup-radar</span> 폴더 바로 아래에 DESIGN.md 파일로 그대로 저장해줘.
+저장한 뒤 그 안의 디자인 규칙을 쉬운 말로 요약해줘.
+앞으로 만드는 모든 화면은 DESIGN.md 규칙을 따라줘.
+
+[DESIGN.md 내용]
+<span class="prompt-placeholder">{getdesign.md에서 복사한 DESIGN.md 내용을 붙여 넣기}</span></pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
           <h3 class="sub-title"><span class="sub-num">1.2</span>화면 3개 프로토타입 만들기</h3>
           <div class="desc-row"><p class="desc"><b>가상 데이터 몇 건</b>으로 PRD의 화면 3개를 바로 눌러 볼 수 있는 <b>프로토타입(Prototype)</b>으로 만듭니다.</p><div class="map-head"><a class="dl-sample" href="../samples/4_1%20startup-radar/index.html" target="_blank" rel="noopener" aria-label="예시 프로토타이핑 새 창으로 열기">예시 프로토타이핑<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div></div>
-          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li><b>startup-radar</b> 프로젝트에서 프롬프트를 보냅니다</li><li><b>index.html</b>을 더블클릭해 세 화면을 오가 봅니다</li><li>창을 휴대폰 크기로 줄여도 깨지지 않는지 봅니다</li></ul><div class="prompt"><span class="tip-q prompt-tip" tabindex="0" role="button" aria-label="이 프롬프트 설명 보기" data-tip="이 프롬프트는 이렇게 짜여 있습니다&#10;· PRD.md의 화면 3개를 눌러 볼 수 있게 만듭니다&#10;· DESIGN.md를 따라 화면 느낌을 맞춥니다&#10;· 실제 데이터 대신 가상 데이터 몇 건만 씁니다 (2장에서 연결)&#10;· 카드 목록과 화면 이동만 먼저 만들고, 기능은 5교시에 더합니다&#10;· 휴대폰에서도 깨지지 않게 합니다 (반응형 · Responsive)"></span><pre class="has-tips">이 폴더의 PRD.md를 읽고, 화면 3개(레이더 · 공고 상세 · 주간 브리핑)를 눌러 볼 수 있는 프로토타입(Prototype)으로 만들어줘.
+          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li><b>vibe-coding</b> 프로젝트에서 보냅니다. 내 과제는 <span class="prompt-swap">색이 다른 부분</span>(폴더 이름)을 바꿉니다</li><li><b>index.html</b>을 더블클릭해 세 화면을 오가 봅니다</li><li>창을 휴대폰 크기로 줄여도 깨지지 않는지 봅니다</li></ul><div class="prompt"><span class="tip-q prompt-tip" tabindex="0" role="button" aria-label="이 프롬프트 설명 보기" data-tip="이 프롬프트는 이렇게 짜여 있습니다&#10;· PRD.md의 화면 3개를 눌러 볼 수 있게 만듭니다&#10;· DESIGN.md 규칙에 맞춰 화면 느낌을 맞춥니다&#10;· 실제 데이터 대신 가상 데이터 몇 건만 씁니다 (2장에서 연결)&#10;· 카드 목록과 화면 이동만 먼저 만들고, 기능은 5교시에 더합니다&#10;· 휴대폰에서도 깨지지 않게 합니다 (반응형 · Responsive)"></span><pre class="has-tips"><span class="prompt-swap">startup-radar</span> 폴더의 PRD.md를 읽고, 화면 3개(레이더 · 공고 상세 · 주간 브리핑)를 눌러 볼 수 있는 프로토타입(Prototype)으로 만들어줘.
 - 색·글자·여백·컴포넌트 모양은 DESIGN.md 규칙을 따라줘.
 - 데이터 파일은 아직 쓰지 말고, 가상 공고 5건과 가상 입주기업 3곳을 직접 만들어 넣어줘.
 - 레이더에는 가상 공고를 카드로 보여 줘.
 - 카드를 누르면 공고 상세로, 상단 탭으로 레이더와 주간 브리핑을 오가게 해줘.
 - 검색·스크랩 같은 기능은 아직 넣지 말고, 화면과 이동만 먼저 만들어줘.
 - 휴대폰 화면에서도 깨지지 않게 해줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
-          <h3 class="sub-title"><span class="sub-num">1.3</span>컴포넌트 이름으로 고치기</h3>
-          <div class="desc-row"><p class="desc">고칠 곳을 1교시에 배운 <b>컴포넌트 이름</b>으로 말해 화면을 다듬습니다. (어려울 경우 화면 캡처를 넣거나 설명으로 넣어도 됩니다.)</p><div class="map-head"><a class="dl-sample" href="../samples/4_1_2%20startup-radar/index.html" target="_blank" rel="noopener" aria-label="예시 프로토타이핑 새 창으로 열기">예시 프로토타이핑<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div></div>
-          <div class="say-chips"><span>"헤더(Header)에 서비스 이름과 오늘 날짜를 넣어줘"</span><span>"카드(Card)를 한 줄에 2개씩 보여 줘"</span><span>"지원 분야를 고르는 탭(Tab)을 목록 위에 넣어줘"</span><span>"카드에 마감 D-day를 배지(Badge)로 보여 줘"</span></div>
-          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>위 예시 말에서 고르거나 고칠 곳을 직접 정합니다</li><li><b>{컴포넌트 이름}</b>과 <b>{바꾸고 싶은 점}</b>을 채워 보냅니다</li><li>새로고침해서 바뀐 곳을 확인합니다</li></ul><div class="prompt"><span class="tip-q prompt-tip" tabindex="0" role="button" aria-label="이 프롬프트 설명 보기" data-tip="이 프롬프트는 이렇게 짜여 있습니다&#10;· {컴포넌트 이름}에 1교시에 배운 이름(헤더·카드·탭 등)을 넣습니다&#10;· {바꾸고 싶은 점}에 원하는 모습을 적습니다&#10;· 이름으로 짚어 말하면 원하는 곳만 정확히 고쳐집니다"></span><pre class="has-tips">지금 화면에서 <span class="prompt-placeholder">{고칠 곳의 컴포넌트 이름}</span>을(를) 고쳐줘.
-바꾸고 싶은 점: <span class="prompt-placeholder">{어떻게 바뀌면 좋을지}</span></pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
-          <aside class="callout tip"><b>핵심</b> <b>DESIGN.md</b>로 디자인 규칙을 먼저 정하고 <b>가상 데이터로 프로토타입</b>을 만들면, 실습용 데이터를 연결하고 기능을 추가해도 화면 느낌이 유지되기 쉽습니다.</aside>
+          <aside class="callout tip"><b>핵심</b> <b>DESIGN.md</b>로 디자인 규칙을 정해 두고 <b>가상 데이터로 프로토타입</b>을 만들면, 실습용 데이터를 연결하고 기능을 추가해도 화면 느낌이 유지되기 쉽습니다.</aside>
 
         </section>
 
         <section id="sec-2" class="block">
           <span class="block-step bs-together">함께 실습</span>
-          <h2>준비한 CSV·공개 데이터 불러오기</h2>
-          <h3 class="sub-title"><span class="sub-num">2.1</span>데이터를 다루는 4가지 방법</h3>
-          <p class="desc">CSV·로컬 스토리지·JSON·공공데이터가 레이더에서 하는 일을 봅니다.</p>
-          <div class="kgrid four rows-align" style="--r:4">
-            <article class="kcard"><span class="kcard-tag">CSV</span><h4>표 파일</h4><p class="kcard-role">쉼표로 칸을 나눈 표. 엑셀로 열립니다</p><dl><div><dt>여기서는</dt><dd>가상 공고 30건·입주기업 10곳 원본 파일</dd></div></dl></article><article class="kcard"><span class="kcard-tag">로컬 스토리지</span><h4>브라우저 저장 공간</h4><p class="kcard-role">LocalStorage. 내 브라우저에만 남는 작은 저장소</p><dl><div><dt>여기서는</dt><dd>스크랩한 공고 남기기</dd></div></dl></article><article class="kcard"><span class="kcard-tag">JSON</span><h4>프로그램용 데이터</h4><p class="kcard-role">JavaScript Object Notation. 항목마다 이름: 값으로 적습니다</p><dl><div><dt>여기서는</dt><dd>CSV를 화면용 데이터로 바꾸고, 키워드·스크랩을 파일로 주고받기</dd></div></dl></article><article class="kcard"><span class="kcard-tag">공공데이터 · 파일과 API</span><h4>공휴일 정보 쓰기</h4><p class="kcard-role">파일로 받거나, Open API로 직접 받아 옴</p><dl><div><dt>여기서는</dt><dd>공휴일 파일로 내부 준비 마감 계산 (지원사업 API는 옵션)</dd></div></dl></article>
+          <h2>데이터 불러오고 저장하기 I</h2>
+          <p class="desc">표 파일(CSV)→JSON과 로컬 스토리지가 레이더에서 하는 일을 보고, API·구글 시트·데이터베이스는 이후에 연결합니다.</p>
+          <div class="kgrid two rows-align" style="--r:4">
+            <article class="kcard"><span class="kcard-tag">CSV → JSON</span><h4>표 파일을 프로그램용 데이터로</h4><p class="kcard-role">CSV는 쉼표로 칸을 나눈 표(엑셀로 열림), JSON은 항목마다 이름: 값으로 적는 프로그램용 데이터</p><dl><div><dt>여기서는</dt><dd>가상 공고 30건·입주기업 10곳 CSV를 화면용 JSON으로 바꾸기(2.1), 스크랩을 JSON 파일로 주고받기(2.3)</dd></div></dl></article><article class="kcard"><span class="kcard-tag">로컬 스토리지</span><h4>브라우저 저장 공간</h4><p class="kcard-role">LocalStorage. 내 브라우저에만 남는 작은 저장소</p><dl><div><dt>여기서는</dt><dd>스크랩한 공고 남기기(2.2)</dd></div></dl></article>
           </div>
-          <h3 class="sub-title"><span class="sub-num">2.2</span>준비한 CSV 데이터로 바꾸기</h3>
+          <h3 class="sub-title"><span class="sub-num">2.1</span>CSV를 JSON으로 바꿔 불러오기</h3>
           <p class="desc">준비한 CSV 파일을 <b>JSON</b>으로 바꿔 화면의 가상 데이터를 실습용 데이터로 교체합니다.</p>
           <ul class="file-links"><li><a href="../samples/startup-data.zip" download="startup-data.zip">startup-data.zip <small>CSV 3개 · 가상 공고 30건 · 가상 입주기업 10곳 · 공휴일</small></a></li></ul>
-          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>내려받은 압축을 풀어 CSV 세 파일을 <b>data 폴더</b>에 넣습니다</li><li>프롬프트를 보내고 JSON 설명과 바뀐 줄 수를 확인합니다</li><li>레이더에 공고 <b>30건</b>이 보이는지 봅니다</li></ul><div class="prompt"><span class="tip-q prompt-tip" tabindex="0" role="button" aria-label="이 프롬프트 설명 보기" data-tip="이 프롬프트는 이렇게 짜여 있습니다&#10;· CSV 파일 3개를 data 폴더에 넣었다고 알려 줍니다&#10;· JSON으로 바꿔 data.js 하나에 담아 더블클릭으로도 열리게 합니다&#10;· 가상 데이터를 준비한 CSV 데이터로 바꾸고, PRD와 다른 표기를 맞춥니다&#10;· JSON이 무엇인지 쉬운 설명도 함께 받습니다&#10;· 원본 CSV는 그대로 두게 합니다"></span><pre class="has-tips">data 폴더에 startup-programs.csv(공고 30건), startups.csv(입주기업 10곳), holidays.csv(공휴일)를 넣었어.
+          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>내려받은 압축을 풀어 CSV 세 파일을 <b>data 폴더</b>에 넣습니다</li><li>프롬프트를 보내고 JSON 설명과 바뀐 줄 수를 확인합니다</li><li>레이더에 공고 <b>30건</b>이 보이는지 봅니다</li></ul><div class="prompt"><span class="tip-q prompt-tip" tabindex="0" role="button" aria-label="이 프롬프트 설명 보기" data-tip="이 프롬프트는 이렇게 짜여 있습니다&#10;· CSV 파일 3개를 data 폴더에 넣었다고 알려 줍니다&#10;· JSON으로 바꿔 data.js 하나에 담아 더블클릭으로도 열리게 합니다&#10;· 가상 데이터를 준비한 CSV 데이터로 바꾸고, PRD와 다른 표기를 맞춥니다&#10;· JSON이 무엇인지 쉬운 설명과, 우리 기업으로 바꿀 때 고칠 칸도 함께 받습니다&#10;· 원본 CSV는 그대로 두게 합니다"></span><pre class="has-tips">data 폴더에 startup-programs.csv(공고 30건), startups.csv(입주기업 10곳), holidays.csv(공휴일)를 넣었어.
 1. 세 파일을 JSON 형태로 바꿔서, 더블클릭으로 열어도 읽히게 data/data.js 하나에 담아줘.
 2. 화면에 넣어 둔 가상 데이터를 이 실습용 CSV 데이터로 바꿔줘.
 3. 열 이름이나 날짜 표기가 PRD.md와 다르면 맞추고 무엇을 맞췄는지 알려줘.
 4. JSON이 무엇인지 3줄로, 공고 하나가 JSON에서 어떻게 생겼는지 예를 들어 쉬운 말로 알려줘.
+5. 우리 기업 정보로 바꾸고 싶으면 CSV에서 어떤 칸을 고치면 되는지도 알려줘.
 원본 CSV 파일은 바꾸지 말아줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
-          <h3 class="sub-title"><span class="sub-num">2.3</span>레이더에 우리 입주기업 넣어 보기</h3>
-          <p class="desc">샘플 CSV의 입주기업 3곳을 레이더에 넣어 봅니다.</p>
-          <ul class="file-links"><li><a href="../samples/new-startups.zip" download="new-startups.zip">new-startups.zip <small>CSV · 샘플 입주기업 3곳</small></a></li></ul>
-          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>내려받은 압축을 풀어 샘플 CSV를 <b>data 폴더</b>에 넣습니다</li><li>프롬프트를 보냅니다</li><li>추가한 기업마다 맞는 공고 수를 확인합니다</li></ul><div class="prompt"><span class="tip-q prompt-tip" tabindex="0" role="button" aria-label="이 프롬프트 설명 보기" data-tip="이 프롬프트는 이렇게 짜여 있습니다&#10;· 새 입주기업 3곳 CSV를 넣었다고 알려 줍니다&#10;· data.js에 추가하고 원본 CSV는 그대로 둡니다&#10;· 기업마다 맞는 공고 수를 바로 확인합니다&#10;· 우리 기업으로 바꿀 때 고칠 칸을 알려 받습니다"></span><pre class="has-tips">data 폴더에 new-startups.csv(입주기업 3곳)를 넣었어.
-1. 이 3곳을 data/data.js의 입주기업에 추가해줘. 원본 CSV는 그대로 둬.
-2. 추가한 기업마다 맞는 공고가 몇 건인지 알려줘.
-3. 우리 기업으로 바꾸고 싶으면 CSV에서 어떤 칸을 고치면 되는지도 알려줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
-          <div class="demo-block">
-          <h3 class="sub-title"><span class="sub-num">2.4</span>API 연결 코드 만들기 <small class="lv lv-demo">강사 시연</small></h3>
-          <p class="desc">K-Startup 공고 API를 불러오는 <b>server.js</b>를 만드는 과정을 강사가 시연합니다.</p>
-          <div class="prompt-flow"><ul class="prompt-steps" aria-label="시연 순서"><li>강사가 미리 받은 인증키를 <b>.env</b> 파일에 넣어 둡니다</li><li>프롬프트를 보내고 AI가 알려 준 <b>내가 할 일</b>을 확인합니다</li><li>폴더에 <b>server.js</b>가 생겼는지 확인합니다</li></ul><div class="prompt"><span class="tip-q prompt-tip" tabindex="0" role="button" aria-label="이 프롬프트 설명 보기" data-tip="이 프롬프트는 이렇게 짜여 있습니다&#10;· 어떤 API로 무엇을 보여 줄지 먼저 말합니다&#10;· 인증키는 내가 .env에 넣는다고 밝힙니다&#10;· 할 일 목록부터 받아 순서대로 따라갑니다&#10;· 키가 화면에 안 드러나게 작은 서버(server.js)로 만듭니다&#10;· 실패하면 지금 데이터로 보이고 오류를 쉽게 알려 줍니다"></span><pre class="has-tips">공공데이터포털의 'K-Startup 사업공고' API로 지금 모집 중인 지원사업 공고를 받아 와서 레이더에 보여 주고 싶어.
-인증키는 내가 .env 파일에 직접 넣을게.
-
-1. 시작하기 전에 필요한 파일과 내가 직접 할 일을 먼저 알려줘.
-2. 인증키가 화면에 드러나지 않도록, 이 컴퓨터에서 대신 불러 주는 작은 서버(server.js)로 만들어줘.
-3. 받아 온 공고를 레이더에 보여 주고, 실패하면 지금 데이터로 보여 줘.
-4. 실패하면 오류 내용을 쉬운 말로 알려줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
-          <ul class="checks"><li>인증키는 <b>.env</b> 파일에만 두고, 화면·채팅·공유 파일에 붙여 넣지 않습니다</li><li>브리핑 파일이나 폴더를 줄 때는 <b>.env 파일을 빼고</b> 줍니다</li></ul>
-          <h3 class="sub-title"><span class="sub-num">2.5</span>API 연동 실행하고 확인하기 <small class="lv lv-demo">강사 시연</small></h3>
-          <p class="desc"><b>server.js</b>를 실행해 지금 모집 중인 실제 공고가 레이더에 들어오는지 확인합니다.</p>
-          <div class="prompt-flow"><ul class="prompt-steps" aria-label="시연 순서"><li>프롬프트를 보내 서버를 실행합니다</li><li>알려 준 주소(<b>http://localhost:3000</b>)를 브라우저로 엽니다</li><li>레이더의 공고가 <b>K-Startup 실제 공고</b>로 바뀌었는지 확인합니다</li></ul><div class="prompt"><span class="tip-q prompt-tip" tabindex="0" role="button" aria-label="이 프롬프트 설명 보기" data-tip="이 프롬프트는 이렇게 짜여 있습니다&#10;· 실행 명령과 열 주소를 알려 받습니다&#10;· 화면에 데이터 출처와 개수를 표시합니다&#10;· 공고 3건을 채팅에도 받아 화면과 비교합니다&#10;· 인증키가 없을 때 돌아가는지도 확인합니다"></span><pre class="has-tips">server.js를 실행해서 실제 K-Startup 공고를 레이더에 보여 줘.
-1. 실행 명령과 브라우저에서 열 주소를 알려줘.
-2. 화면 위에 'K-Startup 실시간 공고 ○건'처럼 데이터 출처와 개수를 보여 줘.
-3. 받아 온 공고 3건의 공고명과 마감일을 채팅에도 보여 줘서 화면과 비교할 수 있게 해줘.
-4. 인증키 없이 실행하면 지금 데이터로 돌아가는지도 확인해줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
-          <ul class="checks"><li>API를 쓰는 동안에는 index.html을 더블클릭하지 않고 <b>서버 주소</b>로 엽니다</li><li>인증키가 화면·채팅·공유 파일에 드러나지 않는지 함께 확인합니다</li></ul>
-          <h4 class="mini-title">실행 후 데이터 예시</h4>
-          <figure class="shot shot-wide"><img src="../assets/lesson04-api-result.png" alt="API 연동 뒤 레이더에 K-Startup 실제 공고 카드가 9건씩 보이고 아래에 페이지 번호가 이어지는 화면" loading="lazy"></figure>
-          </div>
-          <aside class="callout tip"><b>핵심</b> 준비한 CSV 데이터는 <b>JSON으로</b> 바꿔 불러옵니다. 공개 공고 <b>API</b>는 강사 시연에서 인증키를 .env에 두고 서버를 거쳐 연결합니다.</aside>
+          <h3 class="sub-title"><span class="sub-num">2.2</span>로컬 스토리지에 스크랩 저장하기</h3>
+          <p class="desc">관심 있는 공고를 스크랩하고, 스크랩을 <b>로컬 스토리지</b>에 남깁니다.</p>
+          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>프롬프트를 보냅니다</li><li>카드의 별(★)을 눌러 스크랩해 봅니다</li><li>새로고침해도 스크랩이 남는지 봅니다</li></ul><div class="prompt"><span class="tip-q prompt-tip" tabindex="0" role="button" aria-label="이 프롬프트 설명 보기" data-tip="이 프롬프트는 이렇게 짜여 있습니다&#10;· 별 버튼을 누르면 스크랩, 다시 누르면 해제합니다&#10;· 스크랩한 시각과 함께 새로고침해도 남게 로컬 스토리지에 저장합니다"></span><pre class="has-tips">공고 카드에 별(★) 버튼을 넣어서, 누르면 스크랩되고 다시 누르면 풀리게 해줘.
+- 스크랩한 공고(스크랩한 시각 포함)는 새로고침해도 남게 로컬 스토리지(LocalStorage)에 저장해줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
+          <h3 class="sub-title"><span class="sub-num">2.3</span>JSON으로 주고받기</h3>
+          <p class="desc">2.1에서 CSV를 JSON으로 바꿨듯, 브라우저에 저장한 스크랩도 <b>JSON 파일</b>로 바꿔 내보내고 다시 불러옵니다. 가상 데이터든 내가 준비한 데이터든 <b>로컬에 있는 데이터는 JSON으로 바꿔 쓴다</b>는 같은 개념입니다.</p>
+          <p class="time-note">※ 선택 실습입니다. 시간이 부족하면 건너뜁니다.</p>
+          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>가상 공고 몇 건을 스크랩해 두고 '내보내기'를 눌러 파일을 받아 봅니다</li><li>받은 <b>radar-scraps.json</b>을 열어 모양을 봅니다</li><li>시크릿 창에서 '불러오기'로 같은 내용이 보이는지 봅니다</li></ul><div class="prompt"><span class="tip-q prompt-tip" tabindex="0" role="button" aria-label="이 프롬프트 설명 보기" data-tip="이 프롬프트는 이렇게 짜여 있습니다&#10;· 내보내기·불러오기 버튼 두 개를 만듭니다&#10;· 스크랩한 공고를 radar-scraps.json 파일로 내려받습니다&#10;· 그 파일을 불러오면 같은 내용이 보이게 합니다"></span><pre class="has-tips">동료에게 넘길 수 있게 '내보내기'와 '불러오기' 버튼을 만들어줘.
+- 내보내기를 누르면 스크랩한 공고를 radar-scraps.json 파일로 내려받게 해줘.
+- 불러오기로 그 파일을 고르면 같은 내용이 화면에 보이게 해줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
+          <aside class="callout tip"><b>핵심</b> CSV는 <b>JSON</b>으로 바꿔 불러오고, 스크랩은 <b>로컬 스토리지</b>에 남깁니다. JSON 파일 주고받기는 선택입니다.</aside>
 
         </section>
 
         <section id="sec-3" class="block">
-          <span class="block-step bs-together">함께 실습</span>
-          <h2>데이터로 첫 기능 붙이기</h2>
-          <h3 class="sub-title"><span class="sub-num">3.1</span>D-day와 준비 마감 계산하기</h3>
-          <p class="desc">공휴일 파일로 <b>D-day</b>와 <b>내부 준비 마감</b>을 계산합니다.</p>
-          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>프롬프트를 보냅니다</li><li>카드의 D-day와 준비 마감을 확인합니다</li><li>12/25 앞뒤로 끝나는 공고의 준비 마감이 공휴일을 건너뛰는지 봅니다</li></ul><div class="prompt"><span class="tip-q prompt-tip" tabindex="0" role="button" aria-label="이 프롬프트 설명 보기" data-tip="이 프롬프트는 이렇게 짜여 있습니다&#10;· D-day 계산 기준(한국 날짜, 당일, 지난 공고)을 정확히 줍니다&#10;· 접수 마감일은 바꾸지 않게 못 박습니다&#10;· 준비 마감은 3영업일 전, 주말·공휴일 제외로 계산합니다&#10;· 마감 가까운 순서로 정렬합니다"></span><pre class="has-tips">공고 카드마다 D-day와 내부 준비 마감을 보여 줘.
-- D-day는 한국 날짜 기준 '접수 마감일 − 오늘'로 계산하고, 당일은 D-day, 지난 공고는 '마감'으로 보여 줘.
-- 접수 마감일은 공휴일 때문에 바꾸지 말아줘.
-- 내부 준비 마감은 접수 마감일에서 3영업일 전으로 하고, 주말과 공휴일 파일의 날짜는 빼고 계산해줘.
-- 마감이 가까운 순서로 정렬해줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
-          <h3 class="sub-title"><span class="sub-num">3.2</span>스크랩 저장하기</h3>
-          <p class="desc">관심 있는 공고를 스크랩하고, 스크랩을 <b>로컬 스토리지</b>에 남깁니다.</p>
-          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>프롬프트를 보냅니다</li><li>카드의 별(★)을 눌러 스크랩해 봅니다</li><li>새로고침해도 스크랩이 남는지 봅니다</li></ul><div class="prompt"><span class="tip-q prompt-tip" tabindex="0" role="button" aria-label="이 프롬프트 설명 보기" data-tip="이 프롬프트는 이렇게 짜여 있습니다&#10;· 별 버튼을 누르면 스크랩, 다시 누르면 해제합니다&#10;· 새로고침해도 남게 로컬 스토리지에 저장합니다&#10;· 저장된 곳을 개발자 도구에서 보는 법도 받습니다"></span><pre class="has-tips">공고 카드에 별(★) 버튼을 넣어서, 누르면 스크랩되고 다시 누르면 풀리게 해줘.
-- 스크랩은 새로고침해도 남게 로컬 스토리지(LocalStorage)에 저장하고, 개발자 도구 어디에서 볼 수 있는지 쉬운 말로 알려줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
-          <h3 class="sub-title"><span class="sub-num">3.3</span>JSON으로 주고받기</h3>
-          <p class="desc">스크랩한 공고를 <b>JSON 파일</b>로 내보내고 불러옵니다.</p>
-          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>'내보내기'를 눌러 파일을 받아 봅니다</li><li>받은 <b>radar-briefing.json</b>을 열어 모양을 봅니다</li><li>시크릿 창에서 '불러오기'로 같은 내용이 보이는지 봅니다</li></ul><div class="prompt"><span class="tip-q prompt-tip" tabindex="0" role="button" aria-label="이 프롬프트 설명 보기" data-tip="이 프롬프트는 이렇게 짜여 있습니다&#10;· 내보내기·불러오기 버튼 두 개를 만듭니다&#10;· 스크랩한 공고를 radar-briefing.json 파일로 내려받습니다&#10;· 그 파일을 불러오면 같은 내용이 보이게 합니다"></span><pre class="has-tips">동료에게 넘길 수 있게 '내보내기'와 '불러오기' 버튼을 만들어줘.
-- 내보내기를 누르면 스크랩한 공고를 radar-briefing.json 파일로 내려받게 해줘.
-- 불러오기로 그 파일을 고르면 같은 내용이 화면에 보이게 해줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
-          <aside class="callout tip"><b>핵심</b> 마감은 <b>공휴일 파일</b>로 계산하고, 스크랩은 <b>로컬 스토리지</b>에 남기고, 브리핑은 <b>JSON 파일</b>로 주고받습니다.</aside>
-
-        </section>
-
-
-
-        <section id="sec-4" class="block">
           <span class="block-step bs-solo">각자 실습</span>
           <h2>내 레이더 다듬기</h2>
-          <h3 class="sub-title"><span class="sub-num">4.1</span>바꾸고 싶은 곳 골라 고치기</h3>
-          <p class="desc">3번까지 만든 레이더에서 <b>내가 바꾸고 싶은 화면과 문구</b>를 골라 직접 고쳐 봅니다.</p>
+          <h3 class="sub-title"><span class="sub-num">3.1</span>바꾸고 싶은 곳 골라 고치기</h3>
+          <p class="desc">2장까지 만든 레이더에서 <b>내가 바꾸고 싶은 화면과 문구</b>를 골라 직접 고쳐 봅니다. 고칠 곳은 1교시에 배운 <b>컴포넌트 이름</b>(헤더, 히어로, 카드, 배지 등)으로 말하면 정확합니다.</p>
           <div class="kgrid three rows-align" style="--r:5"><article class="kcard"><span class="kcard-tag">화면 UI</span><h4>모양과 배치 바꾸기</h4><p class="kcard-role">레이아웃·컴포넌트</p><dl><div><dt>예</dt><dd>"공고 카드를 PC에서는 한 줄에 3개, 휴대폰에서는 1개씩 보여 줘"</dd></div><div><dt>예</dt><dd>"목록 끝의 페이지 번호를 없애고, 누를 때마다 9건씩 더 나오는 '더 보기' 버튼으로 바꿔줘"</dd></div></dl></article><article class="kcard"><span class="kcard-tag">문구·브랜드</span><h4>우리 센터답게 바꾸기</h4><p class="kcard-role">이름·색·문구</p><dl><div><dt>예</dt><dd>"헤더의 서비스 이름을 '우리 센터 지원사업 레이더'로 바꿔줘"</dd></div><div><dt>예</dt><dd>"공고가 없을 때 '조건에 맞는 공고가 없어요. 필터를 줄여 보세요'라고 보여 줘"</dd></div></dl></article><article class="kcard"><span class="kcard-tag">작은 움직임</span><h4>눈에 잘 띄게 다듬기</h4><p class="kcard-role">모션·강조</p><dl><div><dt>예</dt><dd>"카드에 마우스를 올리면 0.2초 동안 4px 위로 뜨고 그림자가 진해지게 해줘"</dd></div><div><dt>예</dt><dd>"스크랩한 공고 카드는 배경을 연노랑(#FFF8E1)으로 바꿔줘"</dd></div></dl></article></div>
-          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>위 예시에서 고르거나 내가 바꾸고 싶은 것을 <b>1~2개</b> 정합니다</li><li>프롬프트의 {}를 채워 보냅니다</li><li>새로고침해서 하나씩 확인하고, 마음에 안 들면 되돌려 달라고 합니다</li></ul><div class="prompt"><span class="tip-q prompt-tip" tabindex="0" role="button" aria-label="이 프롬프트 설명 보기" data-tip="이 프롬프트는 이렇게 짜여 있습니다&#10;· {바꾸고 싶은 것}에 위 예시나 내 생각을 1~2개 넣습니다&#10;· 하나씩 고치게 해 무엇이 바뀌었는지 바로 확인합니다&#10;· 마음에 안 들면 되돌릴 수 있게 해 둡니다&#10;· 큰 기능은 5·6교시에서 하므로 건드리지 않게 합니다"></span><pre class="has-tips">레이더를 내 업무에 맞게 조금 다듬고 싶어. 아래 것을 하나씩 고쳐줘.
+          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>위 예시에서 고르거나 내가 바꾸고 싶은 것을 <b>1~2개</b> 정합니다</li><li>프롬프트의 {}를 채워 보냅니다</li><li>새로고침해서 하나씩 확인하고, 마음에 안 들면 되돌려 달라고 합니다</li></ul><div class="prompt"><span class="tip-q prompt-tip" tabindex="0" role="button" aria-label="이 프롬프트 설명 보기" data-tip="이 프롬프트는 이렇게 짜여 있습니다&#10;· {바꾸고 싶은 것}에 위 예시나 내 생각을 1~2개 넣습니다&#10;· 하나씩 고치게 해 무엇이 바뀌었는지 바로 확인합니다&#10;· 마음에 안 들면 되돌릴 수 있게 해 둡니다&#10;· 큰 기능은 다음 교시에서 하므로 건드리지 않게 합니다"></span><pre class="has-tips">레이더를 내 업무에 맞게 조금 다듬고 싶어. 아래 것을 하나씩 고쳐줘.
 - <span class="prompt-placeholder">{바꾸고 싶은 것 1}</span>
 - <span class="prompt-placeholder">{바꾸고 싶은 것 2}</span>
 하나 끝날 때마다 바뀐 곳과 확인 방법을 짧게 알려 주고, 마음에 안 들면 되돌릴 수 있게 해줘.
-검색·필터나 데이터 저장 방식 같은 큰 기능은 건드리지 마.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
-          <ul class="checks"><li>검색·필터·비교·입주기업 매칭은 <b>5교시</b>, 저장과 점검은 <b>6교시</b>에서 함께 만듭니다</li></ul>
+D-day·마감 계산, 주간 브리핑, 검색·필터·비교·입주기업 매칭, 저장·점검은 다음 교시에서 할 거니까 지금은 고치거나 만들지 마.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
+          <ul class="checks"><li>D-day·마감 계산, 주간 브리핑, 검색·필터·비교·입주기업 매칭, 저장과 점검은 <b>다음 교시</b>에서 진행하니 지금은 고치지 않습니다</li></ul>
           <aside class="callout tip"><b>핵심</b> 큰 기능은 다음 교시에 맡기고, 지금은 <b>화면과 문구를 내 업무에 맞게</b> 다듬습니다.</aside>
 
         </section>
@@ -186,7 +138,7 @@
             <label><input type="checkbox"> DESIGN.md가 왜 필요한지 말할 수 있다</label>
             <label><input type="checkbox"> 가상 데이터와 실습용 CSV 데이터의 차이를 말할 수 있다</label>
             <label><input type="checkbox"> CSV를 JSON으로 바꿔 화면에 불러올 수 있다</label>
-            <label><input type="checkbox"> 로컬 스토리지·JSON 파일·API의 차이를 말할 수 있다</label>
+            <label><input type="checkbox"> 로컬 스토리지와 JSON 파일의 차이를 말할 수 있다</label>
             </div>
           </div>
         </section>

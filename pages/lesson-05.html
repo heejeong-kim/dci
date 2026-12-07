@@ -32,7 +32,7 @@
           </div>
           <div class="hero-goals">
             <h2><svg class="goal-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>이 시간이 끝나면</h2>
-            <ol><li>큰 요청을 기능 단위로 나눠 요청할 수 있다.</li><li>검색·매칭·비교 기능을 더한다.</li><li>현황 대시보드에 할 일과 주간 브리핑을 담는다.</li></ol>
+            <ol><li>기능을 하나씩 요청해 D-day와 검색·매칭·비교 기능을 더한다.</li><li>현황 대시보드에 할 일과 주간 브리핑을 담는다.</li><li>2차 작업으로 신청·평가 현황을 만든다.</li></ol>
           </div>
         </div>
       </section>
@@ -41,11 +41,11 @@
       <nav class="toc-float dock" aria-label="교안 목차">
       <div class="toc-panel" id="toc-panel" hidden>
       <p>목차</p>
-      <ol><li><a href="#sec-1">기능 단위로 나누기</a></li><li><a href="#sec-2">핵심 기능과 부가 기능 추가</a></li><li><a href="#sec-summary">스스로 점검</a></li></ol>
+      <ol><li><a href="#sec-1">핵심 기능과 부가 기능</a></li><li><a href="#sec-2">내 레이더 다듬기</a></li><li><a href="#sec-3">2차 작업: 신청·평가 현황</a></li><li><a href="#sec-summary">스스로 점검</a></li></ol>
       </div>
       <div class="toc-panel lesson-panel" id="lesson-panel" hidden>
       <p>교시 이동</p>
-      <ol><li><a href="lesson-01.html"><em>1교시</em>바이브코딩과 서비스 기초</a></li><li><a href="lesson-02.html"><em>2교시</em>뜯어보고 말로 만드는 웹</a></li><li><a href="lesson-03.html"><em>3교시</em>실무 문제 정의와 PRD</a></li><li><a href="lesson-04.html"><em>4교시</em>구현 ① 화면과 데이터 불러오기</a></li><li><a href="lesson-05.html" aria-current="page"><em>5교시</em>구현 ② 핵심 기능 만들기</a></li><li><a href="lesson-06.html"><em>6교시</em>구현 ③ 기록 저장과 점검</a></li><li><a href="lesson-07.html"><em>7교시</em>시연·회고와 Q&amp;A</a></li></ol>
+      <ol><li><a href="lesson-01.html"><em>1교시</em>바이브코딩과 서비스 기초</a></li><li><a href="lesson-02.html"><em>2교시</em>뜯어보고 말로 만드는 웹</a></li><li><a href="lesson-03.html"><em>3교시</em>실무 문제 정의와 PRD</a></li><li><a href="lesson-04.html"><em>4교시</em>구현 ① 화면 만들고 데이터 다루기</a></li><li><a href="lesson-05.html" aria-current="page"><em>5교시</em>구현 ② 핵심 기능 만들기</a></li><li><a href="lesson-06.html"><em>6교시</em>구현 ③ 기록 저장과 점검</a></li><li><a href="lesson-07.html"><em>7교시</em>시연·회고와 Q&amp;A</a></li></ol>
       </div>
       <div class="toc-panel help-panel" id="help-panel" hidden>
       <p>막혔을 때</p>
@@ -59,23 +59,15 @@
       </nav>
 
         <section id="sec-1" class="block">
-          <span class="block-step bs-concept">개념</span>
-          <h2>기능 단위로 나누기</h2>
-          <h3 class="sub-title"><span class="sub-num">1.1</span>기능 하나씩, 4가지를 담아 요청하기</h3>
-          <p class="desc">기능은 하나씩 나누고, <b>무엇을·어떻게·무엇이 보이고·어떻게 확인할지</b>를 함께 말합니다.</p>
-          <div class="kgrid four rows-align req-flow" style="--r:6"><article class="kcard is-weak"><span class="kcard-tag">아쉬운 예</span><h4>한 번에 다 요청</h4><dl><div><dt>요청</dt><dd>"필터, 매칭, 브리핑, 엑셀 저장 다 넣어줘"</dd></div><div><dt>결과</dt><dd>한꺼번에 바뀌어 화면이 복잡해지기 쉽습니다</dd></div><div><dt>확인</dt><dd>어디가 고장 났는지 찾기 어렵습니다</dd></div><div><dt>되돌리기</dt><dd>모든 기능이 함께 사라질 수 있습니다</dd></div></dl></article><article class="kcard is-flow"><span class="kcard-tag">① 담을 4가지</span><h4>요청에 함께 말하기</h4><dl><div><dt>무엇을</dt><dd>만들 기능</dd></div><div><dt>어떻게</dt><dd>사용자가 하는 행동</dd></div><div><dt>무엇이</dt><dd>그러면 보이는 결과</dd></div><div><dt>확인</dt><dd>내가 눌러 볼 방법</dd></div></dl></article><article class="kcard is-flow"><span class="kcard-tag">② 좋은 예</span><h4>기능 하나씩 요청하기</h4><dl><div><dt>요청</dt><dd>"먼저 상세 필터만 만들어줘"</dd></div><div><dt>결과</dt><dd>바뀐 곳이 한 군데라 보기 쉽습니다</dd></div><div><dt>확인</dt><dd>바로 눌러 보고 맞는지 판단합니다</dd></div><div><dt>되돌리기</dt><dd>그 기능만 되돌리고 다시 요청합니다</dd></div></dl></article><article class="kcard is-flow"><span class="kcard-tag">③ 예시</span><h4>상세 필터</h4><dl><div><dt>무엇을</dt><dd>"상세 필터를 넣어 줘"</dd></div><div><dt>어떻게</dt><dd>"지역과 분야를 고르면"</dd></div><div><dt>무엇이</dt><dd>"맞는 공고만 남게 해줘"</dd></div><div><dt>확인</dt><dd>"대전 + 사업화로 결과 수를 볼게"</dd></div></dl></article></div>
-          <aside class="callout tip"><b>핵심</b> 기능 하나는 <b>10분 안에 만들고 확인할 수 있는 크기</b>로 나눕니다.</aside>
-
-        </section>
-
-        <section id="sec-2" class="block">
           <span class="block-step bs-together">함께 실습</span>
-          <h2>핵심 기능과 부가 기능 추가</h2>
-          <p class="desc">기본은 2.1~2.4 순서로 진행합니다. 시간이 부족하면 2.1 검색·필터와 2.2 매칭·안내 기록을 먼저 완성하고, 2.3 비교와 2.4 현황은 남은 시간에 이어갑니다.</p>
-          <p class="time-note">※ 부가 기능 11개와 2.5 스킬 시연은 핵심 실습을 마친 뒤 시간이 남을 때만 진행합니다.</p>
-          <h3 class="sub-title"><span class="sub-num">2.1</span>통합 검색과 상세 필터</h3>
+          <h2>핵심 기능과 부가 기능</h2>
+          <h4 class="mini-title">기능 하나씩, 4가지를 담아 요청하기</h4>
+          <p class="desc">기능은 하나씩 나누고, <b>무엇을·어떻게·무엇이 보이고·어떻게 확인할지</b>를 함께 말합니다. 기능 하나는 <b>10분 안에 만들고 확인할 수 있는 크기</b>로 나눕니다.</p>
+          <div class="kgrid four rows-align req-flow" style="--r:6"><article class="kcard is-weak"><span class="kcard-tag">아쉬운 예</span><h4>한 번에 다 요청</h4><dl><div><dt>요청</dt><dd>"필터, 매칭, 브리핑, 엑셀 저장 다 넣어줘"</dd></div><div><dt>결과</dt><dd>한꺼번에 바뀌어 화면이 복잡해집니다</dd></div><div><dt>확인</dt><dd>어디가 고장 났는지 찾기 어렵습니다</dd></div><div><dt>되돌리기</dt><dd>모든 기능이 함께 사라집니다</dd></div></dl></article><article class="kcard is-flow"><span class="kcard-tag">① 담을 4가지</span><h4>요청에 함께 말하기</h4><dl><div><dt>무엇을</dt><dd>만들 기능</dd></div><div><dt>어떻게</dt><dd>사용자가 하는 행동</dd></div><div><dt>무엇이</dt><dd>그러면 보이는 결과</dd></div><div><dt>확인</dt><dd>내가 눌러 볼 방법</dd></div></dl></article><article class="kcard is-flow"><span class="kcard-tag">② 좋은 예</span><h4>기능 하나씩 요청하기</h4><dl><div><dt>요청</dt><dd>"먼저 상세 필터만 만들어줘"</dd></div><div><dt>결과</dt><dd>바뀐 곳이 한 군데라 보기 쉽습니다</dd></div><div><dt>확인</dt><dd>바로 눌러 보고 맞는지 판단합니다</dd></div><div><dt>되돌리기</dt><dd>그 기능만 되돌리고 다시 요청합니다</dd></div></dl></article><article class="kcard is-flow"><span class="kcard-tag">③ 예시</span><h4>상세 필터</h4><dl><div><dt>무엇을</dt><dd>"상세 필터를 넣어 줘"</dd></div><div><dt>어떻게</dt><dd>"지역과 분야를 고르면"</dd></div><div><dt>무엇이</dt><dd>"맞는 공고만 남게 해줘"</dd></div><div><dt>확인</dt><dd>"대전 + 사업화로 결과 수를 볼게"</dd></div></dl></article></div>
+          <p class="desc">기본은 1.1~1.5 순서로 진행하고, 시간이 부족하면 1.1~1.3을 먼저 완성한 뒤 1.4 비교와 1.5 현황은 남은 시간에 이어갑니다.</p>
+          <h3 class="sub-title"><span class="sub-num">1.1</span>통합 검색과 상세 필터</h3>
           <p class="desc"><b>짧은 검색창 하나</b>로 찾고, <b>상세 필터</b>는 필요할 때 펼쳐 씁니다.</p>
-          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>상단 <b>접수 중</b> 카드를 누르고, 검색창에 <b>실증</b>을 넣어 검색합니다</li><li><b>상세 필터</b>를 펼쳐 대전 + 사업화를 고릅니다</li><li>새로고침해도 조건이 남는지, <b>초기화</b>로 풀리는지 봅니다</li></ul><div class="prompt"><span class="tip-q prompt-tip" tabindex="0" role="button" aria-label="이 프롬프트 설명 보기" data-tip="이 프롬프트는 이렇게 짜여 있습니다&#10;· 상단 요약 · 검색 · 상세 필터 · 정렬 · 화면 5덩어리로 나눠 요청합니다&#10;· 상단 요약 카드는 접수 상태를 한 번에 고르는 바로가기로 씁니다&#10;· 검색창 길이, 버튼 위치, 필터 상자 모양까지 구체적으로 정합니다&#10;· 필터는 데이터를 먼저 보고 실제 항목과 값으로 만들게 합니다(API 데이터는 항목이 다를 수 있습니다)&#10;· 필터 항목과 공고 수 표시로 고르기 쉽게 합니다&#10;· 칩·결과 수·안내 문구로 지금 상태가 보이게 합니다&#10;· 마지막 줄에 확인할 방법을 적어 결과를 바로 검증합니다"></span><pre class="has-tips">레이더 위에 검색창을 하나 만들어서, 보통 검색처럼 쓰게 해줘.
+          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>상단 <b>접수 중</b> 카드를 누르고, 검색창에 <b>실증</b>을 넣어 검색합니다</li><li><b>상세 필터</b>를 펼쳐 대전 + 사업화를 고릅니다</li><li>새로고침해도 조건이 남는지, <b>초기화</b>로 풀리는지 봅니다</li></ul><div class="prompt"><span class="tip-q prompt-tip" tabindex="0" role="button" aria-label="이 프롬프트 설명 보기" data-tip="이 프롬프트는 이렇게 짜여 있습니다&#10;· 상단 요약 · 검색 · 상세 필터 · 정렬 · 화면 5덩어리로 나눠 요청합니다&#10;· 상단 요약 카드는 접수 상태를 한 번에 고르는 바로가기로 씁니다&#10;· 검색창 길이, 버튼 위치, 필터 상자 모양까지 구체적으로 정합니다&#10;· 필터는 데이터를 먼저 보고 실제 항목과 값으로 만들게 합니다(내 데이터는 항목이 다를 수 있습니다)&#10;· 필터 항목과 공고 수 표시로 고르기 쉽게 합니다&#10;· 칩·결과 수·안내 문구로 지금 상태가 보이게 합니다&#10;· 마지막 줄에 확인할 방법을 적어 결과를 바로 검증합니다"></span><pre class="has-tips">레이더 위에 검색창을 하나 만들어서, 보통 검색처럼 쓰게 해줘.
 
 상단 요약
 - 맨 위 전체 공고·접수 중·접수 예정·마감 카드를 누를 수 있게 해줘.
@@ -84,10 +76,12 @@
 검색
 - 요약 카드 아래에 흰 상자를 하나 두고, 첫 줄에 검색창(가로 480px 정도)과 '상세 필터'·'검색' 버튼을 나란히 붙여 줘.
 - 검색창에 단어를 넣고 엔터나 '검색'을 누르면 공고명·키워드·지원 내용에서 찾아 줘.
+- 검색창 위에 관심 키워드를 등록하고 지울 수 있는 칸을 만들고, 등록한 키워드로도 공고를 찾아 줘. 키워드가 없으면 전체 공고를 보여 주고, 키워드는 새로고침해도 남게 로컬 스토리지에 저장해줘.
+- '내 설정 초기화' 버튼을 만들어서, 이 브라우저에 저장한 스크랩과 키워드만 지우고 공고 데이터는 그대로 두게 해줘.
 - '상세 필터' 버튼에는 아래 화살표를 넣고, 누를 때만 구분선 아래로 조건이 펼쳐지게 해줘. 펼쳐져 있을 때는 버튼을 파란색으로 바꾸고 화살표를 위로 돌려 줘.
 
 상세 필터
-- 먼저 지금 불러오는 공고 데이터를 열어 어떤 항목과 값이 들어 있는지 보고, 그걸 기준으로 필터를 만들어 줘. API로 받은 데이터는 항목 이름이나 값이 가상 데이터와 다를 수 있어.
+- 먼저 지금 불러오는 공고 데이터를 열어 어떤 항목과 값이 들어 있는지 보고, 그걸 기준으로 필터를 만들어 줘. 내 데이터는 항목 이름이나 값이 가상 데이터와 다를 수 있어.
 - 데이터에 있으면 지역, 지원 분야, 창업 단계, 신청 대상, 주관기관, 접수 상태(접수 예정 / 접수 중 / 마감)를 넣고, 여러 개를 함께 고를 수 있게 해줘.
 - 데이터에 없는 항목은 빼고, 필터로 쓰면 좋을 다른 항목이 보이면 만들기 전에 나에게 먼저 알려 줘.
 - 항목마다 테두리 있는 상자로 묶고, 상자 이름은 테두리 위에 걸쳐 보여 줘. 상자는 두 개씩 나란히 놓고, 안의 체크박스는 한 줄에 여러 개 이어서 놓아 줘.
@@ -107,24 +101,33 @@
 - 검색어, 고른 조건, 정렬은 새로고침해도 남게 해줘.
 
 상단 '접수 중' 카드를 누른 뒤 '실증'을 검색하고, 상세 필터에서 대전 + 사업화를 골랐을 때 결과 수가 맞는지 확인해 볼게.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
-          <h3 class="sub-title"><span class="sub-num">2.2</span>입주기업 매칭과 안내 완료 기록</h3>
+          <h3 class="sub-title"><span class="sub-num">1.2</span>D-day와 준비 마감 계산하기</h3>
+          <p class="desc">공휴일 파일로 <b>D-day</b>와 <b>내부 준비 마감</b>을 계산합니다.</p>
+          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>프롬프트를 보냅니다</li><li>카드의 D-day와 준비 마감을 확인합니다</li><li>12/25 앞뒤로 끝나는 공고의 준비 마감이 공휴일을 건너뛰는지 봅니다</li><li>'마감 공고 숨기기'를 체크하면 지난 공고가 빠지는지 봅니다</li></ul><div class="prompt"><span class="tip-q prompt-tip" tabindex="0" role="button" aria-label="이 프롬프트 설명 보기" data-tip="이 프롬프트는 이렇게 짜여 있습니다&#10;· D-day 계산 기준(한국 날짜, 당일, 지난 공고)을 정확히 줍니다&#10;· 접수 마감일은 바꾸지 않게 못 박습니다&#10;· 준비 마감은 3영업일 전, 주말·공휴일 제외로 계산합니다&#10;· 마감 가까운 순서로 정렬합니다&#10;· 지난 공고 숨기기와 준비 마감 이유 문구도 받습니다"></span><pre class="has-tips">공고 카드마다 D-day와 내부 준비 마감을 보여 줘.
+- D-day는 한국 날짜 기준 '접수 마감일 − 오늘'로 계산하고, 당일은 D-day, 지난 공고는 '마감'으로 보여 줘.
+- 접수 마감일은 공휴일 때문에 바꾸지 말아줘.
+- 내부 준비 마감은 접수 마감일에서 3영업일 전으로 하고, 주말과 공휴일 파일의 날짜는 빼고 계산해줘.
+- 준비 마감 날짜 옆에 '주말·공휴일 제외 3영업일 전'이라고 이유를 작게 적어줘.
+- '마감 공고 숨기기' 체크 칸을 만들어서, 체크하면 지난 공고를 목록에서 빼줘.
+- 정렬 선택 목록의 '마감 임박순'이 이 D-day 기준으로 정렬되게 해줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
+          <h3 class="sub-title"><span class="sub-num">1.3</span>입주기업 매칭과 안내 완료 기록</h3>
           <p class="desc">공고에 맞는 입주기업을 <b>표에서 골라</b> 한 번에 안내 문구를 쓰고, 실제로 안내한 기업만 <b>완료</b>로 남깁니다.</p>
-          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>'대전 AI 서비스 실증 지원'을 눌러 맞는 기업과 매칭 이유를 봅니다</li><li>기업 두 곳을 체크하고 안내 문구를 고친 뒤 '안내 완료'를 누릅니다</li><li>새로고침해도 안내 상태와 날짜가 남는지 봅니다</li></ul><div class="prompt"><span class="tip-q prompt-tip" tabindex="0" role="button" aria-label="이 프롬프트 설명 보기" data-tip="이 프롬프트는 이렇게 짜여 있습니다&#10;· 첫 줄에 화면 순서(공고 정보 → 매칭 표 → 공통 안내)를 정해 줍니다&#10;· 맞는 기준(지역·창업 단계·관심 키워드)을 정해 줍니다&#10;· 매칭 이유 칸으로 왜 맞는지 바로 확인합니다&#10;· 체크박스로 여러 기업을 골라 한 번에 안내합니다&#10;· 완료로 치는 경우와 아닌 경우를 분명히 합니다"></span><pre class="has-tips">공고 상세 화면을 위에서 아래로 공고 정보 → 매칭 입주기업 표 → 선택 기업 공통 안내 순서로, 가로를 꽉 채워 쌓아 줘.
+          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>'대전 AI 서비스 실증 지원'을 눌러 맞는 기업과 매칭 이유를 봅니다</li><li>기업 두 곳을 체크하고 안내 문구를 고친 뒤 '안내 완료'를 누릅니다</li><li>새로고침해도 안내 상태와 날짜가 남는지 봅니다</li></ul><div class="prompt"><span class="tip-q prompt-tip" tabindex="0" role="button" aria-label="이 프롬프트 설명 보기" data-tip="이 프롬프트는 이렇게 짜여 있습니다&#10;· 첫 줄에 화면 순서(공고 정보 → 매칭 표 → 공통 안내)를 정해 줍니다&#10;· 맞는 기준(지역·창업 단계·관심 키워드)을 정해 줍니다&#10;· 매칭 이유 칸으로 왜 맞는지 바로 확인합니다&#10;· 체크박스로 여러 기업을 골라 한 번에 안내하고, 복사 버튼으로 문구를 바로 가져갑니다&#10;· 완료로 치는 경우와 아닌 경우를 분명히 합니다"></span><pre class="has-tips">공고 상세 화면을 위에서 아래로 공고 정보 → 매칭 입주기업 표 → 선택 기업 공통 안내 순서로, 가로를 꽉 채워 쌓아 줘.
 표에는 이 공고에 맞는 입주기업만 보여 줘. 지역(전국 공고는 모두)과 창업 단계가 같고 관심 키워드가 하나 이상 겹치는 기업만 고르고, 매칭 이유 칸에 겹친 키워드를 적어 줘.
-표 맨 앞에 체크박스를 두고, 표 아래 '선택 기업 공통 안내'에서 체크한 기업들의 안내 문구와 메모를 한 번에 쓰게 해줘. 안내 문구는 기업명과 공고 내용이 들어간 채로 나오고 바로 고칠 수 있게 해줘.
+표 맨 앞에 체크박스를 두고, 표 아래 '선택 기업 공통 안내'에서 체크한 기업들의 안내 문구와 메모를 한 번에 쓰게 해줘. 안내 문구는 기업명과 공고 내용이 들어간 채로 나오고 바로 고칠 수 있게 하고, 문구 옆에 '복사' 버튼을 넣어 줘.
 '안내 완료'를 누르면 표의 안내 상태 칸에 안내 완료와 날짜가 남고, 한 번 더 누르면 취소되게 해줘. 문구를 복사만 한 건 완료로 치지 말아줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
-          <h3 class="sub-title"><span class="sub-num">2.3</span>공고 비교 <small class="lv lv-adv">빠르게 따라 하기</small></h3>
-          <p class="desc">비슷한 공고를 <b>최대 5개</b>까지 나란히 놓고 차이를 보고, 비교한 내역은 <b>비교 이력</b>으로 남깁니다.</p>
-          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>카드 3개에서 스크랩(★) 앞 <b>비교 담기 아이콘</b>을 누릅니다</li><li>아래에서 올라온 비교 바에서 '비교하기'를 누릅니다</li><li>상단 '비교 이력'에 방금 비교가 남는지 봅니다</li></ul><div class="prompt"><span class="tip-q prompt-tip" tabindex="0" role="button" aria-label="이 프롬프트 설명 보기" data-tip="이 프롬프트는 이렇게 짜여 있습니다&#10;· 아이콘 위치와 스타일을 스크랩 아이콘에 맞춥니다&#10;· 담기·빼기·최대 5개 규칙을 정합니다&#10;· 담으면 비교 바가 아래에서 올라오게 합니다&#10;· 닫기를 누르면 담은 공고를 비우고 비교 바를 내립니다&#10;· 비교할 항목을 나열하고 다른 칸은 색으로 표시합니다&#10;· 비교 이력을 메뉴로 남겨 다시 열어 보게 합니다"></span><pre class="has-tips">공고 카드마다 스크랩(★) 아이콘 바로 앞에 같은 스타일의 '비교 담기' 아이콘을 넣어 줘. 담으면 아이콘이 채워지고, 다시 누르면 빠지게 해줘.
-최대 5개까지 담고, 6번째를 누르면 '5개까지 비교할 수 있어요'라고 알려 줘.
+          <h3 class="sub-title"><span class="sub-num">1.4</span>공고 비교 <small class="lv lv-adv">빠르게 따라 하기</small></h3>
+          <p class="desc">비슷한 공고를 <b>최대 3개</b>까지 나란히 놓고 차이를 보고, 비교한 내역은 <b>비교 이력</b>으로 남깁니다.</p>
+          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>카드 3개에서 스크랩(★) 앞 <b>비교 담기 아이콘</b>을 누릅니다</li><li>아래에서 올라온 비교 바에서 '비교하기'를 누릅니다</li><li>상단 '비교 이력'에 방금 비교가 남는지 봅니다</li></ul><div class="prompt"><span class="tip-q prompt-tip" tabindex="0" role="button" aria-label="이 프롬프트 설명 보기" data-tip="이 프롬프트는 이렇게 짜여 있습니다&#10;· 아이콘 위치와 스타일을 스크랩 아이콘에 맞춥니다&#10;· 담기·빼기·최대 3개 규칙을 정합니다&#10;· 담으면 비교 바가 아래에서 올라오게 합니다&#10;· 닫기를 누르면 담은 공고를 비우고 비교 바를 내립니다&#10;· 비교할 항목을 나열하고 다른 칸은 색으로 표시합니다&#10;· 비교 이력을 메뉴로 남겨 다시 열어 보게 합니다"></span><pre class="has-tips">공고 카드마다 스크랩(★) 아이콘 바로 앞에 같은 스타일의 '비교 담기' 아이콘을 넣어 줘. 담으면 아이콘이 채워지고, 다시 누르면 빠지게 해줘.
+최대 3개까지 담고, 4번째를 누르면 '3개까지 비교할 수 있어요'라고 알려 줘.
 하나라도 담으면 화면 아래에서 비교 바가 올라와 담은 공고와 '비교하기' 버튼을 보여 주고, X를 누르면 빠지게 해줘. 다 빼면 비교 바는 내려가게 해줘.
 비교 바와 비교표 창에는 '닫기' 버튼을 두고, 닫으면 담은 공고를 모두 비우고 비교 바도 내려가게 해줘.
 '비교하기'를 누르면 지원 분야·신청 대상·창업 단계·지역·접수 기간·마감까지 남은 날·지원 내용을 나란히 표로 보여 주고, 서로 다른 칸은 색으로 표시해줘.
 비교할 때마다 날짜와 공고 목록을 비교 이력으로 남기고, 상단 메뉴에 '비교 이력'을 추가해 최근 순으로 보여 줘. 이력을 누르면 그 비교표를 다시 열고, 하나씩 지울 수 있게 해줘.
 담은 공고와 비교 이력은 새로고침해도 남게 해줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
-          <h3 class="sub-title"><span class="sub-num">2.4</span>현황 대시보드와 할 일</h3>
+          <h3 class="sub-title"><span class="sub-num">1.5</span>현황 대시보드와 할 일</h3>
           <div class="desc-row"><p class="desc">공고 현황, <b>내가 다음에 할 일</b>, 주간 브리핑을 '현황' 메뉴의 탭으로 봅니다.</p><div class="map-head"><a class="dl-sample" href="../samples/5_2%20startup-radar/index.html" target="_blank" rel="noopener" aria-label="예시 프로토타이핑 새 창으로 열기">예시 프로토타이핑<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div></div>
-          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>프롬프트를 보내고 '현황'에서 세 탭을 차례로 눌러 봅니다</li><li>공고 상세에서 기업을 골라 '안내 완료'를 누릅니다</li><li>'내 업무'에서 그 할 일이 사라지고 이번 주 숫자가 1 늘었는지 봅니다</li></ul><div class="prompt"><span class="tip-q prompt-tip" tabindex="0" role="button" aria-label="이 프롬프트 설명 보기" data-tip="이 프롬프트는 이렇게 짜여 있습니다&#10;· 기존 '주간 브리핑' 메뉴를 '현황'으로 바꿔 메뉴가 겹치지 않게 합니다&#10;· 탭마다 보여 줄 차트·할 일·표를 구체적으로 적습니다&#10;· 할 일 3가지 기준을 정해 오늘 할 일을 먼저 보여 줍니다&#10;· 외부 라이브러리 없이 만들게 해 더블클릭으로 열리게 합니다&#10;· 마지막 줄에 확인할 방법을 적습니다"></span><pre class="has-tips">상단 메뉴의 '주간 브리핑'을 '현황'으로 바꾸고, 그 안을 탭 3개로 나눠 줘. 차트는 외부 라이브러리 없이 만들어 줘.
+          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>프롬프트를 보내고 '현황'에서 세 탭을 차례로 눌러 봅니다</li><li>공고 상세에서 기업을 골라 '안내 완료'를 누릅니다</li><li>'내 업무'에서 그 할 일이 사라지고 이번 주 숫자가 1 늘었는지 봅니다</li></ul><div class="prompt"><span class="tip-q prompt-tip" tabindex="0" role="button" aria-label="이 프롬프트 설명 보기" data-tip="이 프롬프트는 이렇게 짜여 있습니다&#10;· 기존 '주간 브리핑' 메뉴를 '현황'으로 바꿔 메뉴가 겹치지 않게 합니다&#10;· 탭마다 보여 줄 차트·할 일·표를 구체적으로 적습니다&#10;· 할 일 3가지 기준을 정해 오늘 할 일을 먼저 보여 줍니다&#10;· 외부 라이브러리 없이 만들게 해 더블클릭으로 열리게 합니다&#10;· 주간 브리핑은 이번 주(월~일)에 스크랩했거나 마감이 이번 주인 공고를 모아 안내 내역과 함께 보여 주고, 한 번에 복사하게 합니다&#10;· 마지막 줄에 확인할 방법을 적습니다"></span><pre class="has-tips">상단 메뉴의 '주간 브리핑'을 '현황'으로 바꾸고, 그 안을 탭 3개로 나눠 줘. 차트는 외부 라이브러리 없이 만들어 줘.
 
 공고 현황
 - 지역별 공고 수 막대, 지원 분야 비율, 마감 분포(이번 주 / 2주 안 / 그 이후)를 보여 줘.
@@ -136,7 +139,10 @@
 - 할 일마다 공고명, 남은 날짜, 해야 할 일을 한 줄로 보여 주고, 누르면 그 공고 상세로 가게 해줘.
 
 주간 브리핑
-- 이번 주 마감과 접수 중 공고를 표로 나누고, 이번 주 안내 완료 내역을 아래에 붙여 줘.
+- 이번 주(월~일)에 스크랩했거나 접수 마감이 이번 주인 공고를 마감이 가까운 순서로 모아 줘.
+- 공고별로 마감일, 안내한 기업·안내 여부를 보여 주고, 이번 주 안내 완료 내역도 함께 보여 줘.
+- 이번 주에 스크랩한 공고가 없으면 안내 문구를 보여 줘.
+- '한 번에 복사' 버튼을 두고, 누르면 이 목록이 글로 복사되게 해줘.
 - 인쇄 버튼을 두고, 인쇄할 때 표가 페이지 중간에서 잘리지 않게 해줘.
 
 공고 상세에서 기업을 골라 안내 완료를 누르면, '내 업무'에서 그 할 일이 사라지고 이번 주 안내 완료 숫자가 1 늘어나는지 확인해 볼게.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
@@ -170,17 +176,6 @@
 밝게·어둡게 테마와 글자 크기(보통·크게)를 고를 수 있게 하고, 고른 설정은 다음에 열어도 남게 해줘.
 어두운 테마에서도 D-day와 배지 색이 잘 보이는지 확인해 볼게.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></details>
           </details>
-          <div class="demo-block">
-          <h3 class="sub-title"><span class="sub-num">2.5</span>스킬 이해하고 만들기 <small class="lv lv-demo">강사 시연</small></h3>
-          <p class="desc">자주 하는 절차를 <b>스킬(Skill)</b>로 묶어 두면 Codex가 필요할 때 꺼내 씁니다.</p>
-          <div class="kgrid three rows-align" style="--r:6"><article class="kcard"><span class="kcard-tag">개념</span><h4>스킬이란</h4><p class="kcard-role">절차를 담은 폴더 하나</p><dl><div><dt>구성</dt><dd>지시문(SKILL.md)과 필요하면 참고 자료·스크립트</dd></div><div><dt>읽기</dt><dd>평소엔 이름과 설명만 보고, 쓸 때 전체를 읽음</dd></div><div><dt>차이</dt><dd>AGENTS.md는 늘 지키는 규칙, 스킬은 필요할 때 꺼내는 절차</dd></div></dl></article><article class="kcard"><span class="kcard-tag">Codex가 쓰는 경우</span><h4>알아서 골라 씁니다</h4><p class="kcard-role">이미 들어 있는 스킬도 있습니다</p><dl><div><dt>기본</dt><dd>스킬 만들기(skill-creator)처럼 Codex에 들어 있는 스킬</dd></div><div><dt>자동</dt><dd>요청이 스킬 설명과 맞으면 Codex가 스스로 골라 씀</dd></div><div><dt>부르기</dt><dd>입력창에 <b>@</b>를 쓰고 스킬 이름을 골라 씀</dd></div></dl></article><article class="kcard kcard-main"><span class="kcard-tag">내가 만드는 방법</span><h4>말로 만들거나 직접 씁니다</h4><p class="kcard-role">이 프로젝트에서만 쓰는 스킬</p><dl><div><dt>말로</dt><dd><b>@skill-creator</b>에게 원하는 절차를 설명</dd></div><div><dt>직접</dt><dd><b>.agents/skills/이름/SKILL.md</b>에 이름·설명·지시문</dd></div><div><dt>적용</dt><dd>만든 뒤 Codex를 다시 시작하면 목록에 나타남</dd></div></dl></article></div>
-          <div class="prompt-flow"><ul class="prompt-steps" aria-label="시연 순서"><li><b>@skill-creator</b>로 시작해 프롬프트를 보냅니다</li><li>Codex가 묻는 질문에 답해 스킬을 완성합니다</li><li>Codex를 다시 시작하고 <b>새 공고:</b> 한 줄로 불러 봅니다</li></ul><div class="prompt"><span class="tip-q prompt-tip" tabindex="0" role="button" aria-label="이 프롬프트 설명 보기" data-tip="이 프롬프트는 이렇게 짜여 있습니다&#10;· @skill-creator로 스킬 만들기를 부릅니다&#10;· 스킬 이름과 언제 부르는지(새 공고:)를 정합니다&#10;· 스킬이 할 일(CSV 추가·data.js·매칭 수 안내)을 순서대로 적습니다&#10;· 지시문만으로 만들고, 부르는 법까지 알려 받습니다"></span><pre class="has-tips">@skill-creator
-이 프로젝트에서 쓸 '새 공고 추가' 스킬을 만들어줘.
-내가 '새 공고:'로 시작해서 공고명, 지원 분야, 지역, 창업 단계, 접수 마감일, 키워드를 말하면
-data/startup-programs.csv에 한 줄을 추가하고, data/data.js를 다시 만들고,
-새 공고에 맞는 입주기업이 몇 곳인지와 화면에서 확인하는 방법을 알려 주는 스킬이야.
-스크립트 없이 지시문만으로 만들어 주고, 다 되면 어떻게 부르는지 알려줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
-          </div>
           <aside class="callout tip"><b>핵심</b> 핵심 기능부터 <b>요청 → 확인</b>을 반복하고, 부가 기능은 시간과 필요에 맞게 골라 더합니다.</aside>
 
         </section>
@@ -188,21 +183,63 @@ data/startup-programs.csv에 한 줄을 추가하고, data/data.js를 다시 만
 
 
 
+        <section id="sec-2" class="block">
+          <span class="block-step bs-solo">각자 실습</span>
+          <h2>내 레이더 다듬기</h2>
+          <h3 class="sub-title"><span class="sub-num">2.1</span>바꾸고 싶은 곳 골라 고치기</h3>
+          <p class="desc">여기까지 만든 레이더에서 <b>내가 바꾸고 싶은 화면과 문구</b>를 골라 직접 고쳐 봅니다. 2차 작업에 들어가기 전에 한 번 더 다듬는 시간입니다. 고칠 곳은 1교시에 배운 <b>컴포넌트 이름</b>(헤더, 히어로, 카드, 배지 등)으로 말하면 정확합니다.</p>
+          <div class="kgrid three rows-align" style="--r:5"><article class="kcard"><span class="kcard-tag">화면 UI</span><h4>모양과 배치 바꾸기</h4><p class="kcard-role">레이아웃·컴포넌트</p><dl><div><dt>예</dt><dd>"공고 카드를 PC에서는 한 줄에 3개, 휴대폰에서는 1개씩 보여 줘"</dd></div><div><dt>예</dt><dd>"목록 끝의 페이지 번호를 없애고, 누를 때마다 9건씩 더 나오는 '더 보기' 버튼으로 바꿔줘"</dd></div></dl></article><article class="kcard"><span class="kcard-tag">문구·브랜드</span><h4>우리 센터답게 바꾸기</h4><p class="kcard-role">이름·색·문구</p><dl><div><dt>예</dt><dd>"헤더의 서비스 이름을 '우리 센터 지원사업 레이더'로 바꿔줘"</dd></div><div><dt>예</dt><dd>"공고가 없을 때 '조건에 맞는 공고가 없어요. 필터를 줄여 보세요'라고 보여 줘"</dd></div></dl></article><article class="kcard"><span class="kcard-tag">작은 움직임</span><h4>눈에 잘 띄게 다듬기</h4><p class="kcard-role">모션·강조</p><dl><div><dt>예</dt><dd>"카드에 마우스를 올리면 0.2초 동안 4px 위로 뜨고 그림자가 진해지게 해줘"</dd></div><div><dt>예</dt><dd>"스크랩한 공고 카드는 배경을 연노랑(#FFF8E1)으로 바꿔줘"</dd></div></dl></article></div>
+          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>위 예시에서 고르거나 내가 바꾸고 싶은 것을 <b>1~2개</b> 정합니다</li><li>프롬프트의 {}를 채워 보냅니다</li><li>새로고침해서 하나씩 확인하고, 마음에 안 들면 되돌려 달라고 합니다</li></ul><div class="prompt"><span class="tip-q prompt-tip" tabindex="0" role="button" aria-label="이 프롬프트 설명 보기" data-tip="이 프롬프트는 이렇게 짜여 있습니다&#10;· {바꾸고 싶은 것}에 위 예시나 내 생각을 1~2개 넣습니다&#10;· 하나씩 고치게 해 무엇이 바뀌었는지 바로 확인합니다&#10;· 마음에 안 들면 되돌릴 수 있게 해 둡니다&#10;· 새 화면은 다음 순서에서 만들므로 건드리지 않게 합니다"></span><pre class="has-tips">지금까지 만든 레이더를 내 업무에 맞게 조금 다듬고 싶어. 아래 것을 하나씩 고쳐줘.
+- <span class="prompt-placeholder">{바꾸고 싶은 것 1}</span>
+- <span class="prompt-placeholder">{바꾸고 싶은 것 2}</span>
+하나 끝날 때마다 바뀐 곳과 확인 방법을 짧게 알려 주고, 마음에 안 들면 되돌릴 수 있게 해줘.
+신청·평가 현황 같은 새 화면은 다음 순서에서 만들 거니까 지금은 만들지 마.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
+          <ul class="checks"><li>신청·평가 현황 같은 새 화면은 다음 순서에서 만드니 지금은 만들지 않습니다</li></ul>
+          <aside class="callout tip"><b>핵심</b> 2차 작업 전에, 지금까지 만든 화면과 문구를 <b>내 업무에 맞게</b> 한 번 더 다듬습니다.</aside>
+
+        </section>
+
+
+        <section id="sec-3" class="block">
+          <span class="block-step bs-together">함께 실습</span>
+          <h2>2차 작업: 신청·평가 현황</h2>
+          <p class="desc">3교시에서 정한 <b>2차 작업</b>으로, 업무 흐름을 안내 뒤의 단계까지 <b>확장</b>합니다. 안내한 기업이 신청한 뒤의 서류 확인부터 <b>최종 선정</b>까지 보는 화면을 더합니다.</p>
+          <h3 class="sub-title"><span class="sub-num">3.1</span>신청서류 확인부터 단계 나누기</h3>
+          <p class="desc">제출서류를 체크하고 <b>적정성 검토 → 서류평가 → 발표평가</b> 단계로 넘어가게 합니다.</p>
+          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>프롬프트를 보내고 상단 메뉴의 '신청·평가'를 엽니다</li><li>제출서류를 모두 체크한 기업이 다음 단계로 넘어가는지 봅니다</li><li>화면에서 모집 규모를 바꿔 서류평가를 건너뛰는지 봅니다</li></ul><div class="prompt"><span class="tip-q prompt-tip" tabindex="0" role="button" aria-label="이 프롬프트 설명 보기" data-tip="이 프롬프트는 이렇게 짜여 있습니다&#10;· 안내 완료한 입주기업을 신청 기업으로 이어 받아 앞 단계와 연결합니다&#10;· 3교시 업무 흐름의 단계 순서를 그대로 줍니다&#10;· 제출서류를 체크해야 다음 단계로 넘어가게 규칙을 정합니다&#10;· 신청 기업이 모집 규모의 2배수 이내면 서류평가를 건너뜁니다&#10;· 가상 데이터만 쓰고 평가위원 개인정보는 저장하지 않게 합니다&#10;· 새로고침해도 남게 하고 확인할 방법을 적습니다"></span><pre class="has-tips">상단 메뉴에 '신청·평가'를 추가해 줘. 공고 하나를 고르면, 그 공고에 안내 완료한 입주기업을 신청 기업으로 가져와 단계별로 관리하는 화면이야. 신청 기업이 8곳보다 적으면 입주기업 10곳 중에서 가상 신청 기업으로 8곳까지 채워 줘.
+- 단계는 신청서류 확인 → 적정성 검토 → 서류평가 → 발표평가 → 최종 선정이야. 기업마다 지금 단계와 통과 여부를 보여 줘.
+- 기업마다 제출서류를 체크하게 해줘. 필수 5종(신청서, 사업계획서, 사업자등록증, 재무제표, 개인정보 동의서)을 모두 체크해야 적정성 검토로 넘어가게 하고, IR 자료는 선택으로 해줘.
+- 신청 기업 수가 모집 규모의 2배수 이내면 서류평가를 건너뛰고 발표평가로 가게 해줘. 모집 규모는 공고마다 숫자로 적어 두고, 화면에서 바꿔 볼 수 있게 해줘.
+- 가상 데이터만 쓰고, 평가위원 이름 같은 개인정보는 저장하지 마.
+- 체크한 내용은 새로고침해도 남게 해줘.
+필수 서류를 하나 빼고 체크했을 때 다음 단계로 못 넘어가는지 확인해 볼게.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
+          <h3 class="sub-title"><span class="sub-num">3.2</span>발표평가 점수와 최종 선정</h3>
+          <p class="desc">항목별 점수를 넣어 <b>합계 100점</b>으로 계산하고, 기준 점수를 넘은 기업 중 높은 순서로 선정합니다.</p>
+          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>프롬프트를 보내고 발표평가 단계의 기업에 항목별 점수를 넣어 봅니다</li><li>합계와 순위가 자동으로 바뀌는지 봅니다</li><li>점수를 바꿔 기준 점수 아래 기업이 선정에서 빠지는지 봅니다</li></ul><div class="prompt"><span class="tip-q prompt-tip" tabindex="0" role="button" aria-label="이 프롬프트 설명 보기" data-tip="이 프롬프트는 이렇게 짜여 있습니다&#10;· 평가 항목과 배점을 정해 합계가 100점이 되게 합니다&#10;· 기준 점수 70점을 정해 통과 여부를 가릅니다&#10;· 기준 점수를 넘은 기업 중 점수가 높은 순으로 선정합니다&#10;· 점수는 가상 값만 쓰게 합니다&#10;· 점수를 바꿔 선정이 달라지는지 확인합니다"></span><pre class="has-tips">발표평가 단계 기업에 평가 점수를 넣는 칸을 만들어 줘.
+- 평가 항목은 사업성 30점, 기술성 30점, 성장 가능성 20점, 팀 역량 20점이야. 항목별로 배점 안에서만 입력되게 하고, 합계를 100점 만점으로 자동으로 계산해 줘.
+- 기준 점수는 70점이야. 70점 이상인 기업만 통과로 보고, 통과한 기업을 합계가 높은 순서로 순위를 매겨 줘.
+- 순위가 높은 기업부터 모집 규모만큼 '최종 선정'으로 표시해 줘.
+- 점수는 가상 값만 써 줘.
+점수를 바꿨을 때 순위와 최종 선정이 바뀌는지, 69점 기업이 빠지는지 확인해 볼게.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
+          <aside class="callout tip"><b>핵심</b> 새 화면도 기능을 <b>하나씩</b> 나눠 같은 방식으로 요청하면, 단계와 선정 규칙을 확인하며 쌓을 수 있습니다.</aside>
+
+        </section>
+
         <section id="sec-summary" class="block wrap-block">
           <span class="block-step bs-wrap">정리</span>
           <div class="wrapup">
             <h2>스스로 점검</h2>
             <div class="selfcheck">
-            <label><input type="checkbox"> 기능 하나를 10분 안에 만들 크기로 나눌 수 있다</label>
-            <label><input type="checkbox"> 요청에 확인 방법까지 담을 수 있다</label>
+            <label><input type="checkbox"> 기능을 하나씩, 확인 방법까지 담아 요청할 수 있다</label>
+            <label><input type="checkbox"> 공휴일로 D-day와 준비 마감을 계산할 수 있다</label>
             <label><input type="checkbox"> 검색·필터·공고 비교와 비교 이력이 동작하는지 확인할 수 있다</label>
             <label><input type="checkbox"> 입주기업 매칭과 안내 완료 기록을 남길 수 있다</label>
-            <label><input type="checkbox"> 스킬이 무엇인지 말할 수 있다</label>
+            <label><input type="checkbox"> 기업별 신청 단계와 최종 선정 규칙을 확인할 수 있다</label>
             </div>
           </div>
         </section>
 
-        <nav class="lesson-pager" aria-label="교시 이동"><a class="pager-link prev" href="lesson-04.html"><span class="pager-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>이전 교시</span><strong><em>4교시</em>구현 ① 화면과 데이터 불러오기</strong></a><a class="pager-link next" href="lesson-06.html"><span class="pager-label">다음 교시<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><strong><em>6교시</em>구현 ③ 기록 저장과 점검</strong></a></nav>
+        <nav class="lesson-pager" aria-label="교시 이동"><a class="pager-link prev" href="lesson-04.html"><span class="pager-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>이전 교시</span><strong><em>4교시</em>구현 ① 화면 만들고 데이터 다루기</strong></a><a class="pager-link next" href="lesson-06.html"><span class="pager-label">다음 교시<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><strong><em>6교시</em>구현 ③ 기록 저장과 점검</strong></a></nav>
       </div>
     </main>
 
