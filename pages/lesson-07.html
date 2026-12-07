@@ -29,6 +29,7 @@
         <div class="lesson-inner hero-grid">
           <div class="hero-main">
             <h1>시연·회고와 Q&amp;A</h1><nav class="hero-nav" aria-label="교시 이동"><ol class="hero-track"><li class="is-prep"><a href="lesson-00.html" aria-label="사전 점검으로 이동"><span>사전 점검</span></a></li><li class="is-done"><a href="lesson-01.html" aria-label="1교시로 이동"><span>1교시</span></a></li><li class="is-done"><a href="lesson-02.html" aria-label="2교시로 이동"><span>2교시</span></a></li><li class="is-done"><a href="lesson-03.html" aria-label="3교시로 이동"><span>3교시</span></a></li><li class="is-done"><a href="lesson-04.html" aria-label="4교시로 이동"><span>4교시</span></a></li><li class="is-done"><a href="lesson-05.html" aria-label="5교시로 이동"><span>5교시</span></a></li><li class="is-done"><a href="lesson-06.html" aria-label="6교시로 이동"><span>6교시</span></a></li><li class="is-now" aria-current="step"><a href="lesson-07.html" aria-label="7교시로 이동"><span>7교시</span></a></li></ol></nav>
+            <div class="hero-tags"><span class="hero-tags-label">이 교시에서 배우는 것</span><ul><li>시연 전 점검</li><li>GitHub 올리기</li><li>시연·발표</li><li>KPT 회고</li><li>현업 적용 계획</li><li>Q&amp;A</li></ul></div>
           </div>
           <div class="hero-goals">
             <h2><svg class="goal-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>이 시간이 끝나면</h2>
@@ -41,7 +42,7 @@
       <nav class="toc-float dock" aria-label="교안 목차">
       <div class="toc-panel" id="toc-panel" hidden>
       <p>목차</p>
-      <ol><li><a href="#sec-1">짝 테스트와 시연, 바로 고치기</a></li><li><a href="#sec-2">만든 과정 회고</a></li><li><a href="#sec-3">현업 적용 계획과 Q&amp;A</a></li><li><a href="#sec-summary">스스로 점검</a></li></ol>
+      <ol><li><a href="#sec-1">시연 전 점검</a></li><li><a href="#sec-github">GitHub에 올리기</a></li><li><a href="#sec-2">시연 및 회고</a></li><li><a href="#sec-3">현업 적용 계획</a></li><li><a href="#sec-4">Q&amp;A</a></li><li><a href="#sec-summary">스스로 점검</a></li></ol>
       </div>
       <div class="toc-panel lesson-panel" id="lesson-panel" hidden>
       <p>교시 이동</p>
@@ -52,31 +53,30 @@
 
         <section id="sec-1" class="block">
           <span class="block-step bs-practice">실습</span>
-          <h2>짝 테스트와 시연, 바로 고치기</h2>
-          <h3 class="sub-title"><span class="sub-num">1.1</span>짝 테스트와 시연 순서</h3>
-          <p class="desc">짝이 먼저 설명 없이 써 보고, 전체 앞에서 시연한 뒤 받은 의견으로 <b>그 자리에서</b> 고칩니다.</p>
-          <div class="kgrid three rows-align" style="--r:4"><article class="kcard kcard-main"><span class="kcard-tag">1단계</span><h4>짝 테스트</h4><dl><div><dt>써 보기</dt><dd>짝이 설명 없이 화면만 보고 핵심 행동을 해 봅니다</dd></div><div><dt>메모</dt><dd>막히거나 머뭇거린 곳을 그대로 적습니다</dd></div></dl></article><article class="kcard"><span class="kcard-tag">2단계</span><h4>시연과 의견 받기</h4><dl><div><dt>보여 주기</dt><dd>사용자가 끝내려는 일을 처음부터 끝까지 화면으로</dd></div><div><dt>고르기</dt><dd>짝 메모와 받은 의견 중 바로 고칠 것 하나를 정합니다</dd></div></dl></article><article class="kcard"><span class="kcard-tag">3단계</span><h4>바로 고치기</h4><dl><div><dt>요청</dt><dd>고른 의견을 Codex에 요청해 그 자리에서 고칩니다</dd></div><div><dt>다시 보기</dt><dd>고친 화면을 다시 보여 주고 확인받습니다</dd></div></dl></article></div>
-          <h3 class="sub-title"><span class="sub-num">1.2</span>시연 직전 확인</h3>
+          <h2>시연 전 점검</h2>
+          <h3 class="sub-title"><span class="sub-num">1.1</span>시연 직전 확인</h3>
           <p class="desc">시연 바로 전에 화면을 처음 상태로 맞춥니다.</p>
           <ul class="checks"><li>화면을 새로고침해서 처음 상태로 둡니다</li><li>브라우저 창을 크게 하고 글자 크기를 키웁니다</li><li>6교시 보안 확인 뒤에 바꾼 곳이 있으면 그 부분에 개인정보·키가 없는지 봅니다</li><li>잘 안 될 때를 대비해 캡처 화면을 한 장 준비합니다</li><li>PRD.md가 지금 만든 서비스와 맞는지 봅니다. 다르면 "PRD.md를 지금 만든 서비스에 맞게 업데이트해줘"라고 요청합니다</li></ul>
-          <h3 class="sub-title"><span class="sub-num">1.3</span>받은 의견으로 바로 고치기</h3>
-          <p class="desc">받은 의견 하나를 골라 Codex에 요청하고, 고친 화면을 다시 보여 줍니다.</p>
-          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>짝 메모와 받은 의견 중 <b>하나</b>를 고릅니다</li><li>문장 속 {} 두 곳(받은 의견·바꾸고 싶은 점)을 채워 보냅니다</li><li>고친 화면을 다시 보여 주고 확인받습니다</li></ul><div class="prompt"><pre>시연에서 <span class="prompt-placeholder">{누가 무엇이 불편하다고 했는지}</span>는 의견을 받았어.
-<span class="prompt-placeholder">{어떻게 바뀌면 좋을지}</span> 고쳐 줘.
-이것만 고치고, 바뀐 곳과 확인 방법을 쉬운 말로 알려줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
-          <aside class="callout tip"><b>핵심</b> 보여 주고, 의견을 받고, <b>바로 고쳐 다시 보여 주면</b> 다음 버전으로 이어지기 쉽습니다.</aside>
+        </section>
 
+        <section id="sec-github" class="block">
+          <span class="block-step bs-together">함께 실습</span>
+          <h2>GitHub에 올리기</h2>
+          <div class="desc-row"><p class="desc">시연에 따라 프로젝트를 GitHub에 올리고 한 번 설정한 뒤, Codex에게 "이 프로젝트를 깃허브에 커밋 배포해"라고 요청합니다.</p><div class="map-head"><a class="dl-sample" href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="github.com 새 창으로 열기">github.com<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div></div>
+          <aside class="callout tip"><b>주의</b> 올리기 전에 <b>API 키·비밀번호가 든 파일(.env 등)</b>이 빠져 있는지 확인합니다.</aside>
         </section>
 
         <section id="sec-2" class="block">
-          <span class="block-step bs-wrap">정리</span>
-          <h2>만든 과정 회고</h2>
-          <h3 class="sub-title"><span class="sub-num">2.1</span>KPT 회고</h3>
+          <span class="block-step bs-practice">실습</span>
+          <h2>시연 및 회고</h2>
+          <h3 class="sub-title"><span class="sub-num">3.1</span>짝 테스트와 시연 순서</h3>
+          <p class="desc">짝이 먼저 설명 없이 써 보고, 전체 앞에서 시연한 뒤 받은 의견으로 <b>그 자리에서</b> 고칩니다.</p>
+          <div class="kgrid three rows-align" style="--r:4"><article class="kcard kcard-main"><span class="kcard-tag">1단계</span><h4>짝 테스트</h4><dl><div><dt>써 보기</dt><dd>짝이 설명 없이 화면만 보고 핵심 행동을 해 봅니다</dd></div><div><dt>메모</dt><dd>막히거나 머뭇거린 곳을 그대로 적습니다</dd></div></dl></article><article class="kcard"><span class="kcard-tag">2단계</span><h4>시연과 의견 받기</h4><dl><div><dt>보여 주기</dt><dd>사용자가 끝내려는 일을 처음부터 끝까지 화면으로</dd></div><div><dt>고르기</dt><dd>짝 메모와 받은 의견 중 바로 고칠 것 하나를 정합니다</dd></div></dl></article><article class="kcard"><span class="kcard-tag">3단계</span><h4>바로 고치기</h4><dl><div><dt>요청</dt><dd>고른 의견을 Codex에 요청해 그 자리에서 고칩니다</dd></div><div><dt>다시 보기</dt><dd>고친 화면을 다시 보여 주고 확인받습니다</dd></div></dl></article></div>
+          <h3 class="sub-title"><span class="sub-num">3.2</span>KPT 회고</h3>
           <p class="desc">KPT는 Keep(계속할 것), Problem(막힌 것), Try(다음에 해 볼 것)로 돌아보는 방법입니다.</p>
           <div class="kgrid three rows-align" style="--r:4">
             <article class="kcard"><span class="kcard-tag">Keep</span><h4>잘된 점</h4><p class="kcard-role">계속 가져갈 방법</p><dl><div><dt>예시</dt><dd>기능을 하나씩 요청하니 덜 꼬였습니다</dd></div></dl></article><article class="kcard"><span class="kcard-tag">Problem</span><h4>막힌 점</h4><p class="kcard-role">시간이 많이 든 곳</p><dl><div><dt>예시</dt><dd>공휴일을 빼고 D-day를 계산하는 부분이 처음에 틀렸습니다</dd></div></dl></article><article class="kcard"><span class="kcard-tag">Try</span><h4>다음에 해 볼 것</h4><p class="kcard-role">바로 시도할 한 가지</p><dl><div><dt>예시</dt><dd>내 과제를 PRD부터 같은 순서로 만들기</dd></div></dl></article>
           </div>
-          <h3 class="sub-title"><span class="sub-num">2.2</span>회고 정리하기</h3>
           <p class="desc">변경 이력과 메모로 KPT 회고를 정리합니다.</p>
           <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li><b>{내 메모}</b>에 잘된 점과 막힌 점을 적어 보냅니다</li><li>받은 KPT 표를 읽고 빠진 점을 더합니다</li><li>Try 하나를 다음 주 할 일로 정합니다</li></ul><div class="prompt"><pre>오늘 이 프로젝트를 만든 과정을 회고하고 싶어.
 CHANGELOG.md의 변경 이력과 내 메모를 보고 KPT로 정리해줘.
@@ -85,28 +85,31 @@ CHANGELOG.md의 변경 이력과 내 메모를 보고 KPT로 정리해줘.
 
 Keep / Problem / Try 각각 2줄 이내로, 마지막에 '다음에 쓸 프롬프트 한 줄'도 적어줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
           <aside class="callout tip"><b>핵심</b> <b>Try 한 가지</b>를 정해 두면 다음 바이브코딩을 시작하기가 쉬워지는 경우가 많습니다.</aside>
-
         </section>
 
         <section id="sec-3" class="block">
           <span class="block-step bs-wrap">정리</span>
-          <h2>현업 적용 계획과 Q&amp;A</h2>
-          <h3 class="sub-title"><span class="sub-num">3.1</span>현업 적용 계획</h3>
+          <h2>현업 적용 계획</h2>
+          <h3 class="sub-title"><span class="sub-num">4.1</span>현업 적용 계획</h3>
           <p class="desc">1주·1달 안에 해 볼 일을 정합니다.</p>
           <div class="kgrid two dt-wide rows-align" style="--r:5">
             <article class="kcard"><span class="kcard-tag">1주 안</span><h4>내 과제 만들어 보기</h4><dl><div><dt>할 일</dt><dd>3교시 1.5에서 고른 내 과제를 PRD부터 오늘 순서대로 만들기</dd></div><div><dt>할 일</dt><dd>공개된 공고로 레이더를 검색해 매주 써 보기</dd></div><div><dt>할 일</dt><dd>동료 1~2명에게 써 보게 하고 의견 받기</dd></div></dl></article><article class="kcard kcard-main"><span class="kcard-tag">1달 안</span><h4>넓혀 보기</h4><dl><div><dt>할 일</dt><dd>기관 검수·승인 후 허용된 자료로 실제 업무 흐름을 시험해 보기</dd></div><div><dt>할 일</dt><dd>자주 하는 업무 하나를 스킬(Skill)로 만들어 보기</dd></div><div><dt>할 일</dt><dd>비슷한 업무를 하는 다른 팀에 보여 주기</dd></div></dl></article>
           </div>
-          <h3 class="sub-title"><span class="sub-num">3.2</span>업무에 쓰기 전 확인</h3>
+          <h3 class="sub-title"><span class="sub-num">4.2</span>업무에 쓰기 전 확인</h3>
           <p class="desc">실제 업무에 쓰기 전에 기관 규정과 승인 절차를 확인합니다.</p>
           <ul class="checks"><li>기관의 정보보안 규정과 승인 절차를 먼저 확인합니다</li><li>실제 자료를 사용하기 전 공개 등급과 개인정보 포함 여부를 검수하고 기관 승인을 확인합니다</li><li>개인정보·내부 자료는 기관 승인과 담당자 검수 없이 AI 도구에 입력하지 않습니다</li><li>외부에 공개하기 전 담당 부서와 함께 검토합니다</li><li>고장 났을 때 누가 고칠지 정해 둡니다</li></ul>
-          <h3 class="sub-title"><span class="sub-num">3.3</span>자주 묻는 질문</h3>
+        </section>
+
+        <section id="sec-4" class="block">
+          <span class="block-step bs-wrap">정리</span>
+          <h2>Q&amp;A</h2>
+          <h3 class="sub-title"><span class="sub-num">5.1</span>자주 묻는 질문</h3>
           <details class="toggle"><summary>Codex 없이도 계속 고칠 수 있나요?</summary><p>다른 AI 코딩 도구에서도 같은 프로젝트 폴더와 PRD.md·AGENTS.md를 열고 같은 방식으로 요청하면 이어서 고칠 수 있습니다.</p></details>
           <details class="toggle"><summary>동료와 함께 쓰려면 어떻게 하나요?</summary><p>프로젝트 폴더(.env 파일 제외)와 브리핑 파일(radar-briefing.json)을 함께 넘기면, 동료가 폴더를 열고 '브리핑 파일 불러오기'로 관심 키워드·스크랩·안내 기록까지 이어서 씁니다.</p></details>
           <details class="toggle"><summary>다른 사람에게 보여 주려면 어떻게 하나요?</summary><p>.env 파일을 뺀 뒤 프로젝트 폴더를 압축해 전달하거나, 승인을 받은 뒤 정적 웹 호스팅(Static Hosting)으로 공개할 수 있습니다. 공개 전에는 6교시 보안 체크를 다시 합니다.</p></details>
           <details class="toggle"><summary>데이터가 바뀌면 어떻게 하나요?</summary><p>새 CSV를 data 폴더에 같은 이름으로 넣고 "data/data.js를 새 파일 기준으로 다시 만들어줘"라고 요청합니다. 공휴일은 새해 공휴일 파일로 바꿔 넣고 "D-day를 다시 계산해줘"라고 요청합니다.</p></details>
           <details class="toggle"><summary>여러 명이 함께 고칠 수 있나요?</summary><p>깃허브(GitHub) 같은 저장소에 올리면 함께 고칠 수 있습니다. 처음에는 한 사람이 고치고 나머지는 의견을 주는 방식이 안전합니다.</p></details>
           <aside class="callout tip"><b>핵심</b> 오늘 만든 웹은 끝이 아니라 <b>첫 버전</b>이고, <b>쓰는 사람의 의견</b>으로 다음 버전을 만듭니다.</aside>
-
         </section>
 
 

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>창업 지원사업 레이더</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#radar">📡 창업 지원사업 레이더</a>
+    <nav class="tabs" id="nav" aria-label="메뉴">
+      <button data-view="radar">레이더</button>
+      <button data-view="status">현황</button>
+      <button data-view="apply">신청·평가</button>
+      <button data-view="history">비교 이력</button>
+    </nav>
+  </div>
+</header>
+<main id="app"></main>
+<div id="comparebar" class="comparebar" hidden></div>
+<div id="modal" class="modal" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="js/data.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>창업 지원사업 레이더</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#" id="home" title="홈으로 이동">📡 창업 지원사업 레이더</a>
+    <nav class="tabs" id="nav" aria-label="메뉴">
+      <button data-view="radar">레이더</button>
+      <button data-view="status">현황</button>
+      <button data-view="apply">신청·평가</button>
+      <button data-view="history">비교 이력</button>
+      <button data-view="bookmark">북마크 <span class="nav-n" id="bmN" hidden></span></button>
+    </nav>
+  </div>
+</header>
+<main id="app"></main>
+<button type="button" id="fabTop" class="fab-top" aria-label="맨 위로" title="맨 위로" hidden>↑</button>
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-cols">
+      <div class="foot-brand">
+        <a class="brand" href="#" data-fhome>📡 창업 지원사업 레이더</a>
+        <p>흩어진 창업 지원사업 공고를 한곳에서 보고, 입주기업에 맞는 공고를 골라 신청 준비까지 챙기는 실습용 웹앱.</p>
+      </div>
+      <nav class="foot-col" aria-label="바로가기">
+        <h4>메뉴</h4>
+        <button data-fview="radar">레이더</button>
+        <button data-fview="status">현황</button>
+        <button data-fview="apply">신청·평가</button>
+        <button data-fview="history">비교 이력</button>
+        <button data-fview="bookmark">북마크</button>
+      </nav>
+      <div class="foot-col">
+        <h4>이용 안내</h4>
+        <p>스크랩·체크리스트·선택 기업은 이 브라우저에만 저장됨</p>
+        <p><button type="button" class="btn sm" id="resetMine">내 설정 초기화</button></p>
+        <p><button type="button" class="btn sm" id="resetEval">이 PC의 평가·메모 기록 지우기</button></p>
+        <p>마지막 방문 <b id="ftVisit">-</b></p>
+        <p>NEW 기준 <b id="ftPrev">-</b> 이후 접수 시작</p>
+      </div>
+      <div class="foot-col">
+        <h4>데이터</h4>
+        <p>공고 <b id="ftP">-</b>건 · 입주기업 <b id="ftC">-</b>곳</p>
+        <p>모든 기관·기업명은 실습용 가상 데이터임</p>
+        <p>준비 마감 = 접수 마감 3영업일 전(주말·공휴일 제외)</p>
+      </div>
+    </div>
+    <div class="foot-mark" aria-hidden="true">STARTUP RADAR</div>
+    <div class="foot-bottom"><span>© 2026 창업 지원사업 레이더 · 1~5교시 실습 결과물</span></div>
+  </div>
+</footer>
+<div id="comparebar" class="comparebar" hidden></div>
+<div id="modal" class="modal" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="js/data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
