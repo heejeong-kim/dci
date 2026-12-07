@@ -1313,8 +1313,8 @@
 /* 5.1 [참고] 답변 예시 안 소제목·표 */
 .lesson-page .prd-practice .ans-h { margin: 18px 0 8px; color: var(--ink); font-size: 15px; font-weight: 800; }
 .lesson-page .prd-practice .ans-h:first-child { margin-top: 2px; }
-.lesson-page .prd-practice .step-table tbody th { width: 8%; text-align: center; }
-.lesson-page .prd-practice .step-table td:nth-child(2) { width: 42%; }
+.lesson-page .prd-practice .step-table tbody th { width: 20%; text-align: left; white-space: nowrap; }
+.lesson-page .prd-practice .step-table td:nth-child(2) { width: 40%; }
 .lesson-page .prd-practice .ans-tail { margin-top: 12px; }
 .lesson-page .prd-practice .answer-lead:last-child { margin-bottom: 0; }
 .lesson-page .prd-practice code { padding: 1px 5px; border-radius: 4px; background: #eeece8; font-size: 13px; }
@@ -1680,13 +1680,13 @@
 .lesson-page .track-pick { margin: 14px 0 22px; }
 .lesson-page .track-pick .kcard.tp-solo .kcard-tag { background: #fbf3dc; color: #8a5a10; }
 .lesson-page .track-pick .kcard.tp-together .kcard-tag { background: #eef5ea; color: #3f6b36; }
-.lesson-page .track-pick .kcard.tp-solo { border: 1.5px solid #ecd9a8; background: #fdf8ea; }
+.lesson-page .track-pick .kcard.tp-solo { border: 1.5px solid #dedbd5; background: #f3f2ef; }
 .lesson-page .track-pick .kcard.tp-together { border: 1.5px solid #cfe0c8; background: #f3f8f0; }
-.lesson-page .track-pick .kcard.tp-solo .kcard-tag { background: #8a5a10; color: #fff; }
+.lesson-page .track-pick .kcard.tp-solo .kcard-tag { background: #5f5b56; color: #fff; }
 .lesson-page .track-pick .kcard.tp-together .kcard-tag { background: #3f6b36; color: #fff; }
-.lesson-page .track-pick .kcard.tp-solo dt { color: #8a5a10; }
+.lesson-page .track-pick .kcard.tp-solo dt { color: #5f5b56; }
 .lesson-page .track-pick .kcard.tp-together dt { color: #3f6b36; }
-.lesson-page .track-pick .kcard.tp-solo dl > div { border-top-color: #e6d4a3; }
+.lesson-page .track-pick .kcard.tp-solo dl > div { border-top-color: #dedbd5; }
 .lesson-page .track-pick .kcard.tp-together dl > div { border-top-color: #c9dcc1; }
 
 /* 공통 과제 카드: 홀수 마지막 칸은 가로 전체 */
@@ -1702,3 +1702,30 @@
 /* 3교시 3.1 PRD.md 카드: AGENTS.md(테라코타)와 구분되는 청록 테두리 */
 .lesson-page .kcard.kcard-main.kcard-prd { border-color: #3c7f78; box-shadow: 0 10px 24px -18px rgba(40,100,95,.7); }
 .lesson-page .kcard.kcard-prd dt { color: #28645f; }
+
+.lesson-page .prd-result-head .prd-result-upd { margin-left: auto; font-size: 13px; color: #8a857e; }
+
+/* 2.2 이후 프롬프트: 공통 과제(레이더) 기준, 내 과제로 바꿀 부분은 1.4 자리 표시(.prompt-placeholder)와 같은 노란색 { } 표시(복사 내용에는 중괄호가 들어가지 않음) */
+.lesson-page .prompt-swap { padding: 1px 4px; border-radius: 4px; background: #f3d4c7; color: var(--accent-dark); font-weight: 700; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.lesson-page .prompt-swap::before { content: "{"; }
+.lesson-page .prompt-swap::after { content: "}"; }
+.lesson-page .prompt .prompt-swap { background: rgba(255,226,102,.16); color: var(--marker); }
+
+/* 4교시 2.4 PC 준비: 왼쪽에서 오른쪽으로 이어지는 4단계 */
+.lesson-page .pc-flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 10px 0 18px; padding: 0; list-style: none; counter-reset: none; }
+.lesson-page .pc-flow > li { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 18px 16px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.lesson-page .pc-flow > li + li::before { content: "→"; position: absolute; left: -24px; top: 24px; color: var(--accent-dark); font-size: 20px; font-weight: 700; }
+.lesson-page .pc-flow .pc-num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-dark); color: #fff; font-size: 14px; font-weight: 700; }
+.lesson-page .pc-flow .pc-title { font-size: 16px; font-weight: 700; color: var(--accent-dark); }
+.lesson-page .pc-flow ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: 14.5px; line-height: 1.55; }
+@media (max-width: 900px) { .lesson-page .pc-flow { grid-template-columns: 1fr; gap: 26px; } .lesson-page .pc-flow > li + li::before { content: "↓"; left: 24px; top: -26px; } }
+.lesson-page .pc-flow .dl-sample { align-self: flex-start; margin-top: auto; }
+
+/* 4교시 2.3 API 블록: 2.2와 같은 시작점·들여쓰기를 두고 배경색만 다르게 */
+.lesson-page .lesson-body > .block > .sub-title ~ .api-block, .lesson-page .lesson-body > .block > .demo-block ~ .api-block { margin: 18px -22px 28px; margin-left: -22px !important; padding: 6px 22px 10px; border-radius: 16px; background: #eaf1f8; }
+.lesson-page .api-block > .sub-title { margin-top: 12px !important; }
+.lesson-page .api-block > :not(.sub-title):not(script) { margin-left: 44px; }
+@media (max-width: 760px) {
+  .lesson-page .lesson-body > .block > .sub-title ~ .api-block, .lesson-page .lesson-body > .block > .demo-block ~ .api-block { margin-left: -14px !important; margin-right: -14px; padding-left: 14px; padding-right: 14px; }
+  .lesson-page .api-block > :not(.sub-title):not(script) { margin-left: 0; }
+}
