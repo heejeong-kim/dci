@@ -1,0 +1,1704 @@
+/* =========================================================
+   교안 페이지 테마 — 메인 페이지 컬러(테라코타) + 형광펜 교안 노트
+   · 색: 메인과 같은 테라코타를 주색으로, 핵심 문장만 형광펜(노랑)으로 표시
+   · 글꼴: IBM Plex Sans KR (메인 페이지와 동일)
+   · 구조: 왼쪽 고정 목차 + 오른쪽 본문(읽기 좋은 폭)
+   ========================================================= */
+.lesson-page {
+  --accent: #c98269;          /* 테라코타(메인과 동일) */
+  --accent-dark: #a9654e;     /* 진한 테라코타 */
+  --ink: #282725;             /* 본문 잉크 */
+  --muted: #6b665f;
+  --warm: #f7f6f3;            /* 옅은 웜 그레이 면 */
+  --line: #e8e4df;            /* 구분선 */
+  --marker: #ffe266;          /* 형광펜 */
+  --f-head: "IBM Plex Sans KR", "Apple SD Gothic Neo", sans-serif;
+  --f-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", sans-serif;
+  background: #fff; color: var(--ink); font-family: var(--f-body);
+  font-feature-settings: "tnum" 0;
+}
+.lesson-page h1, .lesson-page h2, .lesson-page h3, .lesson-page h4,
+.lesson-page .block h2, .lesson-page .sub-title { font-family: var(--f-head); letter-spacing: -.03em; color: var(--ink); }
+
+/* 모노스페이스 라벨 제거 → 본문 글꼴 숫자 */
+.lesson-page .n, .lesson-page .ref, .lesson-page .h-when, .lesson-page .ui-mock .mk, .lesson-page .phone .mk,
+.lesson-page .ui-terms em, .lesson-page .vs::before, .lesson-page .v-step i, .lesson-page .lesson-kicker { font-family: var(--f-head) !important; letter-spacing: 0; }
+.lesson-page .prompt pre { font-family: "IBM Plex Sans KR", "Apple SD Gothic Neo", sans-serif; }
+
+/* ---------- 표지 ---------- */
+.lesson-page .lesson-hero { padding: 64px 0 56px; background: #fff; border-bottom: 1px solid var(--line); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 520px; gap: 64px; align-items: end; }
+.hero-step { margin: 0 0 18px; color: var(--muted); font: 600 16px/1 var(--f-head); }
+.hero-step span:first-child { color: var(--accent); font-weight: 800; }
+.hero-dur { margin-left: 14px; padding-left: 14px; border-left: 1px solid var(--line); }
+.lesson-page .lesson-hero h1 { margin: 0; font-size: clamp(40px, 4.4vw, 64px); font-weight: 800; line-height: 1.1; letter-spacing: -.045em; }
+.lesson-page .lesson-lead { max-width: 34em; margin: 18px 0 0; color: var(--muted); font-size: 18px; line-height: 1.65; }
+.hero-goals { padding: 26px 28px; border-radius: 16px; background: var(--ink); color: #fff; }
+.hero-goals h2 { margin: 0 0 14px !important; color: #fff !important; font-size: 17px !important; font-weight: 700; }
+.hero-goals ol { margin: 0; padding: 0; list-style: none; counter-reset: g; }
+.hero-goals li { position: relative; padding: 9px 0 9px 36px; border-top: 1px solid rgba(255,255,255,.14); font-size: 15.5px; line-height: 1.55; color: rgba(255,255,255,.9); counter-increment: g; word-break: keep-all; }
+.hero-goals li::before { content: counter(g); position: absolute; left: 0; top: 9px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: var(--marker); color: var(--ink); font: 800 13px/1 var(--f-head); }
+
+/* ---------- 목차 + 본문 2단 ---------- */
+.lesson-page .lesson-body { display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 72px; padding-top: 56px; padding-bottom: 96px; counter-reset: sec; }
+.lesson-page .lesson-body > *:not(.toc) { grid-column: 2; min-width: 0; }
+.toc { grid-column: 1; grid-row: 1 / span 30; align-self: start; position: sticky; top: 112px; }
+.toc p { margin: 0 0 12px; color: var(--muted); font: 700 14px/1 var(--f-head); }
+.toc ol { margin: 0; padding: 0; list-style: none; counter-reset: t; border-left: 2px solid var(--line); }
+.toc li { counter-increment: t; }
+.toc a { display: flex; gap: 10px; margin-left: -2px; padding: 9px 0 9px 16px; border-left: 2px solid transparent; color: var(--muted); font-size: 15px; line-height: 1.4; transition: color .15s ease, border-color .15s ease; }
+.toc a::before { content: counter(t); color: #a8a29a; font: 700 14px/1.4 var(--f-head); min-width: 12px; }
+.toc a:hover { color: var(--ink); }
+.toc a.is-active { color: var(--accent); border-left-color: var(--accent); font-weight: 700; }
+.toc a.is-active::before { color: var(--accent); }
+
+/* ---------- 섹션 머리 ---------- */
+.lesson-page .lesson-body > .block { margin-top: 0; padding-top: 0; border-top: 0; counter-increment: sec; }
+.lesson-page .lesson-body > .block + .block { margin-top: 88px; padding-top: 72px; border-top: 1px solid var(--line); }
+.lesson-page .lesson-body > .block::before { display: none; }
+.lesson-page .block-step { display: block; padding: 0; border-radius: 0; background: none; color: var(--accent); font: 700 15px/1 var(--f-head); }
+.lesson-page .block > h2 { display: flex; align-items: baseline; gap: 16px; margin: 12px 0 20px; font-size: 34px; font-weight: 800; }
+.lesson-page .block > h2::before { content: counter(sec); flex: none; color: var(--accent); font: 800 34px/1 var(--f-head); }
+.lesson-page .sub-title { margin: 40px 0 14px !important; font-size: 21px !important; font-weight: 700; }
+.lesson-page .block p { color: #45413c; font-size: 17px; line-height: 1.8; }
+.lesson-page .block > p, .lesson-page .block > h3 + p { max-width: 46em; }
+
+/* ---------- 핵심: 상자 대신 형광펜 ---------- */
+.lesson-page .callout.tip { margin: 36px 0 0; padding: 0; border: 0; border-radius: 0; background: none; color: var(--ink); font-size: 19px; font-weight: 600; line-height: 1.85;
+  text-decoration: underline; text-decoration-color: var(--marker); text-decoration-thickness: .5em; text-underline-offset: -.28em; text-decoration-skip-ink: none; }
+.lesson-page .callout.tip b { font-weight: 800; }
+.lesson-page .callout.tip .keep-word { white-space: nowrap; }
+.lesson-page .callout.tip > b:first-child { display: inline-block; margin-right: 12px; padding: 3px 10px; border-radius: 5px; background: var(--ink); color: #fff; font: 700 13px/1.4 var(--f-head); text-decoration: none; vertical-align: 3px; }
+.lesson-page .case-reference { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 18px; margin-top: 16px; padding: 18px 22px; border: 1px solid #e5e0d9; border-left: 4px solid var(--accent); border-radius: 10px; background: var(--warm); }
+.lesson-page .case-reference .case-tag { color: var(--accent-dark); }
+.lesson-page .case-reference h3 { margin: 4px 0 6px; font-size: 18px; }
+.lesson-page .case-reference p { margin: 0; font-size: 16px; line-height: 1.65; }
+.lesson-page .case-reference .case-link { margin: 0; white-space: nowrap; }
+.lesson-page .screen-case-note { max-width: none !important; margin: 16px 0; padding: 14px 18px; border-left: 3px solid var(--brand-blue); border-radius: 8px; background: #f5f8fc; font-size: 16px !important; line-height: 1.6 !important; }
+.lesson-page .screen-case-note a { color: var(--brand-blue); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 600px) { .lesson-page .case-reference { grid-template-columns: 1fr; gap: 10px; } .lesson-page .case-reference .case-link { justify-self: start; } }
+.lesson-page .callout.warn { border-left-width: 3px; border-radius: 6px; }
+
+/* ---------- 카드·면 정리: 그림자 줄이고 위계별 모서리 ---------- */
+.lesson-page .case, .lesson-page .fu, .lesson-page .terms > div, .lesson-page .plan-card, .lesson-page .tile { box-shadow: none; }
+.lesson-page .case { border-radius: 12px; padding: 22px; }
+.lesson-page .case-tag { color: var(--muted); }
+.lesson-page .case h3 { font-size: 20px; }
+.lesson-page .terms > div { border-radius: 8px; border-color: var(--line); }
+.lesson-page .terms b { color: var(--accent); font-family: var(--f-head); font-size: 17px; }
+.lesson-page .ui-group { border-radius: 12px; }
+.lesson-page .ui-group summary { background: #fff; border-bottom: 1px solid var(--line); font-family: var(--f-head); font-size: 17px; }
+.lesson-page .ui-group summary em { background: var(--warm); color: var(--accent); }
+.lesson-page .ui-table q { background: #f7f6f3; }
+
+/* 통계: 같은 색 카드 4개 → 흰 면 + 큰 숫자, 그림자 카드만 진하게 */
+.lesson-page .stats { gap: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.lesson-page .stat { padding: 24px 24px 20px; border-radius: 0; background: #fff !important; color: var(--ink); border-right: 1px solid var(--line); }
+.lesson-page .stat:last-child { border-right: 0; background: var(--ink) !important; color: #fff; }
+.lesson-page .st-src { color: var(--muted); opacity: 1; }
+.lesson-page .stat:last-child .st-src { color: rgba(255,255,255,.7); }
+.lesson-page .st-num { color: var(--accent); font: 800 40px/1.05 var(--f-head); letter-spacing: -.04em; }
+.lesson-page .stat:last-child .st-num { color: var(--marker); }
+.lesson-page .stat p { color: #45413c !important; font-size: 14.5px; }
+.lesson-page .stat:last-child p { color: rgba(255,255,255,.85) !important; }
+.lesson-page .st-cite { border-top-color: var(--line); color: var(--muted); }
+.lesson-page .st-cite a { color: var(--accent); }
+.lesson-page .stat:last-child .st-cite { border-top-color: rgba(255,255,255,.2); color: rgba(255,255,255,.65); }
+.lesson-page .stat:last-child .st-cite a { color: #fff; }
+
+/* 현업 활용: 상단 굵은 선 4개 반복 → 가는 테두리 + 제목 강조 */
+.lesson-page .fu { border-top-width: 1px; border-radius: 12px; }
+.lesson-page .fu b { font-family: var(--f-head); font-size: 17px; }
+.lesson-page .fu.warn { border-color: #ecd9a8; }
+
+/* 히스토리 */
+.lesson-page .history li.now::after { border-color: var(--ink); background: var(--ink); }
+.lesson-page .history .now .h-when { color: var(--ink); }
+.lesson-page .history li.key::after { border-color: var(--accent); background: var(--marker); }
+.lesson-page .h-when { font-size: 14px; font-weight: 800; }
+
+/* VS 비교 */
+.lesson-page .vs-lane { border-radius: 14px; }
+.lesson-page .new .vs-tag { background: var(--accent); }
+.lesson-page .vs-compare b { color: var(--accent); font-family: var(--f-head); }
+.lesson-page .vs::before { background: var(--marker); color: var(--ink); box-shadow: 0 0 0 5px #fff; }
+
+/* 오늘의 핵심 */
+.lesson-page .wrapup { border: 0; border-radius: 16px; background: var(--warm); padding: 34px 38px; }
+.lesson-page .wrapup .summary li { font-size: 17px; }
+
+.lesson-page .sources { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); line-height: 1.8; }
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 1200px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+  .lesson-page .lesson-body { grid-template-columns: 1fr; }
+  .lesson-page .lesson-body > *:not(.toc) { grid-column: 1; }
+  .toc { display: none; }
+  .lesson-page .stats { grid-template-columns: 1fr 1fr; }
+  .lesson-page .stat:nth-child(2) { border-right: 0; }
+  .lesson-page .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 600px) {
+  .lesson-page .block > h2 { font-size: 26px; } .lesson-page .block > h2::before { font-size: 26px; }
+  .lesson-page .stats { grid-template-columns: 1fr; } .lesson-page .stat { border-right: 0; border-bottom: 1px solid var(--line); }
+  .lesson-page .callout.tip { font-size: 17px; }
+}
+/* 보정: 핵심 문장 안 강조어도 잉크색 */
+.lesson-page .callout.tip b { color: var(--ink); }
+
+/* ---------- 목차 열림·닫힘 ---------- */
+.toc-toggle { display: flex; align-items: center; gap: 8px; width: 100%; margin: 0 0 12px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); font: 700 15px/1 var(--f-head); cursor: pointer; text-align: left; transition: border-color .15s ease, background .15s ease; }
+.toc-toggle span { flex: 1; }
+.toc-toggle svg { width: 16px; height: 16px; color: var(--muted); transition: transform .2s ease; }
+.toc-toggle:hover { border-color: var(--accent); }
+.toc-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.toc.is-closed .toc-toggle svg { transform: rotate(-90deg); }
+.toc.is-closed ol { display: none; }
+/* 닫으면 목차 칸이 좁아지고 본문이 넓어짐 */
+.lesson-page .lesson-body { transition: grid-template-columns .25s ease; }
+.lesson-page .lesson-body.toc-closed { grid-template-columns: 96px minmax(0, 1fr); column-gap: 40px; }
+/* 좁은 화면: 본문 위에 접힌 목차로 표시 */
+@media (max-width: 1200px) {
+  .toc { display: block; position: static; grid-row: auto; margin-bottom: 32px; }
+  .lesson-page .lesson-body.toc-closed { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .lesson-page .lesson-body, .toc-toggle svg { transition: none; } }
+
+/* =========================================================
+   목차: 사이드 칸 제거 → 본문 100% 폭, 오른쪽 플로팅 아이콘
+   ========================================================= */
+.lesson-page .lesson-body { display: block; }
+.lesson-page .lesson-body > * { grid-column: auto; }
+.toc-float { position: fixed; right: 28px; bottom: 92px; z-index: 51; }
+.toc-fab { width: 54px; height: 54px; display: grid; place-content: center; justify-items: center; gap: 1px; border: 0; border-radius: 50%; background: var(--ink); color: #fff; box-shadow: 0 10px 24px rgba(40,39,37,.28); cursor: pointer; transition: background .2s ease, transform .2s ease; }
+.toc-fab svg { width: 19px; height: 19px; }
+.toc-fab span { font: 700 10px/1 var(--f-head); letter-spacing: .02em; }
+.toc-fab:hover, .toc-fab.is-open { background: var(--accent); }
+.toc-fab:focus-visible { outline: 3px solid var(--marker); outline-offset: 3px; }
+.toc-panel { position: absolute; right: 0; bottom: 66px; width: 280px; padding: 18px 10px 10px; border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: 0 18px 44px rgba(40,39,37,.18); }
+.toc-panel p { margin: 0 0 8px 12px; color: var(--muted); font: 700 13px/1 var(--f-head); }
+.toc-panel ol { margin: 0; padding: 0; list-style: none; counter-reset: t; }
+.toc-panel li { counter-increment: t; }
+.toc-panel a { display: flex; gap: 12px; padding: 10px 12px; border-radius: 8px; color: #45413c; font-size: 15px; line-height: 1.4; }
+.toc-panel a::before { content: counter(t); min-width: 14px; color: #a8a29a; font: 800 14px/1.4 var(--f-head); }
+.toc-panel a:hover { background: var(--warm); color: var(--ink); }
+.toc-panel a.is-active { background: var(--warm); color: var(--accent); font-weight: 700; }
+.toc-panel a.is-active::before { color: var(--accent); }
+.toc-panel a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+/* TOP 버튼과 같은 크기·간격으로 위아래 정렬 */
+.lesson-page .to-top { background: var(--accent); }
+@media (max-width: 600px) { .toc-float { right: 16px; bottom: 72px; } .toc-fab { width: 46px; height: 46px; } .toc-panel { bottom: 56px; width: min(280px, calc(100vw - 32px)); } }
+
+/* =========================================================
+   목차·TOP 도크: '1 바이브코딩이란' 제목 줄 오른쪽에 나란히, 스크롤 따라 고정
+   ========================================================= */
+.toc-float.dock { position: sticky; top: 104px; right: auto; bottom: auto; z-index: 51; height: 0; display: flex; justify-content: flex-end; }
+.dock-btns { display: flex; gap: 10px; margin-top: 18px; }
+.dock .toc-fab, .lesson-page .to-top.in-dock { width: 54px; height: 54px; }
+.lesson-page .to-top.in-dock { position: static; opacity: 1; visibility: visible; transform: none; }
+.dock .toc-panel { top: 82px; bottom: auto; right: 0; }
+/* 좁은 화면: 오른쪽 아래 고정으로 전환 */
+@media (max-width: 900px) {
+  .toc-float.dock { position: fixed; top: auto; right: 16px; bottom: 16px; height: auto; }
+  .dock-btns { flex-direction: column; margin-top: 0; }
+  .dock .toc-panel { top: auto; bottom: 116px; }
+  .dock .toc-fab, .lesson-page .to-top.in-dock { width: 46px; height: 46px; }
+}
+/* TOP 버튼: 형광펜 노랑 + 잉크 아이콘 (목차 버튼과 구분) */
+.lesson-page .to-top, .lesson-page .to-top.in-dock { background: var(--marker); color: var(--ink); box-shadow: 0 10px 24px rgba(40,39,37,.18); }
+.lesson-page .to-top:hover { background: var(--accent); color: #fff; }
+
+/* 목차·TOP 버튼을 본문 오른쪽 여백(전용 칸)에 세로로 배치 — 교안 내용을 덮지 않음 */
+@media (min-width: 901px) {
+  .lesson-page .lesson-body, .lesson-page .hero-grid { padding-right: 140px; }   /* 오른쪽 48px 여백 + 버튼 전용 칸 92px */
+  .toc-float.dock { margin-right: -92px; }
+  .dock-btns { flex-direction: column; margin-top: 18px; }
+  .dock .toc-panel { top: 0; right: 66px; }                                       /* 패널은 버튼 왼쪽으로 펼침 */
+}
+/* 보정: 높이 0 도크 안에서 버튼이 눌리지 않도록 */
+.toc-float.dock { align-items: flex-start; }
+.dock-btns { align-self: flex-start; flex: none; }
+.dock-btns > * { flex: none; }
+/* 본문 문단: 폭 제한 해제 → 본문 영역 전체 폭 사용 */
+.lesson-page .block > p, .lesson-page .block > h3 + p { max-width: none; }
+
+/* 목차 버튼: TOP 버튼과 같은 세로줄(브라우저 오른쪽 28px)에 고정 */
+@media (min-width: 901px) {
+  .toc-float.dock { position: fixed; top: 108px; right: 28px; height: auto; margin-right: 0; z-index: 51; }
+  .dock-btns { margin-top: 0; }
+  .dock .toc-panel { top: 0; right: 66px; }
+}
+
+/* 표지: 제목과 '이 시간이 끝나면' 상단 시작점 맞춤, 목표는 한 줄씩 보이도록 박스 확장 */
+.hero-grid { grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: start; }
+.lesson-page .lesson-hero h1 { margin-top: -6px; font-size: clamp(40px, 3.6vw, 56px); }
+.hero-goals li { white-space: nowrap; }
+@media (max-width: 1200px) { .hero-grid { grid-template-columns: 1fr; } .hero-goals li { white-space: normal; } }
+/* 1교시 라벨 복원: 라벨 상단 = 목표 박스 상단 */
+.hero-step { margin: 0 0 14px; line-height: 1.2; }
+.hero-step + h1 { margin-top: 0 !important; }
+
+/* 목차 버튼: TOP 버튼 바로 위에 붙임 */
+.toc-float.dock { position: fixed; top: auto !important; right: 28px; bottom: 92px; height: auto; margin-right: 0; z-index: 51; }
+.dock-btns { margin-top: 0; }
+.dock .toc-panel { top: auto; bottom: 0; right: 66px; }
+@media (max-width: 600px) { .toc-float.dock { right: 16px; bottom: 72px; } .dock .toc-panel { right: 56px; } }
+
+/* 섹션 제목 번호: "1. 바이브코딩이란" 형태 */
+.lesson-page .block > h2 { gap: 10px; }
+.lesson-page .block > h2::before { content: counter(sec) "."; color: inherit; font: inherit; line-height: inherit; }
+.toc a::before, .toc-panel a::before { content: counter(t) "."; }
+
+/* 1.1 개념 아웃라인 박스 */
+.lesson-page .concept-box { padding: 26px 30px; border: 1.5px solid var(--accent); border-radius: 12px; background: #fff; }
+.lesson-page .concept-box p { margin: 0; max-width: none; }
+/* 마무리 섹션 제목 번호 */
+.lesson-page .block > .wrapup > h2::before { content: counter(sec) ". "; }
+/* 따라 만들기: 원형 번호 대신 5.1 형식 제목 사용 */
+.lesson-page .prompts > li { padding-left: 0; }
+.lesson-page .prompts > li::before { display: none; }
+
+/* 섹션 제목(1. 바이브코딩이란 등) 아웃라인 박스 + 배경색 */
+.lesson-page .lesson-body > .block > h2 { padding: 18px 26px; border: 1.5px solid var(--accent); border-radius: 12px; background: #f8eee8; }
+/* 사례 카드: 링크 버튼 2개일 때 나란히 */
+.lesson-page .case-link + .case-link { margin-top: 8px; }
+
+/* 섹션 전체를 아웃라인 박스로 감쌈 (배경색 없음) — 제목 박스는 해제 */
+.lesson-page .lesson-body > .block > h2 { padding: 0; border: 0; border-radius: 0; background: none; }
+.lesson-page .lesson-body > .block:not(#sec-6) { padding: 40px 44px 44px; border: 1.5px solid var(--line); border-radius: 16px; background: #fff; }
+.lesson-page .lesson-body > .block + .block { margin-top: 40px; border-top-width: 1.5px; }
+.lesson-page .lesson-body > .block:not(#sec-6) { border-top: 1.5px solid var(--line); }
+@media (max-width: 600px) { .lesson-page .lesson-body > .block:not(#sec-6) { padding: 28px 20px; } }
+
+/* 사례 카드: 링크 버튼 가로 배치 */
+.lesson-page .case-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.lesson-page .case-links .case-link { margin-top: 0; }
+
+/* 토론 질문 토글: 컬러 배경 */
+.lesson-page details.toggle { border: 1.5px solid #ead2c5; border-radius: 12px; background: #f8eee8; }
+.lesson-page details.toggle > summary { color: var(--accent-dark); }
+.lesson-page details.toggle[open] > summary { border-bottom: 1px solid #ead2c5; }
+.lesson-page details.toggle > p { color: var(--ink); }
+.lesson-page details.toggle[open] > summary { padding-bottom: 12px; margin-bottom: 12px; }
+
+/* 1교시 교안 글꼴: IBM Plex Sans KR 로 통일 */
+.lesson-page {
+  --f-head: "IBM Plex Sans KR", "Apple SD Gothic Neo", sans-serif;
+  --f-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", sans-serif;
+  font-family: var(--f-body);
+}
+.lesson-page h1, .lesson-page h2, .lesson-page h3, .lesson-page .sub-title, .lesson-page .nav, .lesson-page button, .lesson-page input, .lesson-page summary { font-family: var(--f-body); }
+.lesson-page .lesson-kicker, .lesson-page .timeline b, .lesson-page .lesson-card .no, .lesson-page .ui-mock .mk, .lesson-page .ui-terms em,
+.lesson-page .phone .mk, .lesson-page .ui-table .ref, .lesson-page .n, .lesson-page .h-when, .lesson-page .to-top span { font-family: var(--f-body) !important; }
+.lesson-page .block h2, .lesson-page .sub-title, .lesson-page .lesson-hero h1 { letter-spacing: -.02em; }
+
+/* 본문 안의 브랜드 블루 사용처(예시 화면·배지·링크 등)를 메인과 같은 테라코타로 — 헤더는 메인과 동일하게 유지 */
+.lesson-page .lesson-hero, .lesson-page .lesson-body, .lesson-page .toc-float { --brand-blue: #a9654e; }
+
+/* 3.4 실제 서비스로 용어 익히기 */
+.lesson-page .apply-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+.lesson-page .apply { display: flex; flex-direction: column; padding: 22px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.lesson-page .apply-tag { color: var(--accent-dark); font-size: 13px; font-weight: 700; }
+.lesson-page .apply h4 { margin: 6px 0 14px; font-size: 18px; font-weight: 700; }
+.lesson-page .apply-map { margin: 0; }
+.lesson-page .apply-map div { display: grid; grid-template-columns: 56px 1fr; gap: 10px; padding: 9px 0; border-top: 1px dashed var(--line); }
+.lesson-page .apply-map dt { color: var(--accent-dark); font-weight: 700; font-size: 14.5px; }
+.lesson-page .apply-map dd { margin: 0; font-size: 14.5px; line-height: 1.55; word-break: keep-all; }
+.lesson-page .apply-sub { margin: 4px 0 8px; color: var(--muted); font-size: 13px; font-weight: 700; }
+.lesson-page .apply-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 14px; padding: 0; list-style: none; }
+.lesson-page .apply-flow li { padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--warm); font-size: 14px; }
+.lesson-page .apply-flow li + li::before { content: "→"; margin: 0 6px 0 -2px; color: var(--accent); }
+.lesson-page .apply-flow li + li { display: flex; align-items: center; }
+.lesson-page .apply-note { margin: auto 0 0; padding-top: 10px; border-top: 1px dashed var(--line); color: var(--muted); font-size: 14px; line-height: 1.55; }
+.lesson-page .apply-checks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; margin-bottom: 16px; }
+.lesson-page .apply-checks label { display: flex; align-items: center; gap: 8px; font-size: 14.5px; cursor: pointer; }
+.lesson-page .apply-checks input { width: 16px; height: 16px; accent-color: var(--accent); }
+.lesson-page .apply .case-link { margin-top: auto; }
+.lesson-page .apply-try { margin: 16px 0 0; padding: 14px 18px; border-radius: 10px; background: var(--warm); font-size: 15px; }
+.lesson-page .apply-try b { margin-right: 8px; color: var(--accent-dark); }
+@media (max-width: 1100px) { .lesson-page .apply-grid { grid-template-columns: 1fr; } }
+.lesson-page .apply-flow { gap: 6px 22px; }
+.lesson-page .apply-flow li { position: relative; }
+.lesson-page .apply-flow li + li { display: block; }
+.lesson-page .apply-flow li + li::before { position: absolute; left: -17px; top: 50%; transform: translateY(-50%); margin: 0; }
+.lesson-page .block .apply p.apply-sub { margin: 4px 0 8px; color: var(--muted); font-size: 13px; font-weight: 700; line-height: 1.4; }
+.lesson-page .block .apply p.apply-note { font-size: 14px; line-height: 1.55; }
+.lesson-page .block p.apply-try { font-size: 15px; }
+
+/* 1.2 기존 개발 vs 바이브코딩 모션
+   - 같은 12초 동안 기존 개발은 한 바퀴, 바이브코딩은 네 바퀴 반복 → 속도 차이를 보여 줌 */
+.lesson-page .vs:not(.is-play) .vs-bar i { width: 0 !important; }
+.lesson-page .vs .vs-flow li { opacity: 0; transform: translateY(8px); transition: opacity .5s ease, transform .5s ease; }
+.lesson-page .vs.is-play .vs-flow li { opacity: 1; transform: none; }
+.lesson-page .vs.is-play .old .vs-flow li:nth-child(2) { transition-delay: .25s; }
+.lesson-page .vs.is-play .old .vs-flow li:nth-child(3) { transition-delay: .5s; }
+.lesson-page .vs.is-play .old .vs-flow li:nth-child(4) { transition-delay: .75s; }
+.lesson-page .vs.is-play .old .vs-flow li:nth-child(5) { transition-delay: 1s; }
+.lesson-page .vs.is-play .new .vs-flow li:nth-child(2) { transition-delay: .1s; }
+.lesson-page .vs.is-play .new .vs-flow li:nth-child(3) { transition-delay: .2s; }
+.lesson-page .vs.is-play .new .vs-flow li:nth-child(4) { transition-delay: .3s; }
+@keyframes vsFill { from { width: 0; } to { width: 100%; } }
+@keyframes vsGlowOld { 0%, 22%, 100% { box-shadow: 0 0 0 0 rgba(169,101,78,0); background: #f2efea; color: #77736e; } 6%, 16% { box-shadow: 0 0 0 4px rgba(168,162,154,.35); background: #e5e0d9; color: #45413c; } }
+@keyframes vsGlowNew { 0%, 30%, 100% { box-shadow: 0 0 0 2px rgba(201,130,105,.35); background: #fff; color: #a9654e; } 10%, 20% { box-shadow: 0 0 0 6px rgba(201,130,105,.28); background: #c98269; color: #fff; } }
+@keyframes vsPulse { 0%, 100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.12); } }
+.lesson-page .vs.is-play .old .vs-bar i { animation: vsFill 12s linear 1.2s infinite backwards; }
+.lesson-page .vs.is-play .new .vs-bar i { animation: vsFill 3s ease-in-out .6s infinite backwards; }
+.lesson-page .vs.is-play .old .vs-ic { animation: vsGlowOld 12s linear infinite; }
+.lesson-page .vs.is-play .old li:nth-child(1) .vs-ic { animation-delay: 1.2s; }
+.lesson-page .vs.is-play .old li:nth-child(2) .vs-ic { animation-delay: 3.6s; }
+.lesson-page .vs.is-play .old li:nth-child(3) .vs-ic { animation-delay: 6s; }
+.lesson-page .vs.is-play .old li:nth-child(4) .vs-ic { animation-delay: 8.4s; }
+.lesson-page .vs.is-play .old li:nth-child(5) .vs-ic { animation-delay: 10.8s; }
+.lesson-page .vs.is-play .new .vs-ic { animation: vsGlowNew 3s linear infinite; }
+.lesson-page .vs.is-play .new li:nth-child(1) .vs-ic { animation-delay: .6s; }
+.lesson-page .vs.is-play .new li:nth-child(2) .vs-ic { animation-delay: 1.35s; }
+.lesson-page .vs.is-play .new li:nth-child(3) .vs-ic { animation-delay: 2.1s; }
+.lesson-page .vs.is-play .new li:nth-child(4) .vs-ic { animation-delay: 2.85s; }
+.lesson-page .vs.is-play::before { animation: vsPulse 3s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .lesson-page .vs .vs-flow li { opacity: 1; transform: none; transition: none; }
+  .lesson-page .vs .vs-bar i, .lesson-page .vs .vs-ic, .lesson-page .vs::before { animation: none !important; }
+  .lesson-page .vs .old .vs-bar i, .lesson-page .vs .new .vs-bar i { width: 100% !important; }
+}
+
+/* 3.1 실제 화면으로 용어 찾기: 예시 화면 + 단계별 프롬프트 */
+.lesson-page .screen-guide { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 24px; }
+.lesson-page .guide-shot { position: sticky; top: 104px; margin: 0; }
+.lesson-page .guide-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+.lesson-page .guide-shot-ph { display: grid; place-items: center; aspect-ratio: 16 / 10; border: 1.5px dashed var(--line); border-radius: 12px; background: var(--warm); color: var(--muted); font-size: 15px; font-weight: 700; }
+.lesson-page .guide-steps { margin: 0; padding: 0; list-style: none; }
+.lesson-page .guide-steps > li + li { margin-top: 18px; }
+.lesson-page .guide-steps h4 { margin: 0 0 8px; font-size: 17px; font-weight: 700; }
+.lesson-page .block .guide-steps p { margin: 0; font-size: 15px; }
+@media (max-width: 1100px) { .lesson-page .screen-guide { grid-template-columns: 1fr; } .lesson-page .guide-shot { position: static; } }
+.lesson-page .guide-left { position: sticky; top: 104px; display: grid; gap: 16px; }
+.lesson-page .guide-left .guide-shot { position: static; }
+.lesson-page .guide-checks { padding: 20px 22px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.lesson-page .guide-checks h4 { margin: 0 0 12px; font-size: 16px; font-weight: 700; }
+.lesson-page .guide-checks .apply-checks { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 1100px) { .lesson-page .guide-left { position: static; } .lesson-page .guide-checks .apply-checks { grid-template-columns: 1fr 1fr; } }
+.lesson-page .apply .apply-checks { grid-template-columns: 1fr 1fr; }
+.lesson-page .screen-guide { margin-top: 28px; }
+
+/* 예시 화면 삭제 → 단계 목록 한 열 */
+.lesson-page .screen-guide { grid-template-columns: 1fr; }
+.lesson-page .guide-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; }
+.lesson-page .guide-steps > li + li { margin-top: 0; }
+.lesson-page .guide-steps > li { display: flex; flex-direction: column; }
+.lesson-page .guide-steps .prompt { flex: 1; }
+@media (max-width: 1100px) { .lesson-page .guide-steps { grid-template-columns: 1fr; } }
+
+/* 프롬프트 복사 버튼: 아이콘 */
+.lesson-page .prompt .copy { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border-radius: 8px; }
+.lesson-page .prompt .copy svg { width: 16px; height: 16px; }
+.lesson-page .prompt .copy .ic-done { display: none; }
+.lesson-page .prompt .copy.is-done { background: var(--accent); border-color: var(--accent); color: #fff; }
+.lesson-page .prompt .copy.is-done .ic-copy { display: none; }
+.lesson-page .prompt .copy.is-done .ic-done { display: block; }
+.lesson-page .prompt pre { padding-right: 56px; }
+
+/* 3.2~3.5 웹앱 구조 카드 */
+.lesson-page .kgrid { display: grid; gap: 14px; margin: 16px 0; }
+.lesson-page .kgrid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lesson-page .kcard { padding: 20px 22px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.lesson-page .kcard-tag { color: var(--accent-dark); font-size: 13px; font-weight: 700; }
+.lesson-page .kcard h4 { margin: 4px 0 4px; font-size: 22px; font-weight: 700; }
+.lesson-page .block .kcard p.kcard-role { margin: 0 0 12px; color: var(--muted); font-size: 14.5px; }
+.lesson-page .kcard dl { margin: 0; }
+.lesson-page .kcard dl > div { display: grid; grid-template-columns: 64px 1fr; gap: 10px; padding: 8px 0; border-top: 1px dashed var(--line); }
+.lesson-page .kcard dt { color: var(--accent-dark); font-size: 13.5px; font-weight: 700; }
+.lesson-page .kcard dd { margin: 0; font-size: 14.5px; line-height: 1.55; word-break: keep-all; }
+
+/* 요청과 응답 흐름 */
+.lesson-page .req-flow { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px; margin: 18px 0; padding: 0; list-style: none; counter-reset: rf; }
+.lesson-page .req-flow li { position: relative; padding: 14px 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--warm); counter-increment: rf; }
+.lesson-page .req-flow li + li::before { content: "→"; position: absolute; left: -18px; top: 50%; transform: translateY(-50%); color: var(--accent); font-weight: 700; }
+.lesson-page .req-flow em { display: block; color: var(--muted); font-size: 12.5px; font-style: normal; font-weight: 700; }
+.lesson-page .req-flow b { display: block; margin: 4px 0; font-size: 16px; }
+.lesson-page .req-flow b::before { content: counter(rf) ". "; color: var(--accent); }
+.lesson-page .req-flow span { display: block; color: #55514b; font-size: 13.5px; line-height: 1.5; word-break: keep-all; }
+.lesson-page .req-flow li:nth-child(2), .lesson-page .req-flow li:nth-child(5) { background: #fff; border-color: rgba(201,130,105,.5); }
+
+/* 3.4 오류 프롬프트 간격 */
+.lesson-page #sec-3 .terms + .prompt { margin-top: 14px; }
+
+/* 3.7 핵심 용어 표시 */
+.lesson-page .ui-table .core { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: var(--marker); color: var(--ink); font-size: 11px; font-weight: 700; vertical-align: 2px; }
+
+@media (max-width: 1200px) { .lesson-page .req-flow { grid-template-columns: repeat(3, minmax(0, 1fr)); } .lesson-page .req-flow li:nth-child(4)::before { display: none; } }
+@media (max-width: 1100px) { .lesson-page .kgrid.three { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .lesson-page .req-flow { grid-template-columns: 1fr; } .lesson-page .req-flow li + li::before { display: none; } }
+
+/* 플로팅: 목차 · 교시 이동 · TOP (위에서 아래 순서) */
+.toc-float.dock { bottom: 92px; }
+.dock-btns { display: flex; flex-direction: column; gap: 10px; }
+.dock .toc-panel { bottom: 64px; }
+.dock .lesson-panel { bottom: 0; width: 300px; }
+.lesson-panel ol { counter-reset: none; }
+.lesson-panel li { counter-increment: none; }
+.lesson-panel a::before { content: none !important; }
+.lesson-panel a, .lesson-panel .is-soon { display: flex; align-items: baseline; gap: 10px; padding: 10px 12px; border-radius: 8px; font-size: 15px; line-height: 1.4; }
+.lesson-panel em { flex: none; min-width: 38px; color: var(--accent-dark); font-size: 13px; font-style: normal; font-weight: 700; }
+.lesson-panel a[aria-current="page"] { background: var(--warm); color: var(--accent); font-weight: 700; }
+.lesson-panel .is-soon { color: #a8a29a; cursor: default; }
+.lesson-panel .is-soon em { color: #b5aea5; }
+.lesson-panel .is-soon small { margin-left: auto; font-size: 11.5px; }
+@media (max-width: 600px) { .toc-float.dock { bottom: 72px; } .dock .toc-panel { bottom: 56px; } }
+.dock .lesson-panel { width: 360px; }
+.lesson-panel a, .lesson-panel .is-soon { white-space: nowrap; }
+
+/* 3.1 HTML·CSS·JS 카드: 강조 + 역할을 보여 주는 미니 모션 */
+.lesson-page .stack-demo .kcard { position: relative; border-top: 4px solid var(--accent); }
+.lesson-page .stack-demo .kcard-tag { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 13px; }
+.lesson-page .stack-demo .kcard h4 { margin: 10px 0 2px; font-size: 30px; letter-spacing: -.01em; }
+.lesson-page .stack-demo .kcard p.kcard-role { color: var(--ink); font-size: 16px; font-weight: 600; }
+.lesson-page .demo { position: relative; display: grid; gap: 8px; height: 118px; margin: 4px 0 16px; padding: 14px; border-radius: 10px; background: var(--warm); overflow: hidden; }
+.lesson-page .demo i { display: block; border-radius: 4px; }
+.lesson-page .demo .d-title { width: 55%; height: 14px; }
+.lesson-page .demo .d-input { width: 100%; height: 22px; }
+.lesson-page .demo .d-btn { position: relative; width: 38%; height: 24px; }
+/* HTML: 뼈대(점선 상자)가 하나씩 생김 */
+.lesson-page .demo-html i { border: 1.5px dashed #b5aea5; background: #fff; opacity: 0; transform: translateY(6px); }
+/* CSS: 같은 뼈대에 색·모양이 입혀짐 */
+.lesson-page .demo-css .d-title { background: #c7c0b6; }
+.lesson-page .demo-css .d-input { border: 1.5px solid #c7c0b6; background: #fff; }
+.lesson-page .demo-css .d-btn { background: #c7c0b6; }
+/* JS: 버튼을 누르면 목록에 한 줄씩 추가 */
+.lesson-page .demo-js { align-content: start; }
+.lesson-page .demo-js .d-btn { background: var(--accent); border-radius: 6px; }
+.lesson-page .demo-js .d-cursor { position: absolute; right: -14px; bottom: -14px; width: 14px; height: 14px; border-left: 2px solid var(--ink); border-top: 2px solid var(--ink); transform: rotate(-15deg); }
+.lesson-page .demo-js .d-row { width: 100%; height: 12px; background: #fff; border: 1px solid var(--line); opacity: 0; transform: translateX(-12px); }
+
+@keyframes dBuild { 0%, 5% { opacity: 0; transform: translateY(6px); } 15%, 85% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; transform: none; } }
+@keyframes dTitle { 0%, 20% { background: #c7c0b6; width: 55%; } 35%, 85% { background: var(--ink); width: 70%; } 100% { background: #c7c0b6; width: 55%; } }
+@keyframes dInput { 0%, 30% { border-color: #c7c0b6; border-radius: 4px; } 45%, 85% { border-color: var(--accent); border-radius: 999px; } 100% { border-color: #c7c0b6; border-radius: 4px; } }
+@keyframes dBtn { 0%, 40% { background: #c7c0b6; border-radius: 4px; width: 38%; } 55%, 85% { background: var(--accent); border-radius: 999px; width: 50%; } 100% { background: #c7c0b6; border-radius: 4px; width: 38%; } }
+@keyframes dPress { 0%, 8%, 30%, 38%, 60%, 68%, 100% { transform: scale(1); } 4%, 34%, 64% { transform: scale(.92); } }
+@keyframes dRow { 0% { opacity: 0; transform: translateX(-12px); } 6%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; transform: none; } }
+
+.lesson-page .stack-demo.is-play .demo-html i { animation: dBuild 6s ease infinite; }
+.lesson-page .stack-demo.is-play .demo-html .d-input { animation-delay: .4s; }
+.lesson-page .stack-demo.is-play .demo-html .d-btn { animation-delay: .8s; }
+.lesson-page .stack-demo.is-play .demo-css .d-title { animation: dTitle 6s ease infinite; }
+.lesson-page .stack-demo.is-play .demo-css .d-input { animation: dInput 6s ease infinite; }
+.lesson-page .stack-demo.is-play .demo-css .d-btn { animation: dBtn 6s ease infinite; }
+.lesson-page .stack-demo.is-play .demo-js .d-btn { animation: dPress 6s ease infinite; }
+.lesson-page .stack-demo.is-play .demo-js .r1 { animation: dRow 6s ease .3s infinite backwards; }
+.lesson-page .stack-demo.is-play .demo-js .r2 { animation: dRow 6s ease 2.1s infinite backwards; }
+.lesson-page .stack-demo.is-play .demo-js .r3 { animation: dRow 6s ease 3.9s infinite backwards; }
+.lesson-page .stack-demo.is-play .demo-js .r2 { animation-duration: 6s; }
+@media (prefers-reduced-motion: reduce) {
+  .lesson-page .stack-demo .demo i { animation: none !important; opacity: 1 !important; transform: none !important; }
+}
+
+/* 3.1 구분 소제목 (① ② ③) */
+.lesson-page .mini-title { margin: 32px 0 12px; font-size: 18px; font-weight: 700; color: var(--ink); }
+.lesson-page .sub-title + .mini-title { margin-top: 14px; }
+
+/* ② 요청과 응답: 화면·서버·데이터 세 줄 위를 오가는 흐름 */
+.lesson-page .lane-flow { position: relative; display: grid; grid-template-columns: 72px repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); gap: 10px 14px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(var(--warm), var(--warm)) 0 0 / 100% 33.4% no-repeat, #fff; }
+.lesson-page .lane-label { grid-column: 1; align-self: center; color: var(--accent-dark); font-size: 14px; font-weight: 700; }
+.lesson-page .lane-flow::before, .lesson-page .lane-flow::after { content: ""; position: absolute; left: 16px; right: 16px; border-top: 1px dashed var(--line); }
+.lesson-page .lane-flow::before { top: 33.4%; } .lesson-page .lane-flow::after { top: 66.6%; }
+.lesson-page .lane-step { position: relative; z-index: 1; min-height: 84px; padding: 12px 12px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.lesson-page .lane-step em { display: block; margin-bottom: 2px; color: var(--muted); font-size: 12px; font-style: normal; font-weight: 700; }
+.lesson-page .lane-step b { display: block; font-size: 15.5px; }
+.lesson-page .lane-step span { display: block; margin-top: 4px; color: #55514b; font-size: 13px; line-height: 1.5; word-break: keep-all; }
+.lesson-page .lane-step.s-front { border-color: rgba(201,130,105,.55); }
+.lesson-page .lane-step.s-move { border-style: dashed; border-color: var(--accent); background: #fffaf6; }
+.lesson-page .lane-step.s-back { background: #f2efea; }
+.lesson-page .lane-step.s-data { background: #ece7e0; }
+.lesson-page .lane-step b::first-letter { color: var(--accent); }
+@media (max-width: 1100px) {
+  .lesson-page .lane-flow { grid-template-columns: 1fr; background: #fff; }
+  .lesson-page .lane-flow::before, .lesson-page .lane-flow::after, .lesson-page .lane-label { display: none; }
+  .lesson-page .lane-step { grid-column: 1 !important; grid-row: auto !important; }
+}
+.lesson-page .stack-demo .kcard { border-top: 1px solid var(--line); }
+.lesson-page .stack-demo .kcard-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.lesson-page .stack-demo .kcard-head h4 { margin: 0; }
+
+/* UI 용어 사전: 새로 추가한 요소의 예시 그림 */
+.lesson-page .nav-extra { margin-top: 12px; grid-template-columns: 1fr 1fr; }
+.lesson-page .v-seg { display: inline-flex; align-self: flex-start; border: 1px solid #c7c0b6; border-radius: 999px; overflow: hidden; }
+.lesson-page .v-seg em { padding: 4px 12px; font-style: normal; font-size: 12px; }
+.lesson-page .v-seg em.on { background: var(--accent); color: #fff; }
+.lesson-page .v-stepper { display: inline-flex; align-self: flex-start; align-items: center; border: 1px solid #c7c0b6; border-radius: 8px; overflow: hidden; }
+.lesson-page .v-stepper b { padding: 2px 10px; background: var(--warm); font-weight: 700; }
+.lesson-page .v-stepper i { padding: 2px 14px; font-style: normal; }
+.lesson-page .v-fab { display: grid; place-items: center; align-self: flex-end; width: 38px; height: 38px; border-radius: 12px; background: var(--accent); color: #fff; font-size: 20px; box-shadow: 0 4px 10px rgba(40,39,37,.18); }
+.lesson-page .v-menu { display: flex; flex-direction: column; align-self: flex-start; min-width: 92px; padding: 4px 0; border: 1px solid var(--line); border-radius: 8px; background: #fff; box-shadow: 0 6px 14px rgba(40,39,37,.12); }
+.lesson-page .v-menu em { padding: 3px 12px; font-style: normal; font-size: 12px; }
+.lesson-page .v-menu em.del { color: #c0392b; }
+.lesson-page .v-toolbar { display: flex; gap: 4px; padding: 4px; border-radius: 8px; background: var(--warm); }
+.lesson-page .v-toolbar em { padding: 3px 8px; border-radius: 6px; background: #fff; font-style: normal; font-size: 11.5px; white-space: nowrap; }
+.lesson-page .v-div { display: flex; flex-direction: column; gap: 6px; }
+.lesson-page .v-div i { font-style: normal; font-size: 12px; }
+.lesson-page .v-div hr { width: 100%; margin: 0; border: 0; border-top: 1.5px solid #c7c0b6; }
+.lesson-page .v-asheet { display: flex; flex-direction: column; gap: 3px; padding: 6px; border-radius: 10px 10px 0 0; background: var(--warm); }
+.lesson-page .v-asheet em { padding: 4px; border-radius: 6px; background: #fff; text-align: center; font-style: normal; font-size: 12px; }
+.lesson-page .v-asheet em.cancel { font-weight: 700; color: var(--accent-dark); }
+.lesson-page .v-sside { position: relative; display: flex; height: 52px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.lesson-page .v-sside i { flex: 1; background: repeating-linear-gradient(#f2efea 0 8px, #fff 8px 14px); }
+.lesson-page .v-sside b { width: 42%; padding: 6px 8px; border-left: 1px solid var(--line); background: #fff; font-size: 12px; box-shadow: -4px 0 10px rgba(40,39,37,.1); }
+.lesson-page .v-rail { display: inline-flex; flex-direction: column; align-self: flex-start; gap: 4px; padding: 6px; border-radius: 10px; background: var(--warm); }
+.lesson-page .v-rail em { display: grid; place-items: center; width: 26px; height: 22px; border-radius: 999px; font-style: normal; font-size: 12px; }
+.lesson-page .v-rail em.on { background: #f5e1d6; color: var(--accent-dark); }
+/* 바텀 시트 예시: 어두워진 화면 아래에서 패널이 올라온 모습 */
+.lesson-page .v-bsheet { position: relative; display: block; height: 78px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: repeating-linear-gradient(#f2efea 0 8px, #fff 8px 14px); }
+.lesson-page .v-bsheet .bg { position: absolute; inset: 0; background: rgba(40,39,37,.35); }
+.lesson-page .v-bsheet .sh { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; padding: 6px 10px 8px; border-radius: 12px 12px 0 0; background: #fff; }
+.lesson-page .v-bsheet .grab { flex-basis: 100%; height: 0; }
+.lesson-page .v-bsheet .grab::before { content: ""; display: block; width: 26px; height: 3px; margin: 0 auto 2px; border-radius: 3px; background: #c7c0b6; }
+.lesson-page .v-bsheet b { flex-basis: 100%; font-size: 12px; }
+.lesson-page .v-bsheet em { padding: 1px 8px; border: 1px solid var(--line); border-radius: 999px; font-style: normal; font-size: 11px; }
+
+/* 2.7 왼쪽: 한 번에 정리하는 전체 프롬프트 / 오른쪽: 단계별 프롬프트 */
+.lesson-page .screen-guide { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
+.lesson-page .guide-all { position: sticky; top: 104px; }
+.lesson-page .guide-all h4 { margin: 0 0 8px; font-size: 17px; font-weight: 700; color: var(--accent-dark); }
+.lesson-page .prompt.prompt-all { background: #fbefe8; border: 1.5px solid var(--accent); }
+.lesson-page .prompt.prompt-all pre { color: var(--ink); }
+.lesson-page .prompt-placeholder { padding: 1px 4px; border-radius: 4px; background: #f3d4c7; color: var(--accent-dark); font-weight: 700; }
+.lesson-page .prompt.prompt-all .copy { border-color: var(--accent); color: var(--accent-dark); background: #fff; }
+.lesson-page .prompt.prompt-all .copy.is-done { background: var(--accent); color: #fff; }
+.lesson-page .guide-steps { grid-template-columns: 1fr; gap: 16px; }
+@media (max-width: 1100px) { .lesson-page .screen-guide { grid-template-columns: 1fr; } .lesson-page .guide-all { position: static; } }
+.lesson-page .block .guide-all p.guide-note { margin: 12px 0 0; padding: 10px 14px; border-radius: 8px; background: var(--warm); color: var(--accent-dark); font-size: 14.5px; font-weight: 700; }
+
+/* 3. 디자인 시스템과 모션 */
+.lesson-page .kgrid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.lesson-page .kgrid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+.lesson-page .kgrid.two > div { display: flex; flex-direction: column; }
+.lesson-page .kgrid.two .prompt { flex: 1; }
+.lesson-page .kgrid.two .mini-title { margin-top: 0; }
+.lesson-page #sec-4 .kcard-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.lesson-page #sec-4 .kcard-head h4 { margin: 0; font-size: 22px; }
+.lesson-page #sec-4 .kcard-tag { padding: 2px 9px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 12px; }
+.lesson-page .ds-demo, .lesson-page .mo-demo { height: 92px; margin-bottom: 12px; padding: 12px; border-radius: 10px; background: var(--warm); overflow: hidden; }
+.lesson-page .ds-color { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.lesson-page .ds-color i { display: flex; align-items: flex-end; padding: 4px; border-radius: 6px; color: #fff; font-style: normal; font-size: 10.5px; font-weight: 700; border: 1px solid rgba(40,39,37,.08); }
+.lesson-page .ds-type { display: flex; flex-direction: column; justify-content: center; gap: 2px; line-height: 1.15; }
+.lesson-page .ds-type small { color: var(--muted); }
+.lesson-page .ds-space { display: flex; flex-direction: column; justify-content: center; gap: 5px; }
+.lesson-page .ds-space span { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); }
+.lesson-page .ds-space i { height: 10px; border-radius: 2px; background: var(--accent); }
+.lesson-page .ds-comp { display: flex; align-items: center; gap: 8px; }
+.lesson-page .ds-comp span { padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 700; }
+.lesson-page .ds-comp .b1 { background: var(--accent); color: #fff; }
+.lesson-page .ds-comp .b2 { border: 1.5px solid var(--accent); color: var(--accent-dark); background: #fff; }
+.lesson-page .ds-comp .c { flex: 1; height: 54px; display: flex; align-items: flex-end; border: 1px solid var(--line); background: #fff; font-weight: 600; color: var(--muted); }
+
+.lesson-page .mo-demo { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+.lesson-page .mo-trans span { align-self: center; padding: 10px 18px; border-radius: 10px; background: #c7c0b6; color: #fff; font-size: 13px; font-weight: 700; }
+.lesson-page .mo-dur span, .lesson-page .mo-ease span { position: relative; display: block; height: 22px; border-radius: 999px; background: #fff; }
+.lesson-page .mo-dur i, .lesson-page .mo-ease i { position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); }
+.lesson-page .mo-dur em, .lesson-page .mo-ease em { position: absolute; right: 10px; top: 3px; color: var(--muted); font-size: 11px; font-style: normal; }
+.lesson-page .mo-feed { flex-direction: row; align-items: center; justify-content: center; gap: 22px; }
+.lesson-page .mo-feed .press { padding: 9px 18px; border-radius: 10px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; }
+.lesson-page .mo-feed .spin { width: 28px; height: 28px; border: 3px solid #e5e0d9; border-top-color: var(--accent); border-radius: 50%; }
+
+@keyframes moTrans { 0%, 30% { background: #c7c0b6; transform: none; } 45%, 80% { background: var(--accent); transform: translateY(-3px); box-shadow: 0 6px 14px rgba(201,130,105,.35); } 95%, 100% { background: #c7c0b6; transform: none; } }
+@keyframes moMove { 0%, 15% { left: 3px; } 55%, 85% { left: calc(100% - 19px - 70px); } 100% { left: 3px; } }
+@keyframes moPress { 0%, 40%, 60%, 100% { transform: scale(1); } 50% { transform: scale(.9); } }
+@keyframes moSpin { to { transform: rotate(360deg); } }
+.lesson-page .motion-demo.is-play .mo-trans span { animation: moTrans 3s ease infinite; }
+.lesson-page .motion-demo.is-play .mo-dur .f { animation: moMove 3s infinite; animation-timing-function: steps(1, end); }
+.lesson-page .motion-demo.is-play .mo-dur .f { animation: moFast 3s ease-out infinite; }
+.lesson-page .motion-demo.is-play .mo-dur .s { animation: moSlow 3s ease-in-out infinite; }
+@keyframes moFast { 0%, 20% { left: 3px; } 27%, 70% { left: calc(100% - 19px - 52px); } 77%, 100% { left: 3px; } }
+@keyframes moSlow { 0%, 20% { left: 3px; } 53%, 70% { left: calc(100% - 19px - 52px); } 100% { left: 3px; } }
+.lesson-page .motion-demo.is-play .mo-ease .lin { animation: moMove 3s linear infinite; }
+.lesson-page .motion-demo.is-play .mo-ease .out { animation: moMove 3s cubic-bezier(.16, 1, .3, 1) infinite; }
+.lesson-page .motion-demo.is-play .mo-feed .press { animation: moPress 1.6s ease infinite; }
+.lesson-page .motion-demo.is-play .mo-feed .spin { animation: moSpin .9s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .lesson-page .motion-demo * { animation: none !important; } }
+@media (max-width: 1200px) { .lesson-page .kgrid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .lesson-page .kgrid.four, .lesson-page .kgrid.two { grid-template-columns: 1fr; } }
+
+/* 3.2 모션 참고 사이트 */
+.lesson-page .site-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.lesson-page .site-card { display: flex; flex-direction: column; gap: 6px; padding: 16px 16px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); text-decoration: none; transition: border-color .2s ease, transform .2s ease; }
+.lesson-page .site-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.lesson-page .site-card b { color: var(--accent-dark); font-size: 16px; }
+.lesson-page .site-card span { font-size: 14px; line-height: 1.5; word-break: keep-all; }
+.lesson-page .site-card small { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line); color: var(--muted); font-size: 12.5px; line-height: 1.45; word-break: keep-all; }
+@media (max-width: 1200px) { .lesson-page .site-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .lesson-page .site-grid { grid-template-columns: 1fr; } }
+
+/* 3.1 디자인 시스템: 개념 요약 4칸 + 직접 정하기 어려울 때 방법 */
+.lesson-page .ds-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 14px 0 4px; }
+.lesson-page .ds-mini { padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.lesson-page .ds-mini .ds-demo { height: 84px; margin-bottom: 8px; }
+.lesson-page .ds-mini b { font-size: 15px; }
+.lesson-page .ds-mini b small { margin-left: 4px; color: var(--muted); font-size: 12px; font-weight: 600; }
+.lesson-page .block p.ds-how { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+.lesson-page #sec-4 .kgrid.two .mini-title { font-size: 16px; margin-bottom: 4px; }
+@media (max-width: 900px) { .lesson-page .ds-row { grid-template-columns: 1fr 1fr; } }
+
+/* 참고 박스: 본문과 구분되는 보조 정보 */
+.lesson-page .ref-box { position: relative; margin: 20px 0; padding: 16px 20px 14px; border: 1px dashed #c7c0b6; border-radius: 12px; background: var(--warm); }
+.lesson-page .ref-label { position: absolute; top: -10px; left: 16px; padding: 1px 10px; border-radius: 999px; background: #6b665f; color: #fff; font-size: 12px; }
+.lesson-page .block .ref-box p.ref-title { margin: 2px 0 8px; color: #45413c; font-size: 14px; font-weight: 700; }
+.lesson-page .ref-box ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 28px; margin: 0; padding: 0; list-style: none; }
+.lesson-page .ref-box li { display: flex; gap: 10px; align-items: baseline; font-size: 13.5px; line-height: 1.5; color: #6b665f; }
+.lesson-page .ref-box li a { flex: none; min-width: 112px; color: #45413c; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #c7c0b6; }
+.lesson-page .ref-box li a:hover { color: var(--accent-dark); }
+@media (max-width: 900px) { .lesson-page .ref-box ul { grid-template-columns: 1fr; } }
+.lesson-page .ref-box.ref-sm { margin: 18px 0 0; }
+.lesson-page .ref-box.ref-sm ul { grid-template-columns: 1fr; }
+.lesson-page .ref-box.ref-sm li a { min-width: 132px; }
+.lesson-page .block .ref-box p.ref-note { margin: 8px 0 0; padding-top: 8px; border-top: 1px dashed #d9d3ca; color: #8a847d; font-size: 12.5px; }
+.lesson-page #sec-4 .kgrid.two { align-items: start; }
+.lesson-page #sec-4 .kgrid.two .prompt { flex: none; }
+.lesson-page #sec-4 .ds-ways { align-items: start; }
+.lesson-page #sec-4 .ds-ways .mini-title { font-size: 16px; margin: 0 0 4px; }
+.lesson-page #sec-4 .ds-ways .prompt { flex: none; }
+.lesson-page .ref-box.ref-sm li { flex-direction: column; gap: 1px; }
+.lesson-page .ref-box.ref-sm li a { min-width: 0; }
+
+/* 디자인 규칙 3가지 방법: 왼쪽 위아래(퓨샷·추천), 오른쪽(DESIGN.md) */
+.lesson-page #sec-4 .ds-ways { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "a b" "c b"; gap: 18px; align-items: start; }
+.lesson-page #sec-4 .ds-ways .dw { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+.lesson-page #sec-4 .ds-ways .dw-1 { grid-area: a; }
+.lesson-page #sec-4 .ds-ways .dw-2 { grid-area: b; align-self: stretch; }
+.lesson-page #sec-4 .ds-ways .dw-3 { grid-area: c; }
+@media (max-width: 860px) { .lesson-page #sec-4 .ds-ways { grid-template-columns: 1fr; grid-template-areas: "a" "b" "c"; } }
+
+/* ── 교시 표지 디자인 요소 ── */
+.lesson-page .lesson-hero { position: relative; overflow: hidden; background: var(--warm);
+  background-image: radial-gradient(rgba(169,101,78,.16) 1.2px, transparent 1.4px); background-size: 22px 22px; }
+.lesson-page .lesson-hero::after { content: ""; position: absolute; right: -120px; top: -160px; width: 520px; height: 520px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,130,105,.22), rgba(201,130,105,0) 68%); pointer-events: none; }
+.lesson-page .lesson-hero .hero-grid { position: relative; z-index: 1; }
+.hero-main { position: relative; }
+.hero-num { position: absolute; left: -6px; top: -54px; z-index: -1; font: 800 190px/1 var(--f-head); letter-spacing: -.06em;
+  color: transparent; -webkit-text-stroke: 1.5px rgba(169,101,78,.22); user-select: none; }
+.hero-step span:first-child { display: inline-block; padding: 7px 14px; border-radius: 999px; background: var(--accent); color: #fff !important; font-size: 14px; }
+.hero-track { display: flex; gap: 6px; margin: 34px 0 0; padding: 0; list-style: none; max-width: 520px; }
+.hero-track li { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.hero-track i { display: block; height: 6px; border-radius: 3px; background: #e3ddd6; }
+.hero-track span { font: 600 12px/1 var(--f-head); color: #a49d95; }
+.hero-track .is-done i { background: #d9b2a3; }
+.hero-track .is-done span { color: var(--accent-dark); }
+.hero-track .is-now i { background: var(--accent); box-shadow: 0 0 0 3px rgba(201,130,105,.2); }
+.hero-track .is-now span { color: var(--ink); font-weight: 800; }
+.hero-goals { position: relative; overflow: hidden; box-shadow: 0 18px 40px -22px rgba(40,39,37,.55); }
+.hero-goals::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--accent), var(--marker)); }
+.hero-goals h2 { display: flex; align-items: center; gap: 8px; }
+.hero-goals .goal-ic { width: 20px; height: 20px; color: var(--marker); flex: none; }
+@media (max-width: 860px) { .hero-num { font-size: 120px; top: -30px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-track .is-now i { animation: trackPulse 2.4s ease-in-out infinite; }
+  @keyframes trackPulse { 50% { box-shadow: 0 0 0 6px rgba(201,130,105,.08); } }
+}
+/* 숫자 장식: 제목과 겹치지 않게 왼쪽 영역 오른쪽 끝으로 */
+.hero-num { left: auto; right: 24px; top: -40px; font-size: 240px; -webkit-text-stroke: 1.5px rgba(169,101,78,.2); }
+@media (max-width: 1200px) { .hero-num { display: none; } }
+/* DESIGN.md 카드: 참고 박스를 왼쪽 아래 프롬프트 끝선까지 늘림 */
+.lesson-page #sec-4 .ds-ways .dw-2 .ref-box { flex: 1 1 auto; margin-bottom: 0; }
+.lesson-page #sec-4 .ds-ways .dw > :last-child { margin-bottom: 0; }
+/* 1600 기준 정렬: 본문·표지를 헤더와 같은 폭(좌우 48px 여백)으로 맞춤 — 목차·TOP 버튼은 오른쪽 아래에 떠 있음 */
+@media (min-width: 901px) {
+  .lesson-page .lesson-body, .lesson-page .hero-grid { padding-right: 48px; }
+}
+/* 교시 진행 표시줄: 열린 교시는 링크로 이동 */
+.hero-track a { display: flex; flex-direction: column; gap: 8px; color: inherit; text-decoration: none; padding: 6px 0; margin: -6px 0; }
+.hero-track a:hover i { background: var(--accent); }
+.hero-track a:hover span { color: var(--accent-dark); }
+.hero-track a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.hero-track .is-soon { cursor: default; }
+
+/* 모든 교시 표지의 세로 크기 통일: 목표 문장 수 차이를 공통 최소 높이로 흡수 */
+.lesson-page .hero-main, .lesson-page .hero-goals { min-height: 220px; }
+@media (max-width: 1200px) {
+  .lesson-page .hero-main { min-height: 220px; }
+  .lesson-page .hero-goals { min-height: 300px; }
+}
+@media (max-width: 600px) {
+  .lesson-page .hero-main { min-height: 270px; }
+  .lesson-page .hero-goals { min-height: 400px; }
+}
+
+
+
+/* 2교시: 분석 메모에서 유사 서비스 첫 결과물로 이어지는 실습 */
+.lesson-page .build-followup { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--line); }
+.lesson-page .build-followup > h3 { margin: 0 0 12px; color: var(--accent-dark); font-size: 21px; }
+.lesson-page .build-followup > h4 { margin: 22px 0 10px; font-size: 17px; }
+.lesson-page .build-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 18px 0 22px; padding: 0; list-style: none; }
+.lesson-page .build-flow li { display: flex; flex-direction: column; gap: 7px; min-height: 116px; padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: #fffaf7; }
+.lesson-page .build-flow li b { color: var(--accent-dark); font-size: 15px; }
+.lesson-page .build-flow li span { color: var(--muted); font-size: 14px; line-height: 1.6; }
+@media (max-width: 900px) { .lesson-page .build-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .lesson-page .build-flow { grid-template-columns: 1fr; } }
+
+
+/* 2교시 사례 캐러셀: 넓은 화면은 카드 4개씩 보이고 자동 순환 */
+.lesson-page .cases.case-carousel { display: flex; align-items: stretch; gap: 12px; overflow-x: auto; padding: 2px 2px 12px; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: var(--accent) #f1ece7; }
+.lesson-page .case-carousel .case { flex: 0 0 calc((100% - 36px) / 4); min-width: 0; scroll-snap-align: start; }
+@media (max-width: 900px) { .lesson-page .case-carousel .case { flex-basis: calc((100% - 12px) / 2); } }
+@media (prefers-reduced-motion: reduce) { .lesson-page .cases.case-carousel { scroll-behavior: auto; } }
+
+
+/* 참고 사례는 번호에서 제외하고, 뒤의 실습 섹션을 1부터 시작 */
+.lesson-page .lesson-body > .reference-block { counter-increment: none; }
+.lesson-page .reference-block > h2::before { content: none; }
+/* 2교시 사례 캐러셀 좌우 이동 버튼 */
+
+
+/* 참고 배지와 좌우 화살표를 둔 사례 캐러셀 */
+.lesson-page .reference-block > .block-step { display: inline-flex; align-items: center; padding: 6px 12px; border: 1px solid #c7dfdc; border-radius: 999px; background: #e8f3f1; color: #28645f; font-size: 14px; line-height: 1.2; }
+.lesson-page .case-carousel-shell { display: grid; grid-template-columns: 38px minmax(0, 1fr) 38px; align-items: center; gap: 10px; margin-top: 14px; }
+.lesson-page .case-carousel-shell .case-carousel-arrow { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--accent-dark); font: 400 27px/1 "IBM Plex Sans KR", sans-serif; cursor: pointer; }
+.lesson-page .case-carousel-shell .case-carousel-arrow:hover { border-color: var(--accent); background: #fbefe8; }
+.lesson-page .case-carousel-shell .case-carousel-arrow:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.lesson-page .case-carousel .case > p { display: -webkit-box; flex: 0 0 auto; height: 3em; min-height: 3em; margin: 8px 0 10px; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 13.5px; line-height: 1.5; }
+@media (max-width: 600px) { .lesson-page .case-carousel-shell { grid-template-columns: 32px minmax(0, 1fr) 32px; gap: 6px; } .lesson-page .case-carousel-shell .case-carousel-arrow { width: 32px; height: 32px; font-size: 23px; } }
+@media (max-width: 600px) { .lesson-page .case-carousel .case { flex-basis: 100%; } }
+
+/* ── 반응형 보강 (태블릿·모바일) ── */
+@media (max-width: 900px) {
+  .lesson-page .terms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lesson-page .kgrid.three, .lesson-page .kgrid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .lesson-page .lesson-hero { padding: 36px 0 32px; }
+  .lesson-page .lesson-hero h1 { font-size: 32px; line-height: 1.2; }
+  .hero-track { margin-top: 22px; }
+  .hero-goals { padding: 22px 20px; }
+  .hero-goals li { font-size: 14.5px; }
+  .lesson-page .block { padding: 24px 18px; }
+  .lesson-page .block h2 { font-size: 24px !important; }
+  .lesson-page .sub-title { font-size: 19px !important; }
+  .lesson-page .terms, .lesson-page .kgrid.two, .lesson-page .kgrid.three, .lesson-page .kgrid.four { grid-template-columns: 1fr; }
+  .lesson-page .ds-row { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .lesson-page .ds-color { grid-template-columns: repeat(3, 1fr); }
+  .lesson-page .ds-color i:nth-child(n+4) { display: none; }
+  .lesson-page .prompt pre { font-size: 13.5px; padding-right: 36px; }
+  .lesson-page .case-links { flex-direction: column; align-items: flex-start; }
+  .lesson-page table { display: block; overflow-x: auto; }
+  .lesson-page .ref-box ul li { grid-template-columns: 1fr !important; }
+  .footer-inner .credit { text-align: center; }
+}
+@media (max-width: 600px) {
+  .lesson-page .ds-row { grid-template-columns: 1fr; }
+  .lesson-page .ds-color { grid-template-columns: repeat(5, 1fr); }
+  .lesson-page .ds-color i:nth-child(n+4) { display: flex; }
+  .toc-float.dock { right: 12px; bottom: 16px; }
+  .dock .toc-fab, .lesson-page .to-top.in-dock { width: 44px; height: 44px; }
+  .dock-btns { gap: 8px; }
+  .dock .toc-panel { right: 54px; width: min(280px, calc(100vw - 80px)); max-height: 70vh; overflow-y: auto; }
+}
+@media (max-width: 600px) {
+  .lesson-page .to-top { right: 12px; bottom: 16px; width: 44px; height: 44px; }
+  .toc-float.dock { right: 12px; bottom: 68px; }
+}
+
+/* ── 표지 교시 이동: 누를 수 있는 탭형 네비게이션 ── */
+.hero-nav { margin-top: 30px; }
+.hero-nav .hero-track { display: flex; flex-wrap: wrap; gap: 8px; max-width: none; margin: 0; padding: 0; list-style: none; }
+.hero-nav .hero-track li { flex: none; display: block; gap: 0; }
+.hero-nav .hero-track a, .hero-nav .hero-track .is-soon { display: inline-flex; align-items: center; gap: 6px; height: 40px; margin: 0; padding: 0 16px; border-radius: 999px; font: 700 14.5px/1 var(--f-head); text-decoration: none; transition: background .2s, color .2s, border-color .2s, transform .2s, box-shadow .2s; }
+.hero-nav .hero-track a { border: 1.5px solid #d9c3b9; background: #fff; color: var(--accent-dark); box-shadow: 0 2px 0 rgba(169,101,78,.12); }
+.hero-nav .hero-track a::after { content: ""; width: 7px; height: 7px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg); margin-left: 2px; }
+.hero-nav .hero-track a span { color: inherit !important; font: inherit; }
+.hero-nav .hero-track a:hover { background: var(--accent); border-color: var(--accent); color: #fff; transform: translateY(-2px); box-shadow: 0 8px 18px -8px rgba(169,101,78,.6); }
+.hero-nav .hero-track .is-now a { background: var(--ink); border-color: var(--ink); color: #fff; box-shadow: none; cursor: default; pointer-events: none; }
+.hero-nav .hero-track .is-now a::after { content: "보는 중"; width: auto; height: auto; border: 0; transform: none; margin-left: 4px; padding: 3px 7px; border-radius: 999px; background: var(--marker); color: var(--ink); font-size: 11px; }
+.hero-nav .hero-track .is-soon { border: 1.5px dashed #ddd6ce; background: transparent; color: #aaa39b; cursor: not-allowed; }
+.hero-nav .hero-track .is-soon span { color: inherit; font: inherit; }
+.hero-nav .hero-track .is-soon small { font-size: 11px; font-weight: 600; }
+.hero-nav .hero-track a:focus-visible { outline: 3px solid var(--marker); outline-offset: 2px; }
+.hero-nav .hero-track .is-now i, .hero-nav .hero-track i { display: none; }
+@media (prefers-reduced-motion: reduce) { .hero-nav .hero-track a:hover { transform: none; } }
+@media (max-width: 600px) {
+  .hero-nav { margin-top: 20px; }
+  .hero-nav .hero-track { flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding-bottom: 4px; scrollbar-width: none; }
+  .hero-nav .hero-track::-webkit-scrollbar { display: none; }
+  .hero-nav .hero-track a, .hero-nav .hero-track .is-soon { height: 36px; padding: 0 13px; font-size: 13.5px; }
+}
+.hero-nav .hero-track a, .hero-nav .hero-track .is-soon { flex-direction: row; white-space: nowrap; }
+.hero-nav .hero-track li.is-soon { display: inline-flex; }
+/* 표지 그리드: 교시 이동 버튼 줄이 길어도 칸이 넓어지지 않게 */
+.lesson-page .hero-grid > * { min-width: 0; }
+@media (max-width: 1200px) { .lesson-page .hero-grid { grid-template-columns: minmax(0, 1fr); } }
+/* 모바일: 표지 최소 높이를 풀어 빈 공간 제거 */
+@media (max-width: 600px) { .lesson-page .hero-main, .lesson-page .hero-goals { min-height: 0; } }
+
+
+/* 참고 사례 블록의 아웃라인과 옅은 배경 */
+.lesson-page .lesson-body > #sec-2.reference-block { padding: 32px 34px; border: 1.5px solid #d4e3df; border-radius: 16px; background: #f7fbfa; }
+
+
+/* 1·2교시 공통: 개념·실습·참고 배지와 섹션 타이틀을 한 줄로 배치 */
+.lesson-page .lesson-body > .block > .block-step { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; margin: 12px 10px 20px 0; padding: 6px 12px; border: 1px solid #ead2c5; border-radius: 999px; background: #f8eee8; color: var(--accent-dark); font: 700 14px/1.2 "IBM Plex Sans KR", sans-serif; white-space: nowrap; }
+.lesson-page .lesson-body > .block > h2 { display: inline-flex; align-items: baseline; vertical-align: middle; max-width: calc(100% - 110px); margin: 12px 0 20px; }
+.lesson-page .lesson-body > #sec-2.reference-block > .block-step { border-color: #c7dfdc; background: #e8f3f1; color: #28645f; }
+.lesson-page .build-followup > .sub-title { margin: 0 0 14px !important; }
+@media (max-width: 600px) { .lesson-page .lesson-body > .block > .block-step { margin-right: 7px; padding: 5px 9px; font-size: 13px; } .lesson-page .lesson-body > .block > h2 { max-width: calc(100% - 92px); font-size: 23px; } }
+
+
+/* 1.1의 두 종합 프롬프트를 같은 행에 배치하고 별도 테두리 제거 */
+.lesson-page .screen-guide { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.lesson-page .screen-guide .guide-all { position: static; }
+.lesson-page .screen-guide .basics-prompt { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; }
+.lesson-page .screen-guide .guide-all h4, .lesson-page .screen-guide .basics-prompt h4 { margin: 0 0 8px; color: var(--accent-dark); font-size: 17px; font-weight: 700; }
+.lesson-page .screen-guide .basics-prompt > p { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; line-height: 1.6; }
+.lesson-page .screen-guide > .guide-steps { grid-column: 1 / -1; }
+@media (max-width: 1100px) { .lesson-page .screen-guide .guide-steps { grid-column: auto; } }
+
+
+/* 1.1: 두 분석 방식은 선택형, 세부 프롬프트는 참고 토글 */
+.lesson-page .prompt-choice-note { margin: 0 0 16px; color: var(--muted); font-size: 14.5px; line-height: 1.65; }
+.lesson-page .screen-guide > .prompt-reference { grid-column: 1 / -1; margin-top: 4px; padding: 14px 18px; }
+.lesson-page .prompt-reference > summary { color: var(--accent-dark); font-weight: 700; cursor: pointer; }
+.lesson-page .prompt-reference .guide-steps { margin-top: 14px; }
+@media (max-width: 1100px) { .lesson-page .screen-guide > .prompt-reference { grid-column: auto; } }
+
+/* ── 2교시 반응형 보강 ── */
+@media (max-width: 900px) {
+  .lesson-page .screen-guide { grid-template-columns: minmax(0, 1fr); }
+  .lesson-page .screen-guide > * { min-width: 0; grid-column: auto; }
+}
+@media (max-width: 600px) {
+  /* 배지는 위, 섹션 제목은 아래 한 줄 전체 폭 */
+  .lesson-page .lesson-body > .block > .block-step { display: inline-flex; margin: 0 0 10px; }
+  .lesson-page .lesson-body > .block > h2 { display: block; max-width: none; margin: 0 0 18px; font-size: 23px; }
+  .lesson-page .lesson-body > #sec-2.reference-block { padding: 24px 18px; }
+  .lesson-page .case-carousel .case { min-height: 0; }
+}
+/* 표지가 한 줄로 쌓이는 화면(1200 이하)에서는 최소 높이를 풀어 빈 공간 제거 */
+@media (max-width: 1200px) { .lesson-page .hero-main, .lesson-page .hero-goals { min-height: 0; } }
+
+/* 2교시: 사례를 1번 섹션으로 번호 매김 (1 사례 → 2 뜯어보기 → 3 만들기) */
+.lesson-page #sec-2.reference-block > h2::before { content: counter(sec) "."; flex: none; color: #28645f; font: 800 34px/1 var(--f-head); }
+.lesson-page #sec-4 .build-flow { margin-top: 0; }
+/* 2.7 그룹 제목: 개수 배지 줄바꿈 방지 */
+.lesson-page details > summary em { flex: none; white-space: nowrap; }
+/* 2.7: 레이아웃·컴포넌트 구분 소제목 */
+.lesson-page .ui-kind { margin: 22px 0 10px !important; color: var(--accent-dark); font-size: 16px; }
+.lesson-page .dict-head + .ui-kind { margin-top: 8px !important; }
+
+/* 2.1: 두 프롬프트 제목 줄·끝 줄 맞춤, 1교시와 같은 어두운 프롬프트 */
+.lesson-page .screen-guide { align-items: stretch; }
+.lesson-page .screen-guide .guide-all, .lesson-page .screen-guide .basics-prompt { display: flex; flex-direction: column; min-width: 0; }
+.lesson-page .screen-guide .guide-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; margin: 0 0 10px; }
+.lesson-page .screen-guide .guide-head h4 { margin: 0 !important; }
+.lesson-page .screen-guide .guide-head .case-link { margin: 0; flex: none; }
+.lesson-page .screen-guide .guide-all > .prompt, .lesson-page .screen-guide .basics-prompt > .prompt { flex: 1; margin: 0; }
+.lesson-page .prompt .prompt-placeholder { background: rgba(255,226,102,.16); color: var(--marker); }
+@media (max-width: 600px) { .lesson-page .screen-guide .guide-head { flex-wrap: wrap; } }
+/* 2.1 예시(펫프렌즈) 버튼: 일반 링크와 구분되는 채움 버튼 */
+.lesson-page .screen-guide .guide-head .case-link { background: var(--marker); border-color: var(--marker); color: var(--ink); font-weight: 700; }
+.lesson-page .screen-guide .guide-head .case-link:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+/* 1교시 2.1: 오늘 만드는 '웹앱' 카드 강조 */
+.lesson-page .kcard.kcard-main { border: 1.5px solid var(--accent); box-shadow: 0 10px 24px -18px rgba(169,101,78,.7); }
+.lesson-page .kcard.kcard-main .kcard-tag { background: var(--accent); color: #fff; }
+.lesson-page .kcard.kcard-main .kcard-tag { display: inline-block; width: fit-content; padding: 4px 10px; border-radius: 999px; line-height: 1.2; }
+/* 2교시 3.2: 채운 예시 프롬프트 토글 */
+.lesson-page .prompt-example { margin-top: 14px; padding: 14px 18px; }
+.lesson-page .prompt-example > .prompt { margin-top: 14px; }
+
+/* 2교시: 기본·심화 배지, 단축키, 함께 만들기 */
+.lesson-page .lv { display: inline-block; margin-left: 6px; padding: 3px 9px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 11.5px; font-weight: 700; vertical-align: 2px; }
+.lesson-page .lv.lv-adv { background: var(--accent); }
+.lesson-page kbd { padding: 1px 6px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; background: #fff; font: 600 12.5px/1.4 var(--f-head); color: var(--ink); }
+.lesson-page .sub-title .opt { margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--warm); color: var(--muted); font-size: 12px; font-weight: 700; vertical-align: 3px; }
+.lesson-page .build-target { max-width: 760px; }
+.lesson-page .build-steps { grid-template-columns: 1fr; }
+.lesson-page .build-steps > li > h4 { margin: 0 0 8px; color: var(--accent-dark); font-size: 16px; }
+.lesson-page .prompt-own { padding: 14px 18px; }
+.lesson-page .prompt-own > .prompt, .lesson-page .prompt-own > details { margin-top: 14px; }
+.lesson-page .build-target dl > div { grid-template-columns: 110px 1fr; }
+.lesson-page .build-target dt { white-space: nowrap; }
+@media (max-width: 600px) { .lesson-page .build-target dl > div { grid-template-columns: 88px 1fr; } }
+/* 2교시 3.3 ② 말로 고쳐 보기: 예시 요청 칩 */
+.lesson-page .say-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lesson-page .say-chips span { padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font-size: 14.5px; }
+
+/* 3교시: PRD 1장 카드 */
+.lesson-page .prd-card { max-width: 900px; }
+.lesson-page .prd-card dl > div { grid-template-columns: 110px 1fr; }
+.lesson-page .prd-card dt { white-space: nowrap; }
+@media (max-width: 600px) { .lesson-page .prd-card dl > div { grid-template-columns: 88px 1fr; } }
+.lesson-page .terms.terms-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lesson-page .dt-wide .kcard dl > div { grid-template-columns: 100px 1fr; }
+.lesson-page .dt-wide .kcard dt { white-space: nowrap; }
+@media (max-width: 900px) { .lesson-page .terms.terms-3 { grid-template-columns: 1fr; } }
+
+/* 5열 카드 (3교시 1.1 등) */
+.lesson-page .kgrid.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.lesson-page .kgrid.five .kcard dl > div { display: block; }
+.lesson-page .kgrid.five .kcard dt { margin-bottom: 2px; }
+@media (max-width: 1200px) { .lesson-page .kgrid.five { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .lesson-page .kgrid.five { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .lesson-page .kgrid.five { grid-template-columns: 1fr; } }
+/* 데이터 파일 내려받기 링크 */
+.lesson-page .file-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; padding: 0; list-style: none; }
+.lesson-page .file-links a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); font-weight: 600; text-decoration: none; }
+.lesson-page .file-links a:hover { border-color: var(--accent); }
+.lesson-page .file-links small { color: var(--muted, #8a7f78); font-weight: 500; }
+.lesson-page .say-chips + .prompt { margin-top: 14px; }
+.lesson-page .kgrid.three > div { display: flex; flex-direction: column; }
+.lesson-page .kgrid.three > div .prompt { flex: 1; }
+.lesson-page .kgrid.three .mini-title { margin-top: 0; }
+
+/* 프로젝트 폴더 구조 (2교시 3.2) */
+.lesson-page .folder-map { list-style: none; margin: 14px 0 16px; padding: 6px 0; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.lesson-page .folder-map li { display: grid; grid-template-columns: 210px 150px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 10px 20px; border-top: 1px solid var(--line); }
+.lesson-page .folder-map li:first-child { border-top: 0; }
+.lesson-page .folder-map code { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 14px; font-weight: 600; color: var(--ink); }
+.lesson-page .folder-map .sub code { padding-left: 22px; position: relative; }
+.lesson-page .folder-map .sub code::before { content: ""; position: absolute; left: 6px; top: 50%; width: 10px; border-top: 1.5px solid var(--line); }
+.lesson-page .folder-map b { color: var(--accent); font-size: 13.5px; }
+.lesson-page .folder-map span { color: var(--ink); }
+.lesson-page .folder-map small { justify-self: end; padding: 3px 9px; border-radius: 999px; background: var(--soft, #f6efe8); color: var(--muted, #8a7f78); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.lesson-page .folder-map .today small { background: var(--ink); color: #fff; }
+@media (max-width: 760px) {
+  .lesson-page .folder-map li { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; padding: 10px 14px; }
+  .lesson-page .folder-map b { grid-column: 1; }
+  .lesson-page .folder-map span { grid-column: 1 / -1; font-size: 14px; }
+  .lesson-page .folder-map small { grid-row: 1; grid-column: 2; }
+}
+.lesson-page .say-chips + p { margin-top: 12px; }
+.lesson-page .build-steps .prompt + p { margin-top: 12px; }
+.lesson-page .log-table { overflow-x: auto; margin: 10px 0 18px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.lesson-page .log-table table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 15px; }
+.lesson-page .log-table th { padding: 11px 18px; background: var(--soft, #f6efe8); color: var(--accent); font-size: 13.5px; font-weight: 700; text-align: left; }
+.lesson-page .log-table td { padding: 11px 18px; border-top: 1px solid var(--line); color: var(--ink); }
+.lesson-page .log-table tbody tr:first-child td { background: #fffaf3; }
+.lesson-page .log-table code { font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 600; }
+
+/* 막혔을 때 도움 패널 (2~6교시 도크) */
+.dock .help-panel { width: 340px; max-height: min(72vh, 560px); overflow-y: auto; padding: 18px 14px 14px; }
+.help-steps { margin: 0; padding: 0; list-style: none; counter-reset: h; }
+.help-steps li { counter-increment: h; position: relative; padding: 10px 4px 10px 34px; border-top: 1px solid var(--line); }
+.help-steps li:first-child { border-top: 0; }
+.help-steps li::before { content: counter(h); position: absolute; left: 6px; top: 10px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: #fff; font: 700 12px/20px var(--f-head); text-align: center; }
+.help-steps b { display: block; margin-bottom: 3px; color: var(--ink); font-size: 14.5px; }
+.help-steps > li > span { display: block; color: #5d5852; font-size: 13.5px; line-height: 1.55; }
+.help-steps .prompt { margin: 8px 0 0; }
+.help-steps .prompt pre { font-size: 12.5px; padding: 12px 40px 12px 12px; }
+.help-steps kbd { font-size: 11.5px; }
+.help-fab { background: var(--accent); }
+.help-fab:hover, .help-fab.is-open { background: var(--ink); }
+@media (max-width: 600px) { .dock .help-panel { width: calc(100vw - 96px); max-height: 64vh; } }
+
+/* 1교시 2.8 막연한 요청 vs 용어 요청 비교 */
+.lesson-page .vs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.lesson-page .vs-card { display: flex; flex-direction: column; gap: 8px; }
+.lesson-page .vs-card .prompt { flex: 1; margin: 0; }
+.lesson-page .vs-tag { align-self: flex-start; padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700; }
+.lesson-page .vs-vague .vs-tag { background: #ece9e4; color: #7a746d; }
+.lesson-page .vs-term .vs-tag { background: var(--accent); color: #fff; }
+@media (max-width: 760px) { .lesson-page .vs-grid { grid-template-columns: 1fr; } }
+.lesson-page .build-steps .vs-grid + p { margin-top: 10px; }
+.lesson-page .screen-guide.is-single { grid-template-columns: minmax(0, 1fr); }
+.lesson-page .screen-guide.is-single .guide-all { position: static; }
+.lesson-page .prompt-reference .basics-prompt { margin-top: 12px; }
+
+/* 2교시 2.1 뜯어볼 서비스 후보: 사이트 로고 + 새 창 열림 표시 */
+.lesson-page .site-links a.site-link { gap: 10px; padding: 10px 14px 10px 10px; transition: border-color .15s, box-shadow .15s, transform .15s; }
+.lesson-page .site-links a.site-link:hover, .lesson-page .site-links a.site-link:focus-visible { border-color: var(--accent); box-shadow: 0 4px 14px rgba(0,0,0,.06); transform: translateY(-1px); }
+.lesson-page .site-links a.site-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lesson-page .site-logo { position: relative; display: inline-grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 7px; background: #f3eee8; overflow: hidden; }
+.lesson-page .site-logo::before { content: attr(data-initial); font-size: 13px; font-weight: 700; color: var(--accent); }
+.lesson-page .site-logo img { position: absolute; inset: 4px; width: 20px; height: 20px; background: #fff; border-radius: 4px; object-fit: contain; }
+.lesson-page .site-links .ext-ic { width: 15px; height: 15px; flex: none; color: #9a918a; transition: color .15s, transform .15s; }
+.lesson-page .site-links a.site-link:hover .ext-ic { color: var(--accent); transform: translate(1px, -1px); }
+@media (prefers-reduced-motion: reduce) { .lesson-page .site-links a.site-link, .lesson-page .site-links .ext-ic { transition: none; } .lesson-page .site-links a.site-link:hover { transform: none; } }
+.lesson-page .site-links-label { margin: 18px 0 -6px; color: #8a7f78; font-size: 13px; font-weight: 700; }
+
+/* ── 콘텐츠 위계: 섹션(h2) > 소단원(h3, 번호 배지) > 소제목(h4) > 설명(블릿) ── */
+.lesson-page .sub-title { display: flex; align-items: center; gap: 10px; }
+.lesson-page .sub-title .sub-num { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 34px; height: 26px; padding: 0 8px; border-radius: 8px; background: var(--accent); color: #fff; font-size: 13.5px; font-weight: 700; letter-spacing: 0; }
+.lesson-page .lesson-body > .block > .sub-title ~ :not(.sub-title):not(script) { margin-left: 44px; }
+.lesson-page .lesson-body > .block > .sub-title + * { margin-top: 10px; }
+.lesson-page .mini-title { display: flex; align-items: center; gap: 8px; font-size: 17px; }
+.lesson-page .mini-title::before { content: ""; flex: none; width: 4px; height: 16px; border-radius: 2px; background: var(--accent); }
+.lesson-page .kgrid .mini-title::before, .lesson-page .ds-ways .mini-title::before, .lesson-page .dw .mini-title::before { display: none; }
+.lesson-page p.desc { position: relative; padding-left: 18px; }
+.lesson-page p.desc::before { content: ""; position: absolute; left: 3px; top: .72em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.lesson-page .site-links-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; }
+.lesson-page .site-links-row .site-links-label { margin: 0 !important; }
+.lesson-page .site-links-row .site-links { margin: 0 !important; }
+@media (max-width: 760px) {
+  .lesson-page .lesson-body > .block > .sub-title ~ :not(.sub-title):not(script) { margin-left: 0; }
+}
+.lesson-page .say-chips + p.desc { margin-top: 18px; }
+.lesson-page p.desc + .say-chips { margin-top: 12px; }
+/* 섹션 머리: 배지(위) + 제목(아래) 두 줄 */
+.lesson-page .lesson-body > .block > .block-step { display: inline-flex; margin: 0 0 12px; }
+.lesson-page .lesson-body > .block > h2 { display: block; max-width: none; margin: 0 0 24px; }
+@media (max-width: 600px) { .lesson-page .lesson-body > .block > h2 { margin-bottom: 18px; } }
+.lesson-page .lesson-body > .block > h2::before { margin-right: .3em; }
+.lesson-page .map-head { display: flex; justify-content: flex-end; margin-bottom: 10px; }
+.lesson-page .dl-sample { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border: 1px solid var(--accent); border-radius: 999px; background: #fff; color: var(--accent-dark, var(--accent)); font-size: 14px; font-weight: 700; text-decoration: none; transition: background .15s, color .15s; }
+.lesson-page .dl-sample svg { width: 16px; height: 16px; flex: none; }
+.lesson-page .dl-sample:hover, .lesson-page .dl-sample:focus-visible { background: var(--accent); color: #fff; }
+.lesson-page .map-head + .folder-map { margin-top: 0; }
+.lesson-page figure.shot { margin: 14px 0 0; max-width: 560px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff; }
+.lesson-page figure.shot img { display: block; width: 100%; height: auto; }
+/* 참고 섹션은 번호 없이, 이후 섹션부터 1번 */
+.lesson-page .lesson-body > .block.reference-block { counter-increment: none; }
+.lesson-page .lesson-body > #sec-2.reference-block > h2::before { content: none; }
+.toc-panel li.no-num, .toc li.no-num { counter-increment: none; }
+.toc-panel li.no-num a::before, .toc li.no-num a::before { content: none; }
+/* 준비 · 함께 만들 서비스 좌우 배치 */
+.lesson-page .sub-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.lesson-page .sub-pair .sub-title { margin-top: 0 !important; }
+.lesson-page .sub-pair .sub-col > * + * { margin-top: 12px; }
+.lesson-page .sub-pair figure.shot { max-width: none; }
+.lesson-page .sub-pair .build-target { margin: 12px 0 0; }
+@media (max-width: 760px) { .lesson-page .sub-pair { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+.lesson-page .sub-pair .sub-col > .sub-title-in { margin-top: 28px !important; }
+.lesson-page .sub-pair .sub-col .prompt { margin-top: 12px; }
+/* 설명 문장 + 다운로드 버튼 한 줄 */
+.lesson-page .desc-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+.lesson-page .desc-row > p.desc { margin: 0; flex: 1 1 360px; }
+.lesson-page .desc-row > .map-head { margin: 0; flex: none; }
+.lesson-page .desc-row + .folder-map { margin-top: 0; }
+/* 폴더 구조 토글: 교시별 색 */
+.lesson-page .folder-map small.k2 { background: #f6e2d8; color: #9a4f35; }
+.lesson-page .folder-map small.k3 { background: #e5ecd8; color: #4d6a2c; }
+.lesson-page .folder-map small.k4 { background: #f6e8c6; color: #8a5a10; }
+.lesson-page .folder-map small.k5 { background: #f3dfe6; color: #94405e; }
+.lesson-page .folder-map small.k6 { background: #ebe1f1; color: #6b3f7a; }
+.lesson-page .folder-map small.kx { background: #efedea; color: #7a726b; }
+/* 하단 이전·다음 교시 이동 */
+.lesson-page .lesson-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 72px; padding-top: 32px; border-top: 1px solid var(--line); }
+.lesson-page .pager-link { display: flex; flex-direction: column; gap: 8px; padding: 20px 24px; border: 1px solid var(--line); border-radius: 16px; background: #fff; color: var(--ink); text-decoration: none; transition: border-color .15s, box-shadow .15s, transform .15s; }
+.lesson-page .pager-link.next { align-items: flex-end; text-align: right; }
+.lesson-page .pager-link:hover, .lesson-page .pager-link:focus-visible { border-color: var(--accent); box-shadow: 0 8px 20px -14px rgba(169,101,78,.6); transform: translateY(-2px); }
+.lesson-page .pager-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lesson-page .pager-label { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13.5px; font-weight: 600; }
+.lesson-page .pager-label svg { width: 16px; height: 16px; flex: none; }
+.lesson-page .pager-link strong { font-size: 18px; font-weight: 700; line-height: 1.4; }
+.lesson-page .pager-link strong em { margin-right: 8px; font-style: normal; color: var(--accent); }
+@media (max-width: 600px) { .lesson-page .lesson-pager { grid-template-columns: 1fr; margin-top: 48px; } .lesson-page .pager-link strong { font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { .lesson-page .pager-link { transition: none; } .lesson-page .pager-link:hover { transform: none; } }
+/* 카드 유형 배지: 모든 교안의 kcard-tag를 같은 모양·색으로 통일 (다른 배지와 겹치지 않는 플럼 계열) */
+.lesson-page .kcard .kcard-tag,
+.lesson-page .kcard.kcard-main .kcard-tag,
+.lesson-page .stack-demo .kcard-tag,
+.lesson-page #sec-4 .kcard-tag,
+.lesson-page .kcard-head .kcard-tag {
+  display: inline-flex; align-items: center; width: fit-content; padding: 4px 10px; border: 1px solid #e3d3ea; border-radius: 999px;
+  background: #f4ecf7; color: #6b3f7a; font-size: 12.5px; font-weight: 700; line-height: 1.2; letter-spacing: 0;
+}
+/* 히어로 등장 모션: 제목 → 교시 진행 표시줄(차례로 채워짐) → 학습 목표 카드 */
+@media (prefers-reduced-motion: no-preference) {
+  .lesson-page .lesson-hero h1 { animation: heroTitleIn .7s cubic-bezier(.2,.7,.2,1) both; }
+  .lesson-page .hero-track li { animation: heroFadeUp .45s cubic-bezier(.2,.7,.2,1) both; }
+  .lesson-page .hero-track li i { transform-origin: left center; animation: trackFill .5s cubic-bezier(.2,.7,.2,1) both; }
+  .lesson-page .hero-track li:nth-child(1), .lesson-page .hero-track li:nth-child(1) i { animation-delay: .30s; }
+  .lesson-page .hero-track li:nth-child(2), .lesson-page .hero-track li:nth-child(2) i { animation-delay: .36s; }
+  .lesson-page .hero-track li:nth-child(3), .lesson-page .hero-track li:nth-child(3) i { animation-delay: .42s; }
+  .lesson-page .hero-track li:nth-child(4), .lesson-page .hero-track li:nth-child(4) i { animation-delay: .48s; }
+  .lesson-page .hero-track li:nth-child(5), .lesson-page .hero-track li:nth-child(5) i { animation-delay: .54s; }
+  .lesson-page .hero-track li:nth-child(6), .lesson-page .hero-track li:nth-child(6) i { animation-delay: .60s; }
+  .lesson-page .hero-track li:nth-child(7), .lesson-page .hero-track li:nth-child(7) i { animation-delay: .66s; }
+  /* 지금 교시: 채워진 뒤 은은하게 깜빡임 */
+  .lesson-page .hero-track li.is-now i { animation: trackFill .5s cubic-bezier(.2,.7,.2,1) .66s both, trackPulse 2.4s ease-in-out 1.3s infinite; }
+  .lesson-page .hero-goals { animation: heroFadeUp .6s cubic-bezier(.2,.7,.2,1) .2s both; }
+  .lesson-page .hero-track a i, .lesson-page .hero-track a span { transition: background-color .2s, color .2s; }
+  @keyframes heroTitleIn { from { opacity: 0; transform: translateY(18px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+  @keyframes heroFadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes trackFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* 지금 교시 표시: 차례로 나타난 뒤 한 번 살짝 커졌다 돌아옴 */
+  .lesson-page .hero-track li.is-now a { animation: heroNowPop .55s cubic-bezier(.3,1.4,.5,1) .85s both; }
+  .lesson-page .hero-track a { transition: transform .18s, box-shadow .18s, background-color .18s, color .18s; }
+  .lesson-page .hero-track li:not(.is-now) a:hover { transform: translateY(-2px); }
+  @keyframes heroNowPop { 0% { transform: scale(.9); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
+}
+/* 카드 그리드: 카드끼리 같은 항목(배지·제목·설명·예시 줄)의 높이를 맞춤 */
+@supports (grid-template-rows: subgrid) {
+
+  .lesson-page .kgrid.rows-align > .kcard { display: grid; grid-template-rows: subgrid; grid-row: span var(--r); row-gap: 0; align-content: start; }
+  .lesson-page .kgrid.rows-align > .kcard > dl { display: contents; }
+  .lesson-page .kgrid.rows-align > .kcard > * { align-self: start; }
+  .lesson-page .kgrid.rows-align > .kcard > dl > div { align-self: stretch; }
+  .lesson-page .kgrid.rows-align > .kcard > .kcard-role { align-self: stretch; }
+}
+.lesson-page .kgrid.five .kcard h4 { font-size: 19px; }
+/* 직무별 과제 예시: 6개 한 줄 */
+.lesson-page .terms.terms-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.lesson-page .terms.terms-6 b { font-size: 15.5px; }
+@media (max-width: 1100px) { .lesson-page .terms.terms-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .lesson-page .terms.terms-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* 강조 단어 뒤 여백 제거: 첫 라벨(핵심 등)만 띄우고, 문장 속 강조는 뒷글자와 붙여 씀 */
+.callout b:not(:first-child), .lesson-page .apply-try b:not(:first-child) { margin-right: 0; }
+/* 공통 과제(함께 만들 웹 서비스) 강조 블록 */
+.lesson-page .service-feature { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px 40px; margin: 18px 0 20px; padding: 32px 36px; border-radius: 18px; background: var(--ink); color: #fff; box-shadow: 0 18px 40px -24px rgba(40,39,37,.6); position: relative; overflow: hidden; }
+.lesson-page .service-feature::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--accent), var(--marker)); }
+.lesson-page .sf-tag { display: inline-flex; padding: 5px 12px; border-radius: 999px; background: var(--marker); color: var(--ink); font-size: 13px; font-weight: 800; }
+.lesson-page .service-feature h4 { margin: 14px 0 10px; color: #fff; font-size: 34px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
+.lesson-page .service-feature .sf-head p { margin: 0 0 20px; color: rgba(255,255,255,.82); font-size: 16px; line-height: 1.6; }
+.lesson-page .sf-link { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 10px; background: #fff; color: var(--ink); font-weight: 700; text-decoration: none; transition: transform .15s, background-color .15s; }
+.lesson-page .sf-link svg { width: 16px; height: 16px; }
+.lesson-page .sf-link:hover, .lesson-page .sf-link:focus-visible { background: var(--marker); transform: translateY(-1px); }
+.lesson-page .sf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; align-content: start; }
+.lesson-page .sf-grid div { padding: 16px 18px; border: 1px solid rgba(255,255,255,.14); border-radius: 12px; background: rgba(255,255,255,.05); }
+.lesson-page .sf-grid dt { margin-bottom: 4px; color: var(--marker); font-size: 13px; font-weight: 700; }
+.lesson-page .sf-grid dd { margin: 0; color: #fff; font-size: 15px; line-height: 1.55; }
+.lesson-page .kgrid.one { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
+@media (max-width: 900px) { .lesson-page .service-feature { grid-template-columns: 1fr; padding: 26px 22px; } .lesson-page .service-feature h4 { font-size: 28px; } }
+@media (max-width: 600px) { .lesson-page .sf-grid { grid-template-columns: 1fr; } }
+/* 히어로 상시 모션: 점 배경이 천천히 흐르고, 빛 두 개가 떠다니며, 지금 교시 버튼이 은은하게 빛남 */
+.lesson-page .lesson-hero::before { content: ""; position: absolute; left: -160px; bottom: -220px; width: 460px; height: 460px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,226,102,.28), rgba(255,226,102,0) 66%); pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .lesson-page .lesson-hero { animation: heroDots 18s linear infinite; }
+  .lesson-page .lesson-hero::after { animation: heroGlowA 14s ease-in-out infinite alternate; }
+  .lesson-page .lesson-hero::before { animation: heroGlowB 17s ease-in-out infinite alternate; }
+  .lesson-page .hero-track li.is-now a { animation: heroNowPop .55s cubic-bezier(.3,1.4,.5,1) .85s both, heroNowGlow 2.8s ease-in-out 1.5s infinite; }
+  @keyframes heroDots { from { background-position: 0 0; } to { background-position: 44px 22px; } }
+  @keyframes heroGlowA { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-70px, 50px) scale(1.12); } 100% { transform: translate(-150px, 20px) scale(.95); } }
+  @keyframes heroGlowB { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(90px, -40px) scale(1.1); } 100% { transform: translate(180px, -10px) scale(.92); } }
+  @keyframes heroNowGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(201,130,105,0); } 50% { box-shadow: 0 0 0 7px rgba(201,130,105,.18); } }
+}
+
+/* 교시 이동(강의 커리큘럼) 상시 모션: 1교시→7교시로 빛이 차례로 지나감 (li::before 사용, 화살표·'보는 중' 표시는 그대로) */
+.lesson-page .hero-track li { position: relative; }
+.lesson-page .hero-track li::before { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: 999px; pointer-events: none; opacity: 0;
+  background: linear-gradient(100deg, transparent 25%, rgba(201,130,105,.28) 50%, transparent 75%); background-size: 250% 100%; background-position: 120% 0; }
+.lesson-page .hero-track li.is-now::before { background-image: linear-gradient(100deg, transparent 25%, rgba(255,226,102,.45) 50%, transparent 75%); }
+@media (prefers-reduced-motion: no-preference) {
+  .lesson-page .hero-track li::before { animation: trackSweep 7s ease-in-out infinite; }
+  .lesson-page .hero-track li:nth-child(1)::before { animation-delay: 1.60s; }
+  .lesson-page .hero-track li:nth-child(2)::before { animation-delay: 1.95s; }
+  .lesson-page .hero-track li:nth-child(3)::before { animation-delay: 2.30s; }
+  .lesson-page .hero-track li:nth-child(4)::before { animation-delay: 2.65s; }
+  .lesson-page .hero-track li:nth-child(5)::before { animation-delay: 3.00s; }
+  .lesson-page .hero-track li:nth-child(6)::before { animation-delay: 3.35s; }
+  .lesson-page .hero-track li:nth-child(7)::before { animation-delay: 3.70s; }
+  @keyframes trackSweep { 0% { opacity: 0; background-position: 120% 0; } 3% { opacity: 1; } 13% { opacity: 1; background-position: -20% 0; } 15%, 100% { opacity: 0; background-position: -20% 0; } }
+}
+.lesson-page .service-feature, .lesson-page .service-feature dd { word-break: keep-all; }
+.lesson-page .service-feature .sf-head p.sf-note { margin: 0; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.14); color: var(--marker); font-size: 14.5px; }
+/* 블릿 통일: 체크 목록도 설명 문장과 같은 동그라미 블릿 */
+.lesson-page .checks li { padding: 6px 0 6px 18px; border-bottom: 0; }
+.lesson-page .checks li::before { content: ""; left: 3px; top: calc(6px + .62em); width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+/* 좌우 배치에서 제목·안내·박스 줄 맞춤 */
+@supports (grid-template-rows: subgrid) {
+  .lesson-page .sub-pair.sub-pair-rows { grid-template-rows: auto auto auto auto 1fr; row-gap: 0; }
+  .lesson-page .sub-pair.sub-pair-rows > .sub-col { display: grid; grid-template-rows: subgrid; grid-row: span 5; align-content: start; }
+  .lesson-page .sub-pair.sub-pair-rows > .sub-col > * { margin-top: 0 !important; margin-bottom: 0; }
+  .lesson-page .sub-pair.sub-pair-rows > .sub-col > .sub-title { margin-bottom: 14px; }
+  .lesson-page .sub-pair.sub-pair-rows > .sub-col > p.desc { margin-bottom: 8px; }
+  .lesson-page .sub-pair.sub-pair-rows > .sub-col > :last-child { margin-top: 10px !important; align-self: start; grid-row: 5; }
+}
+/* 좌우 배치 안에서도 소단원 내용 들여쓰기(제목 아래 블릿·박스) */
+@media (min-width: 761px) {
+  .lesson-page .sub-pair > .sub-col > :not(.sub-title) { margin-left: 44px; }
+}
+/* 프롬프트 안내 + 프롬프트 창: 왼쪽 준비 체크, 오른쪽 프롬프트를 한 덩어리로 연결 */
+.lesson-page .prompt-flow { display: grid; grid-template-columns: minmax(240px, 4fr) minmax(0, 8fr); align-items: stretch; margin: 14px 0; }
+.lesson-page .prompt-steps { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 4px; margin: 0; padding: 20px 26px 20px 22px; list-style: none; border: 1px solid #ead8cf; border-right: 0; border-radius: 16px 0 0 16px; background: #fbf3ee; }
+.lesson-page .prompt-steps::after { content: ""; position: absolute; right: -9px; top: 50%; width: 16px; height: 16px; background: #fbf3ee; border-top: 1px solid #ead8cf; border-right: 1px solid #ead8cf; transform: translateY(-50%) rotate(45deg); z-index: 1; }
+.lesson-page .prompt-steps li { position: relative; padding: 7px 0 7px 30px; line-height: 1.55; word-break: keep-all; }
+.lesson-page .prompt-steps li::before { content: ""; position: absolute; left: 0; top: 8px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 12px no-repeat; }
+.lesson-page .prompt-flow > .prompt { margin: 0; border-radius: 0 16px 16px 0; }
+@media (max-width: 760px) {
+  .lesson-page .prompt-flow { grid-template-columns: 1fr; }
+  .lesson-page .prompt-steps { border-right: 1px solid #ead8cf; border-bottom: 0; border-radius: 16px 16px 0 0; }
+  .lesson-page .prompt-steps::after { right: auto; left: 32px; top: auto; bottom: -9px; transform: rotate(135deg); }
+  .lesson-page .prompt-flow > .prompt { border-radius: 0 0 16px 16px; }
+}
+.lesson-page details.toggle .prompt-flow { margin: 14px 0 4px; }
+@media (min-width: 761px) {
+  .lesson-page .lesson-body > .block > .sub-pair ~ :not(.sub-title):not(.sub-pair):not(script) { margin-left: 44px; }
+}
+/* 공통 과제 블록: 프롬프트(검정)와 구분되게 밝은 테라코타 톤으로 */
+.lesson-page .service-feature { background: linear-gradient(135deg, #fdf1ea 0%, #fbe6da 100%); color: var(--ink); border: 1px solid #efcfbf; box-shadow: 0 18px 36px -26px rgba(169,101,78,.55); }
+.lesson-page .service-feature::before { height: 5px; background: linear-gradient(90deg, var(--accent), #e7a07f); }
+.lesson-page .service-feature .sf-tag { background: var(--accent); color: #fff; }
+.lesson-page .service-feature h4 { color: var(--ink); }
+.lesson-page .service-feature .sf-head p { color: #5d534d; }
+.lesson-page .service-feature .sf-head p.sf-note { color: #9a4f35; font-weight: 600; border-top-color: #efcfbf; }
+.lesson-page .sf-grid div { background: #fff; border-color: #f0d8cb; box-shadow: 0 1px 0 rgba(169,101,78,.06); }
+.lesson-page .sf-grid dt { color: var(--accent); }
+.lesson-page .sf-grid dd { color: var(--ink); }
+/* 본문 속 다른 교시로 가는 작은 링크 */
+.lesson-page a.inline-ref { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; padding: 2px 10px; border: 1px solid #efcfbf; border-radius: 999px; background: #fdf1ea; color: #9a4f35; font-size: 13px; font-weight: 700; text-decoration: none; vertical-align: 1px; }
+.lesson-page a.inline-ref::after { content: "↗"; font-size: 12px; }
+.lesson-page a.inline-ref:hover, .lesson-page a.inline-ref:focus-visible { background: var(--accent); border-color: var(--accent); color: #fff; }
+.lesson-page tr:target { background: #fff3c4; transition: background .6s; }
+/* 공통 과제 블록 전용 색: 와인(Wine) — 교안의 다른 색(테라코타·검정·노랑·초록·청록·보라)과 겹치지 않는 새 색 */
+.lesson-page { --wine: #8a2f4f; --wine-deep: #6e2340; --wine-soft: #f8e9ef; --wine-line: #ecc9d6; }
+.lesson-page .service-feature { background: linear-gradient(135deg, #fbf1f5 0%, #f6e3eb 100%); border-color: var(--wine-line); box-shadow: 0 18px 36px -26px rgba(138,47,79,.55); }
+.lesson-page .service-feature::before { background: linear-gradient(90deg, var(--wine-deep), #c2678a); }
+.lesson-page .service-feature .sf-tag { background: var(--wine); color: #fff; }
+.lesson-page .service-feature h4 { color: var(--wine-deep); }
+.lesson-page .service-feature .sf-head p.sf-note { color: var(--wine); border-top-color: var(--wine-line); }
+.lesson-page .sf-grid div { border-color: var(--wine-line); box-shadow: 0 1px 0 rgba(138,47,79,.06); }
+.lesson-page .sf-grid dt { color: var(--wine); }
+/* 카드 폭: 다른 박스(프롬프트·블록)와 같은 폭으로 */
+.lesson-page .prd-card, .lesson-page .build-target { max-width: none; }
+/* 섹션 배지: 유형별 색 (개념 테라코타 · 실습/함께 실습 초록 · 각자 실습 황토 · 참고 청록 · 정리 회갈색) */
+.lesson-page .lesson-body > .block > .block-step.bs-concept { border-color: #ead2c5; background: #f8eee8; color: #9a4f35; }
+.lesson-page .lesson-body > .block > .block-step.bs-practice,
+.lesson-page .lesson-body > .block > .block-step.bs-together { border-color: #cfe0c8; background: #eef5ea; color: #3f6b36; }
+.lesson-page .lesson-body > .block > .block-step.bs-solo { border-color: #ecd9a8; background: #fbf3dc; color: #8a5a10; }
+.lesson-page .lesson-body > .block > .block-step.bs-ref { border-color: #c7dfdc; background: #e8f3f1; color: #28645f; }
+.lesson-page .lesson-body > .block > .block-step.bs-wrap { border-color: #dcd5cc; background: #f2efea; color: #5f5b56; }
+/* 답변 예시 토글: AI가 돌려준 결과(세이지 그린, 프롬프트 참고 토글과 구분) */
+.lesson-page details.answer-example { margin-top: 12px; padding: 14px 18px; border: 1px solid #cdd8c9; border-left: 4px solid #6f8668; border-radius: 12px; background: #f4f7f2; }
+.lesson-page details.answer-example > summary { color: #4c6046; font-weight: 700; cursor: pointer; }
+.lesson-page .answer-example .answer-body { margin-top: 12px; }
+.lesson-page .answer-example .answer-lead { margin: 0 0 10px; color: #3f3c38; font-size: 14.5px; }
+.lesson-page .answer-example .answer-scroll { overflow-x: auto; border: 1px solid #dde4da; border-radius: 10px; background: #fff; }
+.lesson-page .answer-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.55; }
+.lesson-page .answer-table thead th { padding: 9px 14px; background: #e9efe6; color: #4c6046; font-size: 13px; text-align: left; }
+.lesson-page .answer-table tbody th { width: 30%; padding: 9px 14px; border-top: 1px solid #edf1ea; color: #4c6046; font-weight: 700; text-align: left; vertical-align: top; word-break: keep-all; }
+.lesson-page .answer-table tbody td { padding: 9px 14px; border-top: 1px solid #edf1ea; color: #3f3c38; vertical-align: top; word-break: keep-all; }
+@media (max-width: 640px) { .lesson-page .answer-table tbody th { width: 38%; } .lesson-page .answer-table { font-size: 13px; } }
+/* [참고] 토글: 전 교안 회색으로 통일 */
+.lesson-page details.toggle.ref-toggle { border: 1.5px solid #dcd8d2; background: #f3f2ef; }
+.lesson-page details.toggle.ref-toggle > summary { color: #5f5b56; }
+.lesson-page details.toggle.ref-toggle[open] > summary { border-bottom-color: #dcd8d2; }
+/* PRD 카드: 3장 과제 정의에서 가져온 것 / PRD에서 새로 더하는 것 구분 */
+.lesson-page .prd-card .prd-group { display: flex; align-items: center; gap: 8px; margin: 14px 0 2px; color: #6f6a64; font-size: 13px; font-weight: 700; }
+.lesson-page .prd-card .prd-group + dl { margin-top: 0; }
+.lesson-page .prd-card .prd-src { display: inline-flex; padding: 2px 8px; border-radius: 999px; background: #eef5ea; color: #3f6b36; font-size: 12px; }
+.lesson-page .prd-card .prd-group-new { margin-top: 18px; }
+.lesson-page .prd-card .prd-group-new .prd-src { background: #f8eee8; color: #9a4f35; }
+.lesson-page .answer-example .answer-scroll + .answer-lead { margin-top: 14px; }
+.lesson-page .answer-example .answer-lead:last-child { margin-bottom: 0; }
+.lesson-page .answer-table-4 { min-width: 760px; }
+.lesson-page .answer-table-4 tbody th { width: 20%; }
+.lesson-page .answer-table-4 thead th:nth-child(2) { width: 22%; }
+/* 3교시 3.2 옵션 B 토글 */
+.lesson-page details.toggle.option-toggle { margin-top: 14px; }
+.lesson-page .option-toggle .opt-list { margin: 0; }
+.lesson-page .option-toggle .opt-list > div { display: grid; grid-template-columns: 120px 1fr; gap: 14px; padding: 9px 0; border-top: 1px dashed #ead2c5; }
+.lesson-page .option-toggle .opt-list > div:first-child { border-top: 0; padding-top: 0; }
+.lesson-page .option-toggle .opt-list dt { color: var(--accent-dark); font-size: 13.5px; font-weight: 700; }
+.lesson-page .option-toggle .opt-list dd { margin: 0; color: var(--ink); font-size: 14.5px; line-height: 1.55; word-break: keep-all; }
+.lesson-page .option-toggle .opt-note { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid #ead2c5; color: #6f6a64; font-size: 13.5px; }
+@media (max-width: 600px) { .lesson-page .option-toggle .opt-list > div { grid-template-columns: 1fr; gap: 2px; } }
+/* 4.3 PRD.md 결과 예시(답변 예시와 같은 세이지 그린) */
+.lesson-page div.answer-example.prd-result { padding: 16px 18px; border: 1px solid #cdd8c9; border-left: 4px solid #6f8668; border-radius: 12px; background: #f4f7f2; }
+.lesson-page .prd-result .prd-result-head { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; color: #3f3c38; font-size: 16px; }
+.lesson-page .prd-result .prd-result-head .kcard-tag { margin: 0; }
+.lesson-page .prd-result .answer-table tbody th { width: 22%; }
+.lesson-page .prd-result .prd-result-note { margin: 10px 0 0; color: #6f6a64; font-size: 13px; }
+.lesson-page .ai-tag { display: inline-flex; margin-left: 4px; padding: 1px 7px; border-radius: 999px; background: #f8eee8; color: #9a4f35; font-size: 11px; font-weight: 700; vertical-align: 1px; }
+.lesson-page .prd-result .prd-result-note .ai-tag { margin: 0 2px 0 0; }
+@media (max-width: 640px) { .lesson-page .prd-result .answer-table tbody th { width: 34%; } .lesson-page .prd-result .prd-result-head { flex-wrap: wrap; } }
+/* 섹션 시작 전 안내 박스 */
+.lesson-page .start-box { display: flex; align-items: center; gap: 16px; margin: 4px 0 28px; padding: 16px 20px; border: 1.5px dashed #c98269; border-radius: 12px; background: #fff; }
+.lesson-page .start-box .start-label { display: inline-flex; flex: none; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; }
+.lesson-page .start-box .start-label svg { width: 15px; height: 15px; }
+.lesson-page .start-box p { margin: 0; color: var(--ink); font-size: 15.5px; line-height: 1.55; }
+@media (max-width: 600px) { .lesson-page .start-box { flex-direction: column; align-items: flex-start; gap: 10px; } }
+/* 4.3 [참고] 실무 PRD 예시: 회색 토글 안 표 */
+.lesson-page .prd-practice .answer-body { margin-top: 4px; }
+.lesson-page .prd-practice .answer-lead { margin: 0 0 10px; color: #3f3c38; font-size: 14.5px; }
+.lesson-page .prd-practice .answer-scroll { overflow-x: auto; border: 1px solid #e3dfd9; border-radius: 10px; background: #fff; }
+.lesson-page .prd-practice .answer-table thead th { background: #eeece8; color: #5f5b56; }
+.lesson-page .prd-practice .answer-table tbody th { width: 22%; color: #5f5b56; border-top-color: #efece7; }
+.lesson-page .prd-practice .answer-table tbody td { border-top-color: #efece7; }
+.lesson-page .prd-practice .row-add th, .lesson-page .prd-practice .row-add td { background: #fbf8ee; }
+.lesson-page .add-tag { display: inline-flex; margin-left: 4px; padding: 1px 7px; border-radius: 999px; background: #fbf3dc; color: #8a5a10; font-size: 11px; font-weight: 700; vertical-align: 1px; white-space: nowrap; }
+.lesson-page .prd-practice .prd-result-note { margin: 10px 0 0; color: #6f6a64; font-size: 13px; }
+@media (max-width: 640px) { .lesson-page .prd-practice .answer-table tbody th { width: 34%; } }
+.lesson-page .prd-doc .sec-row th { padding: 10px 14px; background: #eeece8; color: var(--ink); font-size: 14px; font-weight: 800; border-top: 1px solid #e3dfd9; }
+.lesson-page .prd-doc tbody:first-child .sec-row th { border-top: 0; }
+.lesson-page .prd-doc .sec-row .add-tag { margin-left: 6px; }
+/* 5.1 [참고] 답변 예시 안 소제목·표 */
+.lesson-page .prd-practice .ans-h { margin: 18px 0 8px; color: var(--ink); font-size: 15px; font-weight: 800; }
+.lesson-page .prd-practice .ans-h:first-child { margin-top: 2px; }
+.lesson-page .prd-practice .step-table tbody th { width: 8%; text-align: center; }
+.lesson-page .prd-practice .step-table td:nth-child(2) { width: 42%; }
+.lesson-page .prd-practice .ans-tail { margin-top: 12px; }
+.lesson-page .prd-practice .answer-lead:last-child { margin-bottom: 0; }
+.lesson-page .prd-practice code { padding: 1px 5px; border-radius: 4px; background: #eeece8; font-size: 13px; }
+/* 파일 예시 앞 문서 아이콘 */
+.lesson-page .file-links a::before { content: ""; flex: none; width: 18px; height: 18px; background: var(--accent-dark); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 3v5h5'/%3E%3Cpath d='M9 13h6M9 17h6'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 3v5h5'/%3E%3Cpath d='M9 13h6M9 17h6'/%3E%3C/svg%3E") center / contain no-repeat; }
+.lesson-page .start-box + .start-box { margin-top: -16px; }
+.lesson-page .lv.lv-demo { background: #3f3c38; }
+/* 강사 시연 블록: 수강생 실습과 구분되는 차콜 톤 */
+.lesson-page .demo-block { margin: 8px 0 28px; padding: 22px 24px 8px; border: 1.5px dashed #9b958d; border-radius: 16px; background: #f3f2ef; }
+.lesson-page .demo-block > .sub-title { margin-top: 0; }
+.lesson-page .demo-block .prompt-steps { background: #e9e7e3; border-color: #d3cec7; }
+.lesson-page .demo-block .prompt-steps::after { background: #e9e7e3; border-color: #d3cec7; }
+.lesson-page .demo-block .prompt-steps li::before { background-color: #5f5b56; }
+.lesson-page .demo-block .sub-num { background: #3f3c38; }
+.lesson-page .demo-block .checks li::before { background: #8a847c; }
+@media (max-width: 700px) { .lesson-page .demo-block { padding: 16px 14px 4px; } .lesson-page .demo-block .prompt-steps { border-color: #d3cec7; } }
+.lesson-page .demo-block > .sub-title { margin-top: 0 !important; }
+.lesson-page .demo-block p.desc::before { background: #8a847c; }
+/* 강사 시연 블록: 안쪽 제목·블릿이 바깥 소단원과 같은 그리드에 오도록 여백만큼 바깥으로 */
+.lesson-page .demo-block { margin: 8px -24px 28px; padding: 24px 22px 10px; }
+.lesson-page .demo-block > .sub-title ~ .sub-title { margin-top: 36px !important; }
+@media (max-width: 700px) { .lesson-page .demo-block { margin-left: -14px; margin-right: -14px; padding: 16px 12px 4px; } }
+.lesson-page .lesson-body > .block > .demo-block { margin-left: -23.5px !important; margin-right: -23.5px; }
+.lesson-page .demo-block > .sub-title ~ :not(.sub-title) { margin-left: 44px; }
+.lesson-page .demo-block > .sub-title + * { margin-top: 10px; }
+@media (max-width: 700px) {
+  .lesson-page .lesson-body > .block > .demo-block { margin-left: -12px !important; margin-right: -12px; }
+  .lesson-page .demo-block > .sub-title ~ :not(.sub-title) { margin-left: 0; }
+}
+.lesson-page figure.shot.shot-wide { max-width: 960px; margin-top: 10px; }
+.lesson-page .demo-block > .mini-title { margin-top: 22px; }
+.lesson-page details.toggle .prompt + .prompt { margin-top: 10px; }
+.lesson-page details.toggle > .file-links { margin: 4px 0 10px; }
+.lesson-page details.option-toggle + details.option-toggle { margin-top: 8px; }
+.lesson-page details.option-toggle > .prompt { margin-top: 10px; }
+.lesson-page .lesson-body > .block > .demo-block { margin-top: 36px; }
+/* 5교시 1.1: 아쉬운 예는 회색, 좋은 예 → 담을 4가지 → 예시는 하나의 흐름 */
+.lesson-page .req-flow { position: relative; margin-top: 44px; }
+.lesson-page .req-flow > .kcard.is-weak { background: #f4f3f1; border-color: #e2dfda; box-shadow: none; }
+.lesson-page .req-flow > .kcard.is-weak h4, .lesson-page .req-flow > .kcard.is-weak dd { color: #8a857e; }
+.lesson-page .req-flow > .kcard.is-weak dt { color: #a39e97; }
+.lesson-page .req-flow > .kcard.is-weak .kcard-tag { background: #e6e3de; color: #7a756e; }
+.lesson-page .req-flow > .kcard.is-flow { position: relative; background: #fffaf6; border-color: #e3b8a3; }
+.lesson-page .req-flow > .kcard.is-flow .kcard-tag { background: #f6e2d7; color: #9a4f35; }
+@media (min-width: 1201px) {
+  /* 흐름 화살표와 묶음 표시 */
+  .lesson-page .req-flow > .kcard.is-flow + .kcard.is-flow::before { content: ""; position: absolute; left: -14px; top: 50%; width: 14px; height: 14px; margin-top: -7px; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center/10px no-repeat; border-radius: 50%; z-index: 1; transform: translateX(-50%) translateX(7px); }
+  .lesson-page .req-flow::after { content: "이렇게 요청합니다 · 하나씩 → 4가지 담기 → 실제 문장"; position: absolute; left: calc((100% - 42px) / 4 + 14px); right: 0; top: -30px; padding-top: 0; border-top: 2px solid #e3b8a3; color: #9a4f35; font-size: 13px; font-weight: 700; line-height: 1; padding: 8px 0 0; text-align: center; }
+}
+@media (max-width: 1200px) {
+  .lesson-page .req-flow { margin-top: 16px; }
+}
+@media (min-width: 1201px) {
+  .lesson-page .req-flow::after { content: "이렇게 요청합니다: 하나씩 나누고, 4가지를 담아, 실제 문장으로"; top: -36px; padding: 0 0 8px; border-top: 0; border-bottom: 2px solid #e3b8a3; }
+}
+@media (min-width: 1201px) {
+  .lesson-page .req-flow::after { content: "이렇게 요청합니다: 4가지를 담아, 기능 하나씩, 실제 문장으로"; }
+}
+.lesson-page .opt-group { margin: 18px 0 8px !important; color: var(--accent-dark); font-size: 13.5px; font-weight: 800; }
+.lesson-page .opt-group + details.option-toggle { margin-top: 0; }
+.lesson-page .lesson-body > .block > .mini-title.group-title { margin: 30px 0 4px !important; padding: 10px 14px; border-radius: 10px; background: #f6ece6; font-size: 15px; }
+.lesson-page .lesson-body > .block > h2 + .mini-title.group-title { margin-top: 8px !important; }
+.lesson-page .lesson-body > .block > .opt-group { margin: 18px 0 8px 44px !important; }
+@media (max-width: 700px) { .lesson-page .lesson-body > .block > .opt-group { margin-left: 0 !important; } }
+
+/* 5교시 부가 기능 묶음 토글 */
+.lesson-page .lesson-body > .block > details.toggle.extra-toggle { margin: 30px 0 4px 44px; border: 1.5px solid #ead2c5; background: #fff; }
+.lesson-page details.toggle.extra-toggle > summary { font-size: 15px; font-weight: 800; color: var(--accent-dark); }
+.lesson-page details.toggle.extra-toggle > summary small { margin-left: 6px; font-size: 12.5px; font-weight: 700; color: #8a8580; }
+.lesson-page details.toggle.extra-toggle > .opt-group { margin: 16px 0 8px !important; }
+.lesson-page details.toggle.extra-toggle > .opt-group:first-of-type { margin-top: 4px !important; }
+.lesson-page details.toggle.extra-toggle > details.option-toggle { margin-top: 10px; }
+.lesson-page details.toggle.extra-toggle > .opt-group + details.option-toggle { margin-top: 0; }
+@media (max-width: 700px) { .lesson-page .lesson-body > .block > details.toggle.extra-toggle { margin-left: 0; } }
+/* 6교시 저장 항목 답변 예시: 순서 칸 좁게 */
+.lesson-page .answer-table-3 tbody th { width: 64px; text-align: center; }
+.lesson-page .answer-table-3 thead th:first-child { width: 64px; text-align: center; }
+.lesson-page .answer-table-3 thead th:nth-child(2) { width: 22%; }
+.lesson-page .answer-body .answer-lead + .answer-scroll + .answer-lead { margin-top: 12px; }
+
+/* 7교시 마지막 인사 */
+.lesson-page .closing-note { position: relative; overflow: hidden; margin: 64px 0 8px; padding: 64px 24px 62px; border-radius: 22px; background: var(--accent); color: #fff; text-align: center; }
+.lesson-page .closing-note p { position: relative; z-index: 1; margin: 0; font-size: 42px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; color: #fff; }
+.lesson-page .closing-mark { position: relative; z-index: 1; display: inline-grid; place-items: center; width: 52px; height: 52px; margin-bottom: 16px; border-radius: 50%; background: #fff; color: var(--accent-dark); box-shadow: 0 0 0 8px rgba(255,255,255,.18); }
+.lesson-page .closing-mark svg { width: 26px; height: 26px; }
+.lesson-page .closing-dots i { position: absolute; display: block; border-radius: 50%; }
+.lesson-page .closing-dots i:nth-child(1) { left: 7%; top: 22%; width: 28px; height: 28px; background: #f3d27a; }
+.lesson-page .closing-dots i:nth-child(2) { left: 15%; bottom: 18%; width: 16px; height: 16px; background: #fff; opacity: .7; }
+.lesson-page .closing-dots i:nth-child(3) { left: 24%; top: 14%; width: 12px; height: 12px; background: #b8cdb0; }
+.lesson-page .closing-dots i:nth-child(4) { right: 9%; top: 20%; width: 20px; height: 20px; background: #fff; opacity: .7; }
+.lesson-page .closing-dots i:nth-child(5) { right: 16%; bottom: 20%; width: 32px; height: 32px; background: #b8cdb0; }
+.lesson-page .closing-dots i:nth-child(6) { right: 27%; top: 12%; width: 14px; height: 14px; background: #f3d27a; }
+@media (max-width: 640px) { .lesson-page .closing-note { margin-top: 44px; padding: 38px 16px 36px; border-radius: 18px; } .lesson-page .closing-note p { font-size: 26px; } .lesson-page .closing-mark { width: 44px; height: 44px; margin-bottom: 12px; } }
+/* 안내 문구 바로 아래 체크 목록: 줄 간격을 목록 줄 간격과 같게 */
+.lesson-page p.desc:has(+ ul.checks) { margin-bottom: 3px; }
+.lesson-page p.desc + ul.checks { margin-top: 3px; }
+@media (max-width: 640px) { .lesson-page .closing-dots i:nth-child(2), .lesson-page .closing-dots i:nth-child(5) { display: none; } }
+
+/* 오늘의 핵심: 번호 없이 */
+.lesson-page .lesson-body > .block.wrap-block { counter-increment: none; }
+.lesson-page .block.wrap-block > .wrapup > h2::before { content: none; }
+
+/* ===== 모바일 정리(2026-11-29) ===== */
+@media (max-width: 640px) {
+  /* 제목이 글자 중간에서 끊기지 않게 */
+  .lesson-page .block > h2, .lesson-page .sub-title, .lesson-page .kcard h4, .lesson-page .hero-main h1 { word-break: keep-all; overflow-wrap: anywhere; }
+  /* '강사 시연'·'빠르게 따라 하기' 배지가 두 줄로 깨지지 않게 */
+  .lesson-page .lv { white-space: nowrap; }
+  /* 프롬프트 첫 줄이 복사 버튼 아래로 들어가지 않게 */
+  .lesson-page .prompt pre { padding-right: 50px; }
+}
+@media (max-width: 600px) {
+  /* 교시 이동 버튼은 상단 교시 칸·하단 이전/다음 버튼과 겹쳐 숨김 */
+  .lesson-page .toc-fab.lesson-fab { display: none; }
+  /* 남은 플로팅 버튼은 작게 해서 본문을 덜 가림 */
+  .dock .toc-fab, .lesson-page .to-top.in-dock, .lesson-page .to-top { width: 40px; height: 40px; }
+  .dock .toc-fab span { font-size: 9px; }
+  .dock .toc-fab svg { width: 16px; height: 16px; }
+  .dock-btns { gap: 6px; }
+}
+
+/* 결과 예시 토글 안의 실무 PRD·작업 순서 표도 세이지 톤으로 */
+.lesson-page .answer-example.prd-practice .answer-scroll { border-color: #dde4da; }
+.lesson-page .answer-example.prd-practice .answer-table thead th { background: #e9efe6; color: #4c6046; }
+.lesson-page .answer-example.prd-practice .answer-table tbody th { color: #4c6046; border-top-color: #edf1ea; }
+.lesson-page .answer-example.prd-practice .answer-table tbody td { border-top-color: #edf1ea; }
+.lesson-page .answer-example.prd-practice .sec-row th { background: #eef3eb; color: #4c6046; }
+.lesson-page .answer-example .folder-map { margin-top: 12px; }
+
+/* PC: 플로팅 버튼을 콘텐츠 카드 오른쪽 끝 바로 옆에 붙임 (전체 교안 공통) */
+@media (min-width: 901px) {
+  .lesson-page .lesson-inner.lesson-body, .lesson-page .lesson-inner.hero-grid { padding-right: 118px; }   /* 오른쪽 48px + 버튼 54px + 간격 16px */
+  .lesson-page .toc-float.dock, .lesson-page .to-top { right: calc(max(0px, (100vw - 1600px) / 2) + 48px); }
+}
+
+.lesson-page .option-toggle .opt-link { margin: 4px 0 14px; }
+.lesson-page .option-toggle .opt-link { display: flex; justify-content: flex-start; }
+.lesson-page #design-system { scroll-margin-top: 110px; }
+
+/* 프롬프트 줄별 설명: 줄 끝 ? 아이콘 툴팁 (4교시 1.2) */
+.lesson-page .tip-q { position: relative; display: inline-grid; place-items: center; width: 18px; height: 18px; margin-left: 6px; border-radius: 50%; background: var(--marker); color: var(--ink); vertical-align: 1px; cursor: help; outline: none; }
+.lesson-page .tip-q::before { content: "?"; font: 800 12px/1 var(--f-head); }
+.lesson-page .tip-q:focus-visible { box-shadow: 0 0 0 3px rgba(255,255,255,.6); }
+.lesson-page .tip-q::after { content: attr(data-tip); position: absolute; left: 50%; top: calc(100% + 8px); z-index: 20; width: max-content; max-width: min(360px, calc(100vw - 60px)); padding: 9px 13px; border-radius: 10px; background: #fff; color: var(--ink); box-shadow: 0 10px 28px rgba(40,39,37,.22); font: 600 13.5px/1.5 var(--f-body); white-space: normal; text-align: left; opacity: 0; visibility: hidden; transform: translate(-50%, -4px); transition: opacity .15s, transform .15s; pointer-events: none; }
+.lesson-page .tip-q:hover::after, .lesson-page .tip-q:focus::after { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.lesson-page .tip-q.tip-q-sample { width: 16px; height: 16px; vertical-align: -2px; cursor: default; }
+.lesson-page .tip-q.tip-q-sample::after { content: none; }
+.lesson-page .tip-hint { margin: -4px 0 14px; color: #6f6a64; font-size: 13.5px; }
+@media (max-width: 640px) { .lesson-page .tip-q::after { position: fixed; left: 16px; right: 16px; top: auto; bottom: 24px; width: auto; max-width: none; z-index: 60; transform: translateY(6px); } .lesson-page .tip-q:hover::after, .lesson-page .tip-q:focus::after { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .lesson-page .tip-q::after { transition: none; } }
+
+/* 교시별 히어로 비율 고정: 학습 목표 칸 폭 고정, 목표는 한 줄, 제목도 한 줄 */
+@media (min-width: 901px) {
+  .lesson-page .hero-grid { grid-template-columns: minmax(0, 1fr) 520px; }
+  .lesson-page .hero-goals { width: 520px; box-sizing: border-box; }
+  .lesson-page .hero-goals li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lesson-page .hero-main h1 { white-space: nowrap; font-size: clamp(30px, 2.9vw, 52px); }
+}
+@media (min-width: 901px) and (max-width: 1199px) {
+  .lesson-page .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+}
+
+/* 프롬프트 전체 설명 ? 아이콘 (복사 버튼 왼쪽) */
+.lesson-page .prompt .tip-q.prompt-tip { position: absolute; top: 17px; right: 52px; z-index: 3; width: 22px; height: 22px; margin: 0; }
+.lesson-page .prompt .tip-q.prompt-tip::after { left: auto; right: -40px; top: calc(100% + 10px); max-width: min(380px, calc(100vw - 60px)); white-space: pre-line; transform: translateY(-4px); }
+.lesson-page .prompt .tip-q.prompt-tip:hover::after, .lesson-page .prompt .tip-q.prompt-tip:focus::after { transform: none; }
+.lesson-page .prompt pre.has-tips { padding-right: 88px; }
+@media (max-width: 640px) { .lesson-page .prompt .tip-q.prompt-tip::after { z-index: 200; position: fixed; top: auto; bottom: 24px; left: 16px; right: 16px; width: auto; max-width: none; } .lesson-page .prompt pre.has-tips { padding-right: 80px; } }
+/* 휴대폰: 히어로 제목·목표도 한 줄로 고정 */
+@media (max-width: 900px) {
+  .lesson-page .hero-main h1 { white-space: nowrap; font-size: min(34px, calc((100vw - 56px) / 17)); }
+  .lesson-page .hero-goals li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (max-width: 640px) {
+  body:has(.tip-q:focus) .toc-float, body:has(.tip-q:focus) .to-top { visibility: hidden; }
+  .lesson-page .hero-goals li { font-size: 13.5px; }
+}
+
+/* 5교시 2번 시간 부족 시 안내 */
+.lesson-page p.desc + p.time-note { margin-top: -6px; }
+.lesson-page p.time-note { margin: 0 0 22px; font-size: 14.5px; font-weight: 600; color: #9a4f35; }
+
+/* 결과 예시 안 캡처 간격 */
+.lesson-page .answer-body figure.shot + p.answer-lead { margin-top: 16px; }
+.lesson-page .answer-body .shot.shot-narrow, .shot.shot-narrow { max-width: 340px; }
+.lesson-page .answer-body .shot.shot-mid, .shot.shot-mid { max-width: 560px; }
+.lesson-page .answer-body .shot.shot-tiny, .shot.shot-tiny { max-width: 160px; }
+
+/* 7교시 마무리 카드 모션: 등장(카드 → 체크 → 문장 → 점) + 상시(빛 지나감·점 떠다님·체크 물결) */
+.lesson-page .closing-note::after { content: ""; position: absolute; inset: -20% auto -20% -40%; width: 32%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.22), transparent); transform: skewX(-18deg); pointer-events: none; z-index: 0; }
+.lesson-page .closing-note.is-in::after { animation: closingSweep 5.5s ease-in-out 1.4s infinite; }
+.lesson-page .closing-note.motion-ready { opacity: 0; transform: translateY(28px) scale(.97); }
+.lesson-page .closing-note.motion-ready .closing-mark { transform: scale(0); }
+.lesson-page .closing-note.motion-ready p { opacity: 0; transform: translateY(16px); }
+.lesson-page .closing-note.motion-ready .closing-dots i { opacity: 0; }
+.lesson-page .closing-note.motion-ready.is-in { animation: closingCard .7s cubic-bezier(.2,.8,.2,1) forwards; }
+.lesson-page .closing-note.motion-ready.is-in .closing-mark { animation: closingPop .55s cubic-bezier(.3,1.6,.5,1) .35s forwards; }
+.lesson-page .closing-note.motion-ready.is-in .closing-mark path { stroke-dasharray: 24; stroke-dashoffset: 24; animation: closingDraw .45s ease-out .75s forwards; }
+.lesson-page .closing-note.motion-ready.is-in p { animation: closingText .6s ease-out .6s forwards; }
+.lesson-page .closing-note.motion-ready.is-in .closing-dots i { animation: closingDotIn .5s ease-out forwards, closingFloat 4.8s ease-in-out infinite; }
+.lesson-page .closing-note.is-in .closing-dots i:nth-child(1) { animation-delay: .9s, 1.4s; }
+.lesson-page .closing-note.is-in .closing-dots i:nth-child(2) { animation-delay: 1s, 2.1s; }
+.lesson-page .closing-note.is-in .closing-dots i:nth-child(3) { animation-delay: 1.1s, 1.7s; }
+.lesson-page .closing-note.is-in .closing-dots i:nth-child(4) { animation-delay: 1s, 2.4s; }
+.lesson-page .closing-note.is-in .closing-dots i:nth-child(5) { animation-delay: 1.1s, 1.5s; }
+.lesson-page .closing-note.is-in .closing-dots i:nth-child(6) { animation-delay: 1.2s, 2s; }
+.lesson-page .closing-note.is-in .closing-mark::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(255,255,255,.7); animation: closingRing 2.6s ease-out 1.3s infinite; }
+@keyframes closingCard { to { opacity: 1; transform: none; } }
+@keyframes closingPop { to { transform: scale(1); } }
+@keyframes closingDraw { to { stroke-dashoffset: 0; } }
+@keyframes closingText { to { opacity: 1; transform: none; } }
+@keyframes closingDotIn { from { opacity: 0; transform: scale(.2); } to { opacity: var(--dot-o, 1); transform: scale(1); } }
+@keyframes closingFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+@keyframes closingRing { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.9); opacity: 0; } }
+@keyframes closingSweep { 0% { left: -40%; } 60%, 100% { left: 130%; } }
+.lesson-page .closing-dots i:nth-child(2), .lesson-page .closing-dots i:nth-child(4) { --dot-o: .7; }
+@media (prefers-reduced-motion: reduce) {
+  .lesson-page .closing-note, .lesson-page .closing-note *, .lesson-page .closing-note::after, .lesson-page .closing-mark::after { animation: none !important; }
+  .lesson-page .closing-note.motion-ready, .lesson-page .closing-note.motion-ready p, .lesson-page .closing-note.motion-ready .closing-mark { opacity: 1; transform: none; }
+}
+
+/* 실습 환경 준비: 단계 끝 완료 확인 줄 (2026-12-06) */
+.lesson-page .block .done-check { display: block; margin: 18px 0 0; padding: 12px 16px; border-radius: 10px; background: #f4f7f2; color: #4c6046; font-size: 15px; line-height: 1.6; word-break: keep-all; }
+.lesson-page .block .done-check > b:first-child { display: inline-block; margin-right: 10px; padding: 2px 10px; border-radius: 999px; background: #4c6046; color: #fff; font-size: 13px; font-weight: 700; }
+.lesson-page .block .done-check b { color: #3d4f38; }
+.lesson-page .block .done-check + .sub-title { margin-top: 40px; }
+
+/* 히어로 교시 이동: 1교시 앞 '사전 점검'은 회색 톤으로 구분 (2026-12-06) */
+.hero-nav .hero-track .is-prep a { border-color: #cfcac3; background: #f4f3f1; color: #5f5b56; box-shadow: 0 2px 0 rgba(95,91,86,.1); }
+.hero-nav .hero-track .is-prep a:hover { background: #5f5b56; border-color: #5f5b56; color: #fff; box-shadow: 0 8px 18px -8px rgba(95,91,86,.55); }
+.hero-nav .hero-track .is-prep.is-now a { background: #5f5b56; border-color: #5f5b56; color: #fff; box-shadow: none; }
+.hero-nav .hero-track .is-prep a:focus-visible { outline-color: #8f8a83; }
+@media (prefers-reduced-motion: no-preference) {
+  .lesson-page .hero-track li:nth-child(8), .lesson-page .hero-track li:nth-child(8) i { animation-delay: .72s; }
+  .lesson-page .hero-track li:nth-child(8)::before { animation-delay: 4.05s; }
+}
+
+/* 실습 환경 준비 2.1: 주의 박스 안 목록 (2026-12-06) */
+.lesson-page .callout.warn.folder-warn { margin: 16px 0 0; }
+.lesson-page .callout.warn.folder-warn ul { margin: 6px 0 0; padding-left: 18px; }
+.lesson-page .callout.warn.folder-warn li { line-height: 1.7; }
+
+/* 캡처 2장 나란히 (실습 환경 준비 2.2, 2026-12-06) */
+.lesson-page .shot-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 16px; max-width: 960px; margin-top: 14px; }
+.lesson-page .shot-pair figure.shot { max-width: none; margin: 0; }
+@media (max-width: 768px) { .lesson-page .shot-pair { grid-template-columns: 1fr; } }
+.lesson-page .shot-pair.shot-trio { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1200px; }
+@media (max-width: 1100px) { .lesson-page .shot-pair.shot-trio { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 768px) { .lesson-page .shot-pair.shot-trio { grid-template-columns: 1fr; } }
+/* 실습 환경 준비 2.2 참고 박스: 링크 대신 굵은 이름 */
+.lesson-page .ref-box.ref-place li b { flex: none; min-width: 112px; color: #45413c; font-weight: 700; }
+.lesson-page .ref-box.ref-model figure.shot { margin-top: 12px; }
+.lesson-page .ref-box.ref-place li b { min-width: 96px; }
+/* 모델 선택 참고 박스: 왼쪽 이미지 · 오른쪽 텍스트 */
+.lesson-page .ref-box.ref-model .ref-body { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 24px; align-items: center; }
+.lesson-page .ref-box.ref-model .ref-body figure.shot { margin: 0; max-width: none; }
+.lesson-page .ref-box.ref-model .ref-body ul { grid-template-columns: 1fr; gap: 8px; }
+.lesson-page .ref-box.ref-model li b.inline { flex: none; min-width: 0; }
+@media (max-width: 768px) { .lesson-page .ref-box.ref-model .ref-body { grid-template-columns: 1fr; } }
+
+/* 1교시 2.7: 소단원 제목(dict-head)은 다른 소단원과 같은 위치, 레이아웃·컴포넌트 소제목(ui-kind)은 2.7 하위로 들여쓰기 (2026-12-06) */
+.lesson-page .lesson-body > .block > .dict-head { margin-left: 0 !important; }
+.lesson-page .lesson-body > .block > .ui-kind { margin-left: 44px !important; }
+@media (max-width: 760px) { .lesson-page .lesson-body > .block > .ui-kind { margin-left: 0 !important; } }
+/* 1교시 3.1 직접 찾기 박스 */
+.lesson-page .ref-box.ref-find { margin: 12px 0 14px; }
+.lesson-page .ref-box .ref-lead { margin: 0 0 10px; color: #5f5b56; font-size: 13.5px; line-height: 1.6; word-break: keep-all; }
+/* 1교시 3.2 움직임 넣기 2칸 */
+.lesson-page #sec-4 .ds-ways.motion-ways { grid-template-columns: 1fr 1fr; grid-template-areas: none; align-items: stretch; }
+.lesson-page #sec-4 .ds-ways.motion-ways .prompt { flex: 1 1 auto; }
+@media (max-width: 860px) { .lesson-page #sec-4 .ds-ways.motion-ways { grid-template-columns: 1fr; } }
+/* 1교시 3.1: 왼쪽(퓨샷·추천)과 오른쪽(DESIGN.md) 카드의 위·아래 끝선을 맞춤 */
+.lesson-page #sec-4 .ds-ways:not(.motion-ways) { align-items: stretch; }
+.lesson-page #sec-4 .ds-ways:not(.motion-ways) .dw-1, .lesson-page #sec-4 .ds-ways:not(.motion-ways) .dw-3 { align-self: stretch; }
+.lesson-page #sec-4 .ds-ways:not(.motion-ways) .dw-3 .prompt { flex: 1 1 auto; }
+/* 실습 환경 준비 3.2: 프롬프트 2칸 (틀 · 풀어 쓰기) */
+.lesson-page .prompt-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+.lesson-page .prompt-pair .pp-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.lesson-page .prompt-pair .pp-col .mini-title { margin: 0; font-size: 16px; }
+.lesson-page .prompt-pair .pp-col .prompt { flex: 1 1 auto; margin: 0; }
+@media (max-width: 860px) { .lesson-page .prompt-pair { grid-template-columns: 1fr; } }
+/* 2교시 1.1: ① 기본 · ② 심화 프롬프트 2칸, 두 상자 높이 맞춤 */
+.lesson-page .screen-guide:not(.is-single) { align-items: stretch; }
+.lesson-page .screen-guide:not(.is-single) > .guide-all, .lesson-page .screen-guide:not(.is-single) > .basics-prompt { display: flex; flex-direction: column; }
+.lesson-page .screen-guide:not(.is-single) > .guide-all > .prompt, .lesson-page .screen-guide:not(.is-single) > .basics-prompt > .prompt { flex: 1 1 auto; }
+
+/* 실습 흐름 안내: 핵심(형광펜)과 구분되는 상자 (2026-12-06) */
+.lesson-page .callout.flow { display: flex; align-items: flex-start; gap: 14px; margin: 8px 0 24px; padding: 16px 20px; border: 1px solid #e4ded6; border-left: 4px solid #8a7f72; border-radius: 10px; background: #f6f4f0; color: #45413c; font-size: 16px; font-weight: 500; line-height: 1.7; text-decoration: none; word-break: keep-all; }
+.lesson-page .callout.flow > b:first-child { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 8px; border-radius: 999px; background: #8a7f72; color: #fff; font: 700 13px/1.5 var(--f-head); }
+.lesson-page .callout.flow > b:first-child::before { content: ""; width: 14px; height: 14px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h12M12 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h12M12 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat; }
+.lesson-page .callout.flow > span { flex: 1 1 auto; min-width: 0; }
+@media (max-width: 600px) { .lesson-page .callout.flow { flex-direction: column; gap: 8px; } }
+.lesson-page .block .callout.flow > span { display: block; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: #45413c; font-size: 16px; font-weight: 500; line-height: 1.7; }
+.lesson-page .service-feature .callout.flow { flex-direction: column; gap: 8px; margin: 14px 0 0; }
+/* 2교시 2.1: 캡처 왼쪽 · 문구 오른쪽 */
+.lesson-page .media-row { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 14px; }
+.lesson-page .media-row figure.shot { margin: 0; max-width: none; }
+.lesson-page .media-row ul.checks { margin: 0; padding-top: 0; }
+.lesson-page .media-row ul.checks > li:first-child { margin-top: 0; }
+@media (max-width: 860px) { .lesson-page .media-row { grid-template-columns: 1fr; } }
+.lesson-page .build-target { max-width: 720px; }
+.lesson-page .prompt-pair .pp-col .mini-title .case-link { margin-left: auto; font-size: 13px; }
+.lesson-page .prompt-pair .pp-col .mini-title { display: flex; align-items: center; gap: 8px; }
+.lesson-page .prompt-pair .pp-col .mini-title { min-height: 32px; }
+.lesson-page .prompt-pair .pp-col .mini-title .case-link { padding: 3px 10px; line-height: 1.4; }
+/* 프롬프트 2칸: 제목 줄 높이·여백을 고정해 두 칸 위·아래 끝선을 맞춤 */
+.lesson-page .prompt-pair .pp-col > .mini-title { height: 36px; min-height: 0; margin: 0 !important; line-height: 1.2; }
+.lesson-page .prompt-pair .pp-col > .mini-title .case-link { margin: 0 0 0 auto !important; padding: 4px 12px !important; font-size: 13px; line-height: 1.4; }
+.lesson-page .prompt-pair .pp-col > .prompt { margin: 0 !important; }
+/* 2교시 2.3: 프롬프트 왼쪽 · 체크 오른쪽 */
+.lesson-page .prompt-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 28px; align-items: start; }
+.lesson-page .prompt-side > .prompt { margin: 0 !important; }
+.lesson-page .prompt-side > ul.checks { margin: 0; }
+@media (max-width: 860px) { .lesson-page .prompt-side { grid-template-columns: 1fr; gap: 14px; } }
+
+/* 참고용 프롬프트: 회색 표기 (2교시 2.4 ② 데일리) */
+.lesson-page .prompt.is-ref { background: #ecebe8; border: 1px solid #dcd8d2; }
+.lesson-page .prompt.is-ref pre { color: #6f6a64; }
+.lesson-page .prompt.is-ref .copy { border-color: #cbc6bf; color: #6f6a64; }
+.lesson-page .prompt.is-ref .copy:hover { background: #8a857e; border-color: #8a857e; color: #fff; }
+.lesson-page .lv.lv-ref { background: #ecebe8; color: #6f6a64; border: 1px solid #dcd8d2; }
+/* 6장 카드 그리드 (사전 점검 3.1) */
+.lesson-page .kgrid.six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lesson-page .kgrid.six .kcard dl > div { display: block; }
+.lesson-page .kgrid.six .kcard dt { margin-bottom: 2px; }
+@media (max-width: 900px) { .lesson-page .kgrid.six { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .lesson-page .kgrid.six { grid-template-columns: 1fr; } }
+/* 2교시 3장 샘플 서비스 카드 3x1 */
+.lesson-page .kgrid.three.sample-cards .kcard dl > div { display: block; }
+.lesson-page .kgrid.three.sample-cards .kcard dt { margin-bottom: 2px; }
+@media (max-width: 1100px) and (min-width: 701px) { .lesson-page .kgrid.three.sample-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* 회색 참고 프롬프트 안 자리 표시: 노란색 대신 진한 주황으로 */
+.lesson-page .prompt.is-ref .prompt-placeholder { background: #f3d4c7; color: var(--accent-dark); }
+/* 프롬프트 2열: 제목·프롬프트·체크를 같은 행에 맞춰 프롬프트 박스 아래선 정렬 */
+@media (min-width: 861px) {
+  .lesson-page .prompt-pair { grid-template-rows: auto 1fr auto; row-gap: 8px; }
+  .lesson-page .prompt-pair .pp-col { display: grid; grid-row: span 3; grid-template-rows: subgrid; gap: 0; row-gap: 8px; }
+  .lesson-page .prompt-pair .pp-col > .checks { align-self: start; margin-top: 8px; }
+}
+
+/* 1교시 참고: 프로젝트 8단계 프로세스 표 */
+.lesson-page .flow8 .f8-scroll { margin-top: 18px; border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.lesson-page .flow8 .f8-table { min-width: 960px; }
+.lesson-page .flow8 .f8-table th, .lesson-page .flow8 .f8-table td { padding: 11px 14px; }
+.lesson-page .flow8 .f8-table td:first-child { width: 52px; text-align: center; }
+.lesson-page .flow8 .f8-table td:nth-child(2) { width: 120px; color: var(--ink); }
+.lesson-page .flow8 .f8-table td:nth-child(3) { width: 22%; color: #55514b; }
+.lesson-page .flow8 .f8-table td:nth-child(6) { width: 22%; }
+.lesson-page .flow8 .f8-table td small { margin-top: 4px; }
+.lesson-page .flow8 .f8-n { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; font: 700 12px/1 var(--f-body); }
+.lesson-page .flow8 .f8-table tbody tr:nth-child(-n+3) .f8-n { background: var(--ink); }
+.lesson-page .flow8 .f8-notes { margin: 8px 0 0; padding-left: 20px; line-height: 1.8; color: #45413c; word-break: keep-all; }
+@media (max-width: 600px) {
+  .lesson-page .flow8 .f8-scroll { overflow-x: visible; }
+  .lesson-page .flow8 .f8-table { min-width: 0; }
+  .lesson-page .flow8 .f8-table td { text-align: left !important; }
+  .lesson-page .flow8 .f8-table td:first-child { padding-top: 14px; }
+  .lesson-page .flow8 .f8-table td:nth-child(4) { color: #45413c; font-weight: 600; }
+  .lesson-page .flow8 .f8-table q { display: block; }
+}
+
+/* 3교시 2.2 진행 방법 A/B */
+.lesson-page .track-pick { margin: 14px 0 22px; }
+.lesson-page .track-pick .kcard.tp-solo .kcard-tag { background: #fbf3dc; color: #8a5a10; }
+.lesson-page .track-pick .kcard.tp-together .kcard-tag { background: #eef5ea; color: #3f6b36; }
+.lesson-page .track-pick .kcard.tp-solo { border: 1.5px solid #ecd9a8; background: #fdf8ea; }
+.lesson-page .track-pick .kcard.tp-together { border: 1.5px solid #cfe0c8; background: #f3f8f0; }
+.lesson-page .track-pick .kcard.tp-solo .kcard-tag { background: #8a5a10; color: #fff; }
+.lesson-page .track-pick .kcard.tp-together .kcard-tag { background: #3f6b36; color: #fff; }
+.lesson-page .track-pick .kcard.tp-solo dt { color: #8a5a10; }
+.lesson-page .track-pick .kcard.tp-together dt { color: #3f6b36; }
+.lesson-page .track-pick .kcard.tp-solo dl > div { border-top-color: #e6d4a3; }
+.lesson-page .track-pick .kcard.tp-together dl > div { border-top-color: #c9dcc1; }
+
+/* 공통 과제 카드: 홀수 마지막 칸은 가로 전체 */
+.lesson-page .service-feature .sf-grid > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* 다음 버전(신청·평가 관리) 표시: 남색 계열로 구분 */
+.lesson-page .service-feature .sf-grid > div.next-ver { border: 1.5px dashed #8e9bd0; background: #eef1fb; }
+.lesson-page .service-feature .sf-grid > div.next-ver dt { color: #3b4a8c; }
+.lesson-page .answer-table tr.next-ver th, .lesson-page .answer-table tr.next-ver td { background: #eef1fb; }
+.lesson-page .answer-table tr.next-ver th { color: #3b4a8c; box-shadow: inset 3px 0 0 #6b7cc4; }
+.lesson-page .nv-text { color: #3b4a8c; }
+
+/* 3교시 3.1 PRD.md 카드: AGENTS.md(테라코타)와 구분되는 청록 테두리 */
+.lesson-page .kcard.kcard-main.kcard-prd { border-color: #3c7f78; box-shadow: 0 10px 24px -18px rgba(40,100,95,.7); }
+.lesson-page .kcard.kcard-prd dt { color: #28645f; }
