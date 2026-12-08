@@ -30,7 +30,7 @@ _backup/                 날짜별 백업 + README.md 변경 이력(로컬에만
 - 백업: 그날 첫 수정 전에 `_backup/YYYY-MM-DD/`에 한 번만 백업함
 - 변경 이력: 커밋마다 `_backup/README.md` 커밋 표 맨 위에 한 줄(시각 · 커밋 · 내용) 추가하고 "커밋 N건" 숫자를 올림
 - 배포: GitHub `heejeong-kim/dci` 저장소 루트(https://heejeong-kim.github.io/dci/)와 로컬 `03 webview` 폴더를 항상 같은 내용으로 맞춤, `_backup/`·`.DS_Store`·`.env`는 올리지 않음
-- 커밋·푸시는 강사가 요청할 때만 함
+- 커밋·푸시는 수정할 때마다 로컬과 깃허브에 함께 함(2026-12-07 강사 지시). 단 `samples/` 변경은 올리기 전에 강사에게 확인함
 - 끝나면 바뀐 파일과 확인 방법을 짧게 알려 줌
 
 ## 3. 문장 규칙

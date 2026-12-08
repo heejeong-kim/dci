@@ -757,6 +757,8 @@ ul{margin:2pt 0 2pt 16pt;padding:0}.pb{page-break-before:always}</style></head>
     const a = S.apps[pid] = S.apps[pid] || { recruit: 3, docs: {}, dpass: {}, scores: {} };
     a.evals = a.evals || {}; // 기업 id → [평가위원별 평가표]
     a.dmemo = a.dmemo || {}; // 기업 id → 서류평가 메모 { text, by, at }
+    a.docs = a.docs || {}; a.dpass = a.dpass || {}; a.recruit = +a.recruit || 3; // 다른 샘플에서 저장된 값이 달라도 멈추지 않게 보정
+    Object.keys(a.evals).forEach(cid => { a.evals[cid] = (Array.isArray(a.evals[cid]) ? a.evals[cid] : []).filter(f => f && typeof f === 'object').map(f => ({ evaluator: String(f.evaluator || ''), sign: String(f.sign || ''), scores: f.scores && typeof f.scores === 'object' ? f.scores : {} })); });
     return a;
   }
   function applicants(p) {
@@ -963,7 +965,7 @@ ul{margin:2pt 0 2pt 16pt;padding:0}.pb{page-break-before:always}</style></head>
     const v = S.view === 'detail' ? (S.back === 'bookmark' ? 'bookmark' : 'radar') : S.view;
     const bn = Object.keys(S.scraps).filter(byId).length; $('#bmN').textContent = bn; $('#bmN').hidden = !bn; // 헤더 북마크 개수
     $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
-    ({ radar: viewRadar, bookmark: viewBookmark, detail: viewDetail, status: viewStatus, apply: viewApply, history: viewHistory })[S.view]();
+    ({ radar: viewRadar, bookmark: viewBookmark, detail: viewDetail, status: viewStatus, apply: viewApply, history: viewHistory }[S.view] || (() => { S.view = 'radar'; viewRadar(); }))(); // 알 수 없는 화면 이름이면 레이더로
     renderBar();
   }
   // 스크랩 JSON 내보내기·불러오기 (선택 실습)

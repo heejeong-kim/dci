@@ -563,7 +563,7 @@
 .lesson-page .prompt-placeholder { padding: 1px 4px; border-radius: 4px; background: #f3d4c7; color: var(--accent-dark); font-weight: 700; }
 .lesson-page .prompt.prompt-all .copy { border-color: var(--accent); color: var(--accent-dark); background: #fff; }
 .lesson-page .prompt.prompt-all .copy.is-done { background: var(--accent); color: #fff; }
-.lesson-page .guide-steps { grid-template-columns: 1fr; gap: 16px; }
+.lesson-page .guide-steps { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 @media (max-width: 1100px) { .lesson-page .screen-guide { grid-template-columns: 1fr; } .lesson-page .guide-all { position: static; } }
 .lesson-page .block .guide-all p.guide-note { margin: 12px 0 0; padding: 10px 14px; border-radius: 8px; background: var(--warm); color: var(--accent-dark); font-size: 14.5px; font-weight: 700; }
 
@@ -908,7 +908,7 @@
 .lesson-page kbd { padding: 1px 6px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; background: #fff; font: 600 12.5px/1.4 var(--f-head); color: var(--ink); }
 .lesson-page .sub-title .opt { margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--warm); color: var(--muted); font-size: 12px; font-weight: 700; vertical-align: 3px; }
 .lesson-page .build-target { max-width: 760px; }
-.lesson-page .build-steps { grid-template-columns: 1fr; }
+.lesson-page .build-steps { grid-template-columns: minmax(0, 1fr); }
 .lesson-page .build-steps > li > h4 { margin: 0 0 8px; color: var(--accent-dark); font-size: 16px; }
 .lesson-page .prompt-own { padding: 14px 18px; }
 .lesson-page .prompt-own > .prompt, .lesson-page .prompt-own > details { margin-top: 14px; }
@@ -1749,3 +1749,5 @@
 .lesson-page .callout.alert { margin: 14px 0; padding: 16px 20px; border: 2px solid #d4372c; border-radius: 12px; background: #fff6f5; color: var(--ink); }
 .lesson-page .callout.alert > b:first-child { display: inline-block; margin-right: 8px; padding: 2px 10px; border-radius: 999px; background: #d4372c; color: #fff; font-size: 13px; }
 .lesson-page .callout.alert ul.checks { margin: 10px 0 0; }
+.lesson-page .guide-steps > li { min-width: 0; }
+.lesson-page .guide-steps .prompt pre { max-width: 100%; overflow-x: auto; }
