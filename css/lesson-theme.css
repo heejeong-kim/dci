@@ -737,7 +737,7 @@
 
 /* 2교시 사례 캐러셀: 넓은 화면은 카드 4개씩 보이고 자동 순환 */
 .lesson-page .cases.case-carousel { display: flex; align-items: stretch; gap: 12px; overflow-x: auto; padding: 2px 2px 12px; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: var(--accent) #f1ece7; }
-.lesson-page .case-carousel .case { flex: 0 0 calc((100% - 36px) / 4); min-width: 0; scroll-snap-align: start; }
+.lesson-page .case-carousel .case { flex: 0 0 calc((100% - 24px) / 3); min-width: 0; scroll-snap-align: start; }
 @media (max-width: 900px) { .lesson-page .case-carousel .case { flex-basis: calc((100% - 12px) / 2); } }
 @media (prefers-reduced-motion: reduce) { .lesson-page .cases.case-carousel { scroll-behavior: auto; } }
 
