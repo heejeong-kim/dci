@@ -1751,3 +1751,6 @@
 .lesson-page .callout.alert ul.checks { margin: 10px 0 0; }
 .lesson-page .guide-steps > li { min-width: 0; }
 .lesson-page .guide-steps .prompt pre { max-width: 100%; overflow-x: auto; }
+
+/* 사전 요청 카드: 다른 카드와 구분되는 아웃라인·배경 */
+.lesson-page .kcard.kcard-req { border: 2px solid #d98a1f; background: #fff7e8; }
