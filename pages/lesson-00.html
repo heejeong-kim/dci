@@ -43,7 +43,7 @@
       <nav class="toc-float dock" aria-label="교안 목차">
       <div class="toc-panel" id="toc-panel" hidden>
       <p>목차</p>
-      <ol><li><a href="#sec-1">Codex 설치 확인하기</a></li><li><a href="#sec-2">프로젝트 만들고 로컬로 작업하기</a></li><li><a href="#sec-3">프롬프트 작성하기</a></li><li><a href="#sec-4">스스로 점검</a></li></ol>
+      <ol><li><a href="#sec-1">Codex 설치 확인하기</a></li><li><a href="#sec-2">프로젝트 만들고 로컬로 작업하기</a></li><li><a href="#sec-3">3~6교시 미리 준비하기</a></li><li><a href="#sec-4">프롬프트 작성하기</a></li><li><a href="#sec-5">스스로 점검</a></li></ol>
       </div>
       <div class="toc-panel lesson-panel" id="lesson-panel" hidden>
       <p>교시 이동</p>
@@ -90,14 +90,23 @@ README.md에는 폴더 이름, 만든 날짜, 이 폴더의 용도를 짧게 적
           <aside class="callout tip"><b>핵심</b> Codex는 <b>추가한 프로젝트 폴더</b> 안에서 로컬로 작업하므로, 실습 전용 폴더만 프로젝트로 추가합니다.</aside>
         </section>
 
-        <!-- 스스로 점검 -->
+        <!-- 사전 준비 -->
         <section id="sec-3" class="block">
+          <span class="block-step bs-ref">참고</span>
+          <h2>3~6교시 미리 준비하기</h2>
+          <h3 class="sub-title"><span class="sub-num">3.1</span>설치·신청 미리 해두기</h3>
+          <p class="desc">3~5교시는 따로 준비할 것이 없고, <b>6교시</b>에 쓸 프로그램과 계정만 수업 전에 미리 준비해 두면 실습 시간을 아낄 수 있습니다.</p>
+          <div class="kgrid four rows-align" style="--r:4"><article class="kcard"><span class="kcard-tag">6교시</span><h4>Node.js</h4><p class="kcard-role">로컬 서버를 켤 때 필요</p><dl><div><dt>할 일</dt><dd>LTS Windows 설치 파일(.msi)을 받아 설치</dd></div><div><dt>확인</dt><dd>PowerShell에서 <b>node -v</b>를 입력해 버전이 나오면 끝</dd></div></dl><a class="dl-sample" href="https://nodejs.org" target="_blank" rel="noopener noreferrer" aria-label="nodejs.org 새 창으로 열기">nodejs.org<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></article><article class="kcard"><span class="kcard-tag">6교시 · 선택</span><h4>Ollama와 모델</h4><p class="kcard-role">로컬 에이전트(Gemma)용</p><dl><div><dt>할 일</dt><dd>설치 후 <b>ollama pull gemma3:4b</b>로 모델 받기(약 3.3GB)</dd></div><div><dt>확인</dt><dd><b>ollama --version</b>에 버전이 나오면 끝</dd></div></dl><a class="dl-sample" href="https://ollama.com/" target="_blank" rel="noopener noreferrer" aria-label="ollama.com 새 창으로 열기">ollama.com<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></article><article class="kcard"><span class="kcard-tag">6교시</span><h4>공공데이터 인증키</h4><p class="kcard-role">공고 API 호출용</p><dl><div><dt>할 일</dt><dd>로그인 후 <b>활용신청</b>을 하고, 승인되면 마이페이지에서 <b>인증키</b> 확인</dd></div><div><dt>확인</dt><dd>인증키는 .env 파일에만 두고 화면·채팅에 붙여 넣지 않기</dd></div></dl><a class="dl-sample" href="https://www.data.go.kr/data/15125364/openapi.do" target="_blank" rel="noopener noreferrer" aria-label="data.go.kr 새 창으로 열기">data.go.kr<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></article><article class="kcard"><span class="kcard-tag">6교시</span><h4>Supabase 계정</h4><p class="kcard-role">기록 저장용</p><dl><div><dt>할 일</dt><dd>supabase.com에 가입하고 로그인(구글 시트용 <b>구글 계정</b>도 로그인)</dd></div><div><dt>확인</dt><dd>로그인된 첫 화면이 보이면 끝</dd></div></dl><a class="dl-sample" href="https://supabase.com/" target="_blank" rel="noopener noreferrer" aria-label="supabase.com 새 창으로 열기">supabase.com<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></article></div>
+          <aside class="callout tip"><b>핵심</b> 인증키 승인과 모델 내려받기는 시간이 걸리므로 <b>수업 전에 먼저</b> 해 두고, 못 했어도 6교시에 안내에 따라 이어서 진행합니다.</aside>
+        </section>
+
+        <section id="sec-4" class="block">
           <span class="block-step bs-concept">개념</span>
           <h2>프롬프트 작성하기</h2>
-          <h3 class="sub-title"><span class="sub-num">3.1</span>좋은 프롬프트의 6가지</h3>
+          <h3 class="sub-title"><span class="sub-num">4.1</span>좋은 프롬프트의 6가지</h3>
           <p class="desc"><b>무엇을·왜·어디까지·어떻게 되면 끝인지</b>를 알려 주면 원하는 결과에 가까워지기 쉽습니다.</p>
           <div class="kgrid six rows-align" style="--r:4"><article class="kcard"><span class="kcard-tag">① 목표·이유</span><h4>무엇을, 왜 하려는지</h4><dl><div><dt>아쉬운 예</dt><dd>"README.md 만들어줘"</dd></div><div><dt>좋은 예</dt><dd>"나중에 다시 봐도 무슨 폴더인지 알 수 있게 README.md를 만들어줘"</dd></div></dl></article><article class="kcard"><span class="kcard-tag">② 맥락</span><h4>누가, 지금 어디까지 했는지</h4><dl><div><dt>아쉬운 예</dt><dd>"파일 만들어줘"</dd></div><div><dt>좋은 예</dt><dd>"나는 코딩을 모르는 초보자야. 수업 실습 폴더를 정리하고 있어"</dd></div></dl></article><article class="kcard"><span class="kcard-tag">③ 범위·제약</span><h4>건드리지 말 곳과 하지 말 것</h4><dl><div><dt>아쉬운 예</dt><dd>조건 없이 요청</dd></div><div><dt>좋은 예</dt><dd>"다른 파일은 그대로 두고, 개인정보는 쓰지 마"</dd></div></dl></article><article class="kcard"><span class="kcard-tag">④ 완료 기준</span><h4>어떻게 되면 끝인지</h4><dl><div><dt>아쉬운 예</dt><dd>"보기 좋게 해줘"</dd></div><div><dt>좋은 예</dt><dd>"폴더 이름·만든 날짜·용도 세 줄이면 돼"</dd></div></dl></article><article class="kcard"><span class="kcard-tag">⑤ 확인 맡기기</span><h4>끝나면 스스로 점검하기</h4><dl><div><dt>아쉬운 예</dt><dd>"잘 되게 해줘"</dd></div><div><dt>좋은 예</dt><dd>"다 만들면 직접 열어 확인하고, 안 된 부분은 알려줘"</dd></div></dl></article><article class="kcard"><span class="kcard-tag">⑥ 모를 때</span><h4>애매할 때 어떻게 할지</h4><dl><div><dt>아쉬운 예</dt><dd>말 없이 맡기기</dd></div><div><dt>좋은 예</dt><dd>"애매한 점이 있으면 먼저 물어봐"</dd></div></dl></article></div>
-          <h3 class="sub-title"><span class="sub-num">3.2</span>기본 틀에 채워 쓰기</h3>
+          <h3 class="sub-title"><span class="sub-num">4.2</span>기본 틀에 채워 쓰기</h3>
           <p class="desc">아래 틀의 <b>{ }</b> 자리를 채워 쓰거나, 같은 내용을 <b>말하듯 풀어 써도</b> 6가지를 빠뜨리지 않을 수 있습니다.</p>
           <div class="prompt-pair"><div class="pp-col"><h4 class="mini-title">틀에 맞춰 쓰기</h4><div class="prompt"><pre>나는 코딩을 모르는 초보자야. <span class="prompt-placeholder">{지금 하는 일 한 줄}</span>
 <span class="prompt-placeholder">{만들거나 고칠 것}</span>을(를) 해줘. <span class="prompt-placeholder">{왜 필요한지}</span> 때문이야.
@@ -107,13 +116,13 @@ README.md에는 폴더 이름, 만든 날짜, 이 폴더의 용도를 짧게 적
 나중에 다시 봐도 무슨 폴더인지 알 수 있게 README.md 파일을 하나 만들어 줄래?
 다른 파일은 건드리지 말고, 폴더 이름이랑 만든 날짜, 이 폴더를 어디에 쓰는지만 세 줄 정도로 짧게 적어 주면 돼.
 다 만들면 직접 열어 확인해 보고, 어떤 파일이 생겼는지와 내가 어떻게 확인하면 되는지 쉬운 말로 알려줘. 애매한 점이 있으면 먼저 물어봐 줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div></div>
-          <h3 class="sub-title"><span class="sub-num">3.3</span>대화하며 고치기</h3>
+          <h3 class="sub-title"><span class="sub-num">4.3</span>대화하며 고치기</h3>
           <p class="desc">한 번에 완성하려 하기보다 <b>결과를 보고 바꿀 점만</b> 이어서 말합니다.</p>
           <ul class="checks"><li>결과를 확인한 뒤 <b>"제목만 더 크게 해줘"</b>처럼 바꿀 점을 이어서 말합니다</li><li>오류가 나면 <b>화면 캡처나 오류 메시지</b>를 그대로 붙여 넣고 고쳐 달라고 합니다</li><li>마음에 들지 않으면 <b>"방금 바꾼 것을 되돌려줘"</b>라고 말합니다</li></ul>
           <aside class="callout tip"><b>핵심</b> 결과를 보며 <b>확인할 수 있는 만큼씩</b> 이어서 다듬을수록 원하는 모습에 가까워지기 쉽습니다.</aside>
         </section>
 
-        <section id="sec-4" class="block wrap-block">
+        <section id="sec-5" class="block wrap-block">
           <span class="block-step bs-wrap">정리</span>
           <div class="wrapup">
             <h2>스스로 점검</h2>
@@ -122,6 +131,7 @@ README.md에는 폴더 이름, 만든 날짜, 이 폴더의 용도를 짧게 적
             <label><input type="checkbox"> 내 실습 폴더를 Codex 프로젝트로 추가했다</label>
             <label><input type="checkbox"> 프로젝트 창에서 프롬프트로 README.md를 만들었다</label>
             <label><input type="checkbox"> README.md를 열어 내용을 확인했다</label>
+            <label><input type="checkbox"> 6교시용 Node.js 설치와 공공데이터 인증키 신청을 마쳤다(Ollama·모델은 선택)</label>
             <label><input type="checkbox"> 좋은 프롬프트의 6가지(목표·이유, 맥락, 범위·제약, 완료 기준, 확인 맡기기, 모를 때)를 말할 수 있다</label>
             </div>
           </div>
