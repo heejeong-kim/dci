@@ -10,8 +10,8 @@
   const DIMS = [
     { k: 'region', label: '지역', get: p => p.region },
     { k: 'field', label: '지원 분야', get: p => p.field },
-    { k: 'stage', label: '창업 단계', get: p => p.stage },
-    { k: 'target', label: '신청 대상', get: p => p.target },
+    { k: 'stage', label: '창업 단계', get: p => p.stages || p.stage }, // API 공고는 여러 단계(배열)
+    { k: 'target', label: '신청 대상', get: p => p.targets || p.target }, // API 공고는 여러 대상(배열)
     { k: 'org', label: '주관기관', get: p => p.org, scroll: true },
     { k: 'status', label: '접수 상태', get: p => status(p) }
   ];
@@ -39,7 +39,15 @@
   let showFilter = false, liveNote = null, draftText = '';
 
   // ---------- 연결(구글 시트 · Supabase) ----------
-  const sb = (window.supabase && CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY) ? window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY) : null;
+  // Supabase는 CDN 라이브러리 없이 REST(fetch)로 직접 호출함 → 라이브러리가 못 불러와져도 저장됨
+  const sb = (CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY) ? { url: CFG.SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/evaluations', key: CFG.SUPABASE_ANON_KEY } : null;
+  async function sbReq(method, query, body, prefer) { // 실패하면 Supabase가 준 메시지로 에러를 던짐
+    const headers = { apikey: sb.key, 'Content-Type': 'application/json' };
+    if (!sb.key.startsWith('sb_')) headers.Authorization = 'Bearer ' + sb.key; // 예전 anon(JWT) 키일 때만
+    if (prefer) headers.Prefer = prefer;
+    const r = await fetch(sb.url + query, { method, headers, body: body ? JSON.stringify(body) : undefined });
+    if (!r.ok) { let m = r.status + ''; try { const j = await r.json(); m = j.message || j.msg || m; } catch (e) { /* 무시 */ } throw new Error(m); }
+  }
   const sheetUrl = () => CFG.SHEET_DEPLOY_ID ? `https://script.google.com/macros/s/${CFG.SHEET_DEPLOY_ID}/exec` : '';
   function syncPill() {
     const el = document.getElementById('syncpill'); if (!el) return;
@@ -55,16 +63,16 @@
     } catch (e) { return { ok: false, msg: '시트 저장 실패: 주소(배포 ID)나 인터넷 연결을 확인해 주세요' }; }
   }
   async function pushEvals(pid, cid, forms, removed) { // 평가표 → Supabase (upsert / delete)
-    if (!sb) return { ok: true, local: true, msg: '이 브라우저에 저장했어요 (Supabase는 아직 연결 전)' };
+    if (!sb) return { ok: true, local: true, msg: '이 브라우저에 저장했어요 (Supabase는 아직 연결 전: js/config.js 값 확인)' };
     try {
       if (forms.length) {
-        const rows = forms.map(f => ({ program_id: pid, company_id: cid, evaluator: f.evaluator, evaluator_sign: f.sign || '', scores: f.scores, total: formTotal(f), updated_at: new Date().toISOString() }));
-        const { error } = await sb.from('evaluations').upsert(rows, { onConflict: 'program_id,company_id,evaluator' });
-        if (error) throw error;
+        const p = byId(pid) || {}, c = cById(cid) || {}; // company_name은 DB에서 필수 칸
+        const rows = forms.map(f => ({ program_id: pid, company_id: cid, company_name: c.name || cid, title: p.name || null, org: p.org || null, eval_date: new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' }), evaluator: f.evaluator, evaluator_sign: f.sign || '', scores: f.scores, total: formTotal(f), updated_at: new Date().toISOString() }));
+        await sbReq('POST', '?on_conflict=program_id,company_id,evaluator', rows, 'resolution=merge-duplicates,return=minimal');
       }
       for (const name of removed) {
-        const { error } = await sb.from('evaluations').delete().eq('program_id', pid).eq('company_id', cid).eq('evaluator', name);
-        if (error) throw error;
+        const q = `?program_id=eq.${encodeURIComponent(pid)}&company_id=eq.${encodeURIComponent(cid)}&evaluator=eq.${encodeURIComponent(name)}`;
+        await sbReq('DELETE', q, null, 'return=minimal');
       }
       return { ok: true, msg: 'Supabase에 저장했어요' };
     } catch (e) { return { ok: false, msg: 'Supabase 저장 실패: ' + (e.message || '연결을 확인해 주세요') }; }
@@ -108,7 +116,7 @@
     return C.map(c => {
       const common = c.keywords.filter(k => p.keywords.includes(k));
       const okRegion = p.region === '전국' || p.region === c.region;
-      return okRegion && p.stage === c.stage && common.length ? { c, common } : null;
+      return okRegion && (p.stages || [p.stage]).includes(c.stage) && common.length ? { c, common } : null;
     }).filter(Boolean);
   }
   const nKey = (pid, cid) => pid + '|' + cid;
@@ -127,7 +135,7 @@
     const q = S.q.trim().toLowerCase(), kws = S.kwOn ? S.keywords : [];
     const list = P.filter(p => {
       if (S.summary !== 'all' && status(p) !== S.summary) return false;
-      for (const d of DIMS) { const sel = S.filters[d.k] || []; if (sel.length && !sel.includes(d.get(p))) return false; }
+      for (const d of DIMS) { const sel = S.filters[d.k] || []; if (sel.length && ![].concat(d.get(p)).some(v => sel.includes(v))) return false; }
       if (!inRange(p, S.range)) return false;
       if (S.scrapOnly && !S.scraps[p.id]) return false;
       if (S.hideClosed && status(p) === '마감') return false;
@@ -172,9 +180,9 @@
   }
   function filterHtml() {
     const boxes = DIMS.map(d => {
-      const vals = [...new Set(P.map(d.get))].sort((a, b) => a.localeCompare(b, 'ko'));
+      const vals = [...new Set(P.flatMap(p => [].concat(d.get(p))))].sort((a, b) => a.localeCompare(b, 'ko'));
       const sel = S.filters[d.k] || [];
-      return `<fieldset class="${d.scroll ? 'scroll' : ''}"><legend>${d.label}</legend>${vals.map(v => `<label><input type="checkbox" data-f="${d.k}" value="${esc(v)}" ${sel.includes(v) ? 'checked' : ''}>${esc(v)} <span class="cnt">(${P.filter(p => d.get(p) === v).length})</span></label>`).join('')}</fieldset>`;
+      return `<fieldset class="${d.scroll ? 'scroll' : ''}"><legend>${d.label}</legend>${vals.map(v => `<label><input type="checkbox" data-f="${d.k}" value="${esc(v)}" ${sel.includes(v) ? 'checked' : ''}>${esc(v)} <span class="cnt">(${P.filter(p => [].concat(d.get(p)).includes(v)).length})</span></label>`).join('')}</fieldset>`;
     }).join('');
     const opts = RANGES.map(([k, l]) => `<option value="${k}" ${S.range === k ? 'selected' : ''}>${l}${k !== 'custom' ? ` (${P.filter(p => inRange(p, k)).length})` : ''}</option>`).join('');
     return `<div class="filters"><div class="fgrid">${boxes}</div>
@@ -346,7 +354,7 @@
         <div style="position:absolute;left:16px;top:16px;display:flex;gap:8px"><span class="pill ${cls}">${ddayLabel(p)}</span><span class="pill">${status(p)}</span></div></div>
       <section class="box"><dl class="kv"><dt>지원 분야</dt><dd>${esc(p.field)}</dd><dt>지역 · 단계</dt><dd>${esc(p.region)} · ${esc(p.stage)} · 대상 ${esc(p.target)}</dd>
         <dt>접수 기간</dt><dd>${p.start} ~ ${p.end}</dd><dt>내부 준비 마감</dt><dd><b>${prepDeadline(p)}</b> <small class="meta">주말·공휴일 제외 3영업일 전</small></dd>
-        <dt>키워드</dt><dd>${p.keywords.map(k => `<span class="tag">${esc(k)}</span>`).join(' ')}</dd><dt>지원 내용</dt><dd>${esc(p.desc)}</dd></dl>
+        <dt>키워드</dt><dd>${p.keywords.map(k => `<span class="tag">${esc(k)}</span>`).join(' ')}</dd><dt>지원 내용</dt><dd>${esc(p.desc)}</dd>${p.url ? `<dt>공고 원문</dt><dd><a href="${esc(p.url)}" target="_blank" rel="noopener">K-Startup에서 보기 ↗</a></dd>` : ''}</dl>
         <div style="margin-top:16px"><button class="btn sm" id="ai">AI 초안: 공고 3줄 요약</button> <span class="meta">내 PC의 Ollama(${esc(CFG.OLLAMA_MODEL || 'gemma3:4b')})를 사용해요</span></div>
         <div id="aiBox"></div></section>
       <section class="box"><div class="row sp"><h2>모집공고·지원서류</h2><button class="btn sm" id="dlAll">지원서류 전체 받기</button></div>
@@ -400,7 +408,7 @@
       if (!r.ok) throw new Error(r.status);
       const j = await r.json(); draftText = (j.message && j.message.content || '').trim();
       if (!draftText) throw new Error('빈 응답'); showDraft(p);
-    } catch (e) { box.innerHTML = '<p class="bad">Ollama가 꺼져 있거나 브라우저가 막고 있어요. Ollama를 켜고, 레이더를 서버 주소(예: http://localhost:8000)로 열었는지 확인해 주세요.</p>'; }
+    } catch (e) { box.innerHTML = '<p class="bad">Ollama가 꺼져 있거나 브라우저가 막고 있어요. Ollama를 켜고, 레이더를 서버 주소(예: http://localhost:3000)로 열었는지 확인해 주세요.</p>'; }
   }
   function showDraft(p) {
     $('#aiBox').innerHTML = `<div class="draft"><b>AI 초안</b> <span class="meta">— 내용을 확인한 뒤 써 주세요</span><textarea id="draft" style="min-height:90px;margin-top:8px">${esc(draftText)}</textarea>
@@ -566,7 +574,9 @@
         used.forEach(f => { f.evaluator = f.evaluator.trim(); });
         a.docs[cid] = [...docs]; a.dpass[cid] = dp; a.evals[cid] = used; save();
         const complete = used.filter(formDone), removed = before.filter(n => !names.includes(n));
-        const r = (complete.length || removed.length) ? await pushEvals(p.id, cid, complete, removed) : { msg: '' };
+        const r = (complete.length || removed.length) ? await pushEvals(p.id, cid, complete, removed)
+          : { msg: sb ? 'DB에는 보내지 않았어요: 서류 5종 체크 → 평가위원 이름 → 점수 4칸을 모두 채운 평가표만 저장돼요' : '' }; // 덜 채운 평가표는 브라우저에만 저장
+        console.log('[평가 저장]', { supabase: !!sb, 완성된평가표: complete.length, 삭제: removed.length, 결과: r.msg });
         m.hidden = true; render(); toast(c.name + ' 평가를 저장했어요' + (r.msg ? ' · ' + r.msg : ''));
       };
     };
@@ -581,13 +591,30 @@
 
   // ---------- API 연동 (선택): server.js가 켜져 있을 때만 ----------
   const dfmt = s => s && String(s).length === 8 ? `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6)}` : (s || '');
+  // K-Startup 값 정리: 실제 응답은 여러 값을 쉼표로 잇고, 가운뎃점으로 'ㆍ'(한글 자모)를 씀
+  const splitList = v => String(v || '').split(/\s*,\s*/).map(x => x.trim()).filter(Boolean);
+  const SIDO = { 서울: '서울', 부산: '부산', 대구: '대구', 인천: '인천', 광주: '광주', 대전: '대전', 울산: '울산', 세종: '세종', 경기: '경기', 강원: '강원', 충청북: '충북', 충북: '충북', 충청남: '충남', 충남: '충남', 전라북: '전북', 전북: '전북', 전라남: '전남', 전남: '전남', 경상북: '경북', 경북: '경북', 경상남: '경남', 경남: '경남', 제주: '제주' };
+  const normRegion = v => { // "대전광역시" → "대전", 여러 지역이면 첫 지역, 비면 전국
+    const r = splitList(v)[0] || '전국'; if (r.includes('전국')) return '전국';
+    const k = Object.keys(SIDO).find(k => r.startsWith(k)); return k ? SIDO[k] : r;
+  };
+  const normField = v => { // "기술개발(R&D)" → "기술개발", "시설ㆍ공간ㆍ보육" → "시설·공간" 처럼 샘플 분야 이름에 맞춤
+    const f = String(v || '기타').replace(/&amp;/g, '&').replace(/[ㆍ・･]/g, '·').trim(); // 실제 응답에 기술개발(R&amp;D)처럼 엔티티가 섞여 옴
+    const k = Object.keys(LOOK).find(k => f.startsWith(k) || f.startsWith(k.split('·')[0]));
+    return k || f;
+  };
+  const stageOf = y => y.includes('예비') ? '예비창업자' : /^[1-3]년/.test(y) ? '3년미만' : /^([4-9]|10)년/.test(y) ? '7년미만' : null; // 10년미만 공고도 7년 미만 기업은 신청 가능
   function mapApi(it) {
-    const name = it.biz_pbanc_nm || it.intg_pbanc_biz_nm || '(이름 없음)', yy = String(it.biz_enyy || '');
+    const name = String(it.biz_pbanc_nm || it.intg_pbanc_biz_nm || '(이름 없음)').replace(/&amp;/g, '&');
+    const stages = [...new Set(splitList(it.biz_enyy).map(stageOf).filter(Boolean))];
+    const targets = splitList(it.aply_trgt);
     return {
-      id: 'K' + (it.pbanc_sn || Math.random().toString(36).slice(2, 8)), name, field: it.supt_biz_clsfc || '기타', region: it.supt_regin || '전국',
-      stage: yy.includes('예비') ? '예비창업자' : /[1-3]년/.test(yy) ? '3년미만' : '7년미만', target: it.aply_trgt || '일반인',
+      id: 'K' + (it.pbanc_sn || Math.random().toString(36).slice(2, 8)), name, field: normField(it.supt_biz_clsfc), region: normRegion(it.supt_regin),
+      stage: stages.join(', ') || '7년미만', stages: stages.length ? stages : ['7년미만'],
+      target: targets.join(', ') || '일반인', targets: targets.length ? targets : ['일반인'],
       start: dfmt(it.pbanc_rcpt_bgng_dt), end: dfmt(it.pbanc_rcpt_end_dt), org: it.pbanc_ntrp_nm || '-',
-      keywords: [...new Set(name.split(/[\s·,/()]+/).filter(w => w.length >= 2))].slice(0, 5), desc: String(it.pbanc_ctnt || '').replace(/\s+/g, ' ').slice(0, 90)
+      keywords: [...new Set(name.split(/[\s·ㆍ,/()]+/).filter(w => w.length >= 2))].slice(0, 5), desc: String(it.pbanc_ctnt || '').replace(/\s+/g, ' ').slice(0, 90),
+      url: /^https?:\/\//.test(it.detl_pg_url || '') ? it.detl_pg_url : '' // 공고 상세 링크 (http/https만 허용)
     };
   }
   async function loadLive() {

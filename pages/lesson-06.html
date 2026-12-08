@@ -102,8 +102,8 @@
           <h2>API 연결</h2>
           <div class="api-block">
           <h3 class="sub-title"><span class="sub-num">2.1</span>API 연결하고 데이터 호출하기</h3>
-          <p class="desc">Codex가 인증키를 숨긴 채 K-Startup 공고를 받아 오는 작은 서버(<b>server.js</b>)를 내 PC 안에 만들어 줍니다.</p>
-          <p class="time-note">※ 인증키는 각자 받아 진행하고, 받지 못한 경우 이 단계는 건너뜁니다.</p>
+          <p class="desc">Codex가 인증키를 숨긴 채 K-Startup 공고를 받아 오는 작은 서버(<b>server.js</b>)를 내 PC 안에 만들어 줍니다. 이 서버가 레이더 화면도 함께 열어 주므로, 여기서 켠 <b>로컬 서버(http://localhost:3000)</b>를 로컬 에이전트 장에서도 그대로 씁니다.</p>
+          <p class="time-note">※ 인증키는 각자 받아 진행합니다. 받지 못했어도 로컬 서버를 켜서 레이더를 localhost로 여는 것까지는 함께 하고, 실제 공고 호출만 건너뜁니다.</p>
           <aside class="ref-box ref-sm ref-find"><b class="ref-label">인증키 받기 · 사전 안내</b><ul><li><a href="https://www.data.go.kr/data/15125364/openapi.do" target="_blank" rel="noopener noreferrer">공공데이터포털 API 페이지 <span aria-hidden="true">↗</span></a><span>로그인 후 <b>활용신청</b>을 하고, 승인되면 마이페이지에서 <b>인증키</b>를 확인합니다</span></li></ul><p class="ref-note">※ 인증키 받기는 사전 안내입니다. 수업 전에 미리 신청해 둡니다</p><p class="ref-note">인증키는 .env 파일에만 두고, 화면·채팅에 붙여 넣지 않습니다</p></aside>
           <h4 class="mini-title">먼저 내 PC 준비하기 (Windows)</h4>
           <ol class="pc-flow">
@@ -119,7 +119,7 @@
 
 1. 시작하기 전에 필요한 파일과 내가 직접 할 일을 먼저 알려줘.
 2. 인증키가 화면에 드러나지 않도록, 이 컴퓨터에서 대신 불러 주는 작은 서버(server.js)로 만들어줘.
-3. 받아 온 공고를 레이더에 보여 주고, 실패하면 지금 데이터로 보여 줘.
+3. 받아 온 공고를 레이더에 보여 주고, 이 서버가 레이더 화면(index.html)도 http://localhost:3000 에서 열어 주게 해줘. 실패하거나 인증키가 없으면 지금 데이터로 보여 줘.
 4. 실패하면 오류 내용을 쉬운 말로 알려줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
           <ul class="checks"><li>인증키는 <b>.env</b> 파일에만 두고 화면·채팅·공유 파일에 붙여 넣지 않으며, 폴더를 줄 때는 <b>.env 파일을 뺍니다</b></li></ul>
           <h4 class="mini-title">서버 켜고 데이터 호출하기</h4>
@@ -191,10 +191,10 @@
           <div class="prompt"><pre>ollama pull gemma3:4b
 ollama run gemma3:4b</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div>
           <h4 class="mini-title">레이더에 연결하기</h4>
-          <p class="desc">레이더 폴더에서 서버를 올리고 <b>http://localhost:8000</b>으로 열어야 브라우저가 Ollama를 부를 수 있습니다.</p>
-          <div class="prompt"><pre>npx serve -l 8000</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div>
+          <p class="desc">2장에서 켠 로컬 서버(<b>http://localhost:3000</b>)로 레이더를 열어야 브라우저가 Ollama를 부를 수 있습니다. 2장을 건너뛰었다면 레이더 폴더에서 아래 명령으로 서버를 올립니다.</p>
+          <div class="prompt"><pre>npx serve -l 3000</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div>
           <p class="desc">브라우저가 막으면 레이더 주소 <b>하나만</b> 허용하고 Ollama를 다시 실행합니다.</p>
-          <div class="prompt"><pre>setx OLLAMA_ORIGINS "http://localhost:8000"</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div>
+          <div class="prompt"><pre>setx OLLAMA_ORIGINS "http://localhost:3000"</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div>
           <p class="desc">레이더에 버튼을 하나 더해, 누르면 Gemma가 내 레이더에 맞는 일(예: 공고 3줄 요약)을 해 주게 합니다.</p>
           <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>문장 속 {} 한 곳(시킬 일)을 채워 보냅니다</li><li>Codex가 바꾼 파일을 확인하고 레이더를 새로고침합니다</li><li>만든 버튼을 눌러 결과를 봅니다</li></ul><div class="prompt"><pre>내 PC에서 돌아가는 Ollama의 gemma3:4b 모델을 내 레이더에 연결해 줘.
 - 레이더에 <span class="prompt-placeholder">{시킬 일}</span>을 하는 버튼을 하나 만들어 줘.
@@ -204,7 +204,7 @@ ollama run gemma3:4b</pre><button type="button" class="copy" aria-label="프롬�
 - 입력한 내용을 내 PC 밖으로 보내지 마.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
           <ul class="checks"><li>버튼을 누르면 Gemma의 초안이 나오고, Ollama를 끄면 이유가 짧게 나옵니다</li><li>개인정보나 내부 자료 없이 가상 데이터로만 시험합니다</li></ul>
           <h4 class="mini-title">종료하고 다시 실행하기</h4>
-          <ul class="checks"><li>대화는 <b>/bye</b>로 끝내고, 레이더 서버는 서버를 올린 터미널에서 <b>Ctrl+C</b>로 끕니다</li><li>Ollama를 완전히 끄려면 작업 표시줄 오른쪽 아래의 Ollama 아이콘에서 <b>Quit</b>를 누릅니다</li><li>다시 쓸 때는 Ollama를 켠 뒤 <b>ollama run gemma3:4b</b>와 <b>npx serve -l 8000</b>만 실행하면 되고, 모델은 다시 내려받지 않습니다</li></ul>
+          <ul class="checks"><li>대화는 <b>/bye</b>로 끝내고, 레이더 서버는 서버를 올린 터미널에서 <b>Ctrl+C</b>로 끕니다</li><li>Ollama를 완전히 끄려면 작업 표시줄 오른쪽 아래의 Ollama 아이콘에서 <b>Quit</b>를 누릅니다</li><li>다시 쓸 때는 Ollama를 켠 뒤 <b>ollama run gemma3:4b</b>과 로컬 서버(<b>node server.js</b> 또는 <b>npx serve -l 3000</b>)만 다시 실행하면 되고, 모델은 다시 내려받지 않습니다</li></ul>
           <aside class="callout tip"><b>핵심</b> 로컬 AI는 <b>내 PC 사양만큼</b> 돌아가고, 입력이 <b>PC 밖으로 나가지 않는</b> 대신 느릴 수 있습니다.</aside>
           </div>
         </section>
