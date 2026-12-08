@@ -1754,3 +1754,5 @@
 
 /* 사전 요청 카드: 다른 카드와 구분되는 아웃라인·배경 */
 .lesson-page .kcard.kcard-req { border: 2px solid #d98a1f; background: #fff7e8; }
+.lesson-page .case-carousel { cursor: grab; }
+.lesson-page .case-carousel.is-dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; user-select: none; }

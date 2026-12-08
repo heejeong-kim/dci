@@ -53,6 +53,34 @@
     });
   });
 
+  // 마우스는 기본 스크롤이 안 되므로 끌어서 넘기기 지원(터치·트랙패드는 기본 스와이프 사용)
+  let drag = null;
+  let dragged = false;
+  carousel.addEventListener('pointerdown', (event) => {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    drag = { x: event.clientX, left: carousel.scrollLeft };
+    dragged = false;
+  });
+  window.addEventListener('pointermove', (event) => {
+    if (!drag) return;
+    const dx = event.clientX - drag.x;
+    if (!dragged && Math.abs(dx) < 5) return;
+    dragged = true;
+    carousel.classList.add('is-dragging');
+    carousel.scrollLeft = drag.left - dx;
+  });
+  const endDrag = () => {
+    if (!drag) return;
+    drag = null;
+    carousel.classList.remove('is-dragging');
+  };
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+  carousel.addEventListener('click', (event) => {
+    if (dragged) { event.preventDefault(); event.stopPropagation(); dragged = false; }
+  }, true);
+  carousel.addEventListener('dragstart', (event) => event.preventDefault());
+
   reduceMotion.addEventListener?.('change', start);
   start();
 })();
