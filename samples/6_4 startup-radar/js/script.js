@@ -29,7 +29,7 @@
   // ---------- 저장소(로컬 스토리지) ----------
   const defaults = () => ({
     keywords: [], kwOn: true, scraps: {}, scrapDate: {}, q: '', filters: {}, range: 'all', from: '', to: '', scrapOnly: false,
-    hideClosed: false, sort: 'recent', summary: 'all', compare: [], history: [], sel: {}, msg: {}, notified: {}, apps: {}, view: 'radar', detail: null, tab: 'prog', ap: null
+    hideClosed: false, sort: 'recent', summary: 'all', compare: [], history: [], sel: {}, msg: {}, notified: {}, manual: {}, taskDone: {}, apps: {}, view: 'radar', detail: null, tab: 'prog', ap: null
   });
   let S = defaults(), M = {}; // S: 나만 쓰는 설정 / M: 팀이 같이 볼 기업 메모(따로 저장)
   try { S = Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* 저장소를 못 쓰면 메모리에서만 동작 */ }
@@ -112,12 +112,16 @@
   const now = () => new Date().toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', hour12: false });
 
   // ---------- 매칭 ----------
-  function matches(p) { // 지역(전국 공고는 모두)·창업 단계가 같고 관심 키워드가 1개 이상 겹치는 기업
-    return C.map(c => {
-      const common = c.keywords.filter(k => p.keywords.includes(k));
+  function matches(p) { // 지역(전국 공고는 모두)·창업 단계가 같고 관심 키워드가 1개 이상 겹치는 기업 + 담당자가 직접 추가한 기업
+    const text = [p.name, p.field, p.desc, p.search || '', ...p.keywords].join(' ').toLowerCase(); // 실제 공고는 키워드 칸이 없어 본문에서 찾음
+    const manual = (S.manual && S.manual[p.id]) || [];
+    const auto = C.map(c => {
+      const common = c.keywords.filter(k => p.keywords.includes(k) || text.includes(k.toLowerCase()));
       const okRegion = p.region === '전국' || p.region === c.region;
       return okRegion && (p.stages || [p.stage]).includes(c.stage) && common.length ? { c, common } : null;
     }).filter(Boolean);
+    const extra = manual.filter(id => !auto.some(m => m.c.id === id)).map(cById).filter(Boolean).map(c => ({ c, common: [], manual: true }));
+    return [...auto, ...extra];
   }
   const nKey = (pid, cid) => pid + '|' + cid;
   const isDone = (pid, cid) => !!S.notified[nKey(pid, cid)];
@@ -155,13 +159,14 @@
   function cardHtml(p) {
     const d = dday(p), st = status(p), [emo, c1, c2] = look(p.field);
     const cls = st === '마감' ? 'gray' : d <= 3 ? 'red' : d <= 7 ? 'soon' : 'dark';
-    const sc = !!S.scraps[p.id], cp = S.compare.includes(p.id);
+    const sc = !!S.scraps[p.id], cp = S.compare.includes(p.id), mc = matches(p).length; // 매칭 입주기업 수 (우측 하단 뱃지)
     return `<article class="card ${sc ? 'scrapped' : ''}" tabindex="0" data-open="${p.id}">
       <div class="photo" style="background:linear-gradient(135deg,${c1},${c2})"><span aria-hidden="true">${emo}</span>
         <div class="tl"><span class="pill ${cls}">${ddayLabel(p)}</span>${hasNotified(p.id) ? '<span class="pill ok">안내함</span>' : ''}</div>
         <div class="tr"><button class="icon cmp ${cp ? 'on' : ''}" data-cmp="${p.id}" title="비교 담기" aria-label="비교 담기" aria-pressed="${cp}">${cp ? '✓' : '＋'}</button>
           <button class="icon ${sc ? 'on' : ''}" data-scrap="${p.id}" title="스크랩" aria-label="스크랩" aria-pressed="${sc}">${sc ? '♥' : '♡'}</button></div>
-        <div class="bl"><span class="pill">${esc(st)}</span></div></div>
+        <div class="bl"><span class="pill">${esc(st)}</span></div>
+        <div class="br"><span class="pill ${mc ? 'match' : 'gray'}" title="매칭 입주기업 ${mc}곳">🏢 매칭 ${mc}</span></div></div>
       <div class="t">${esc(p.name)}</div>
       <div class="m">${esc(p.org)} · ${esc(p.region)} · ${esc(p.stage)}</div>
       <div class="m">${esc(p.field)} · 대상 ${esc(p.target)}</div>
@@ -291,7 +296,7 @@
   }
   function openCompare(ids, clearOnClose) {
     const ps = ids.map(byId).filter(Boolean);
-    const rows = [['지원 분야', p => p.field], ['신청 대상', p => p.target], ['창업 단계', p => p.stage], ['지역', p => p.region], ['접수 기간', p => `${p.start} ~ ${p.end}`], ['마감까지', p => ddayLabel(p)], ['지원 내용', p => p.desc]];
+    const rows = [['지원 분야', p => p.field], ['신청 대상', p => p.target], ['창업 단계', p => p.stage], ['지역', p => p.region], ['접수 기간', p => `${p.start} ~ ${p.end}`], ['마감까지', p => ddayLabel(p)], ['적합 기업', p => { const ms = matches(p); return ms.length ? `${ms.length}곳 (${ms.map(m => m.c.name).join(', ')})` : '0곳'; }], ['지원 내용', p => p.desc]]; // 적합 기업 = 상세 화면의 매칭 입주기업(직접 가져온 기업 포함)
     $('#modal').hidden = false;
     $('#modal').innerHTML = `<div><div class="row sp"><h2>공고 비교</h2><button class="btn" id="mc">닫기</button></div>
       <div class="scroll-x"><table><tr><th></th>${ps.map(p => `<th style="color:var(--ink)">${esc(p.name)}</th>`).join('')}</tr>
@@ -333,10 +338,92 @@
     } catch (e) { if (e && /cancel|declin|denied/i.test(String(e.message || e.code || e))) return false; }
     try { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); return true; } catch (e) { return false; }
   }
+  // ---------- 공고별 실제 파일 일괄 등록 (이 브라우저의 IndexedDB에 보관, 서버로 보내지 않음) ----------
+  const MAX_MB = 20;
+  let fdbP = null;
+  const fdb = () => fdbP || (fdbP = new Promise((ok, no) => {
+    const r = indexedDB.open('radar-files', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('files', { keyPath: 'id' }).createIndex('pid', 'pid');
+    r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error);
+  }));
+  const fTx = async (mode, fn) => { const db = await fdb(); return new Promise((ok, no) => { const tx = db.transaction('files', mode), q = fn(tx.objectStore('files')); tx.oncomplete = () => ok(q && q.result); tx.onerror = () => no(tx.error); }); };
+  const listUploads = pid => fTx('readonly', st => st.index('pid').getAll(pid));
+  const putUpload = rec => fTx('readwrite', st => st.put(rec));
+  const delUpload = id => fTx('readwrite', st => st.delete(id));
+  const UP_TYPES = [['consent', /동의/], ['biz', /사업자\s*등록/], ['fin', /재무/], ['plan', /사업\s*계획/], ['ir', /IR|발표/i], ['form', /신청서|지원서/], ['notice', /공고/]]; // 파일 이름으로 서류 종류 추정 (위에서부터 먼저 맞는 것)
+  const guessType = name => (UP_TYPES.find(([, re]) => re.test(name)) || ['etc'])[0];
+  const typeLabel = id => (FILES.find(f => f.id === id) || { label: '기타 첨부' }).label;
+  const fmtSize = b => b >= 1048576 ? (b / 1048576).toFixed(1) + 'MB' : Math.max(1, Math.round(b / 1024)) + 'KB';
+  function saveBlob(name, blob) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+  async function addUploads(p, files) { // 여러 파일을 한 번에 등록
+    const ok = [], skip = [];
+    for (const f of files) {
+      if (f.size > MAX_MB * 1048576) { skip.push(f.name); continue; }
+      await putUpload({ id: p.id + '|' + Date.now() + '|' + Math.random().toString(36).slice(2, 7), pid: p.id, name: f.name, size: f.size, mime: f.type, type: guessType(f.name), blob: f, at: now() });
+      ok.push(f.name);
+    }
+    toast(`${ok.length}개 파일을 등록했어요` + (skip.length ? ` · ${MAX_MB}MB 넘는 ${skip.length}개는 제외` : ''));
+  }
+  async function drawFileCards(p) { // 서류 칸: 등록한 실제 파일이 있으면 실제 파일, 없으면 가상 양식(.doc)
+    const box = $('#fileCards'); if (!box) return;
+    let list = [];
+    if (!box.children.length) paint([]); // 저장소를 기다리지 않고 서류 목록부터 바로 보여 줌
+    try { list = await Promise.race([listUploads(p.id), new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 1500))]); } catch (e) { return list; /* 저장소를 못 쓰면 가상 양식 목록 유지 */ }
+    if (!$('#fileCards') || S.detail !== p.id) return; // 그사이 다른 화면으로 이동
+    paint(list); return list;
+    function paint(list) {
+    const real = id => list.filter(r => r.type === id);
+    const card = (icon, label, note, act, isReal) => `<div class="file ${isReal ? 'real' : ''}"><span class="fi" aria-hidden="true">${icon}</span><div class="fb"><b>${esc(label)}${isReal ? ' <span class="badge b-ok">실제 파일</span>' : ''}</b><div class="meta">${note}</div></div>${act}</div>`;
+    const realCard = (f, r) => card(f ? f.icon : '📎', f ? f.label : '기타 첨부', `${esc(r.name)} · ${fmtSize(r.size)}${f ? '' : ` <select data-uptype="${esc(r.id)}" aria-label="${esc(r.name)} 서류 종류" style="margin-top:4px"><option value="etc">종류 지정…</option>${FILES.map(x => `<option value="${x.id}">${esc(x.label)}</option>`).join('')}</select>`}`,
+      `<div class="row" style="gap:4px;flex:none"><button class="btn sm pri" data-upget="${esc(r.id)}" aria-label="${esc(r.name)} 내려받기">다운로드</button><button class="btn sm ghost" data-updel="${esc(r.id)}" aria-label="${esc(r.name)} 등록 취소" title="등록 취소">×</button></div>`, true);
+    box.innerHTML = FILES.map(f => { const rs = real(f.id);
+      return rs.length ? rs.map(r => realCard(f, r)).join('') : card(f.icon, f.label, esc(f.note) + ' <small>(가상 양식)</small>', `<button class="btn sm ${f.id === 'notice' ? 'pri' : ''}" data-dl="${f.id}" aria-label="${esc(f.label)} 다운로드">다운로드</button>`, false);
+    }).join('') + real('etc').map(r => realCard(null, r)).join('');
+    const n = list.length; $('#fileNote').innerHTML = n ? `실제 공고 파일 <b>${n}개</b>가 등록돼 있어요. 등록하지 않은 서류는 가상 양식(.doc)으로 받아요. <small>(이 브라우저에만 저장)</small>` : '아직 실제 파일이 없어 가상 양식(.doc)을 보여 줘요. <b>실제 공고 파일 일괄 등록</b>으로 공고문·신청서 등을 한 번에 올리면 파일 이름으로 서류 칸에 자동으로 들어가요.';
+    const rec = id => list.find(r => r.id === id);
+    $$('[data-dl]', box).forEach(b => b.onclick = () => download(p, FILES.find(f => f.id === b.dataset.dl)));
+    $$('[data-uptype]', box).forEach(sel => sel.onchange = async () => { const r = rec(sel.dataset.uptype); r.type = sel.value; await putUpload(r); toast(`${r.name} → ${typeLabel(r.type)}`); drawFileCards(p); });
+    $$('[data-upget]', box).forEach(b => b.onclick = () => { const r = rec(b.dataset.upget); saveBlob(r.name, r.blob); });
+    $$('[data-updel]', box).forEach(b => b.onclick = async () => { const r = rec(b.dataset.updel); await delUpload(r.id); toast(r.name + ' 등록을 취소했어요'); drawFileCards(p); });
+    }
+  }
+
+
   async function download(p, f) {
     const [t, body] = f.build(p), name = `${safeName(p.name)}_${f.label.replace(/[ ·()]/g, '')}.doc`;
     const ok = await saveFile(name, wordDoc(t, body));
     toast(ok ? `${name} 저장을 시작했어요` : '이 화면에서는 저장이 막혀 있어요. 로컬에서 열어 다시 시도해 주세요');
+  }
+
+  function openCompanySearch(p, ms) { // 입주기업 검색 창: 검색 → 여러 곳 체크 → 가져오기
+    const m = $('#modal'), have = new Set(ms.map(x => x.c.id)), picked = new Set();
+    m.hidden = false;
+    m.innerHTML = `<div style="max-width:640px"><div class="row sp"><h2>입주기업 검색</h2><button class="btn" id="mc">닫기</button></div>
+      <p class="meta">${esc(p.name)} 매칭 목록에 가져올 기업을 골라 주세요. (기업명·분야·지역·단계·키워드로 검색)</p>
+      <input type="search" id="csq" placeholder="예: 로봇, 대전, 바이오누리" autocomplete="off" aria-label="입주기업 검색" style="width:100%;margin-top:8px">
+      <div id="csr" style="margin-top:12px;max-height:50vh;overflow:auto"></div>
+      <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn" id="mc2">취소</button><button class="btn pri" id="csAdd" disabled>가져오기</button></div></div>`;
+    const sync = () => { const b = $('#csAdd', m); b.disabled = !picked.size; b.textContent = '가져오기' + (picked.size ? ` (${picked.size})` : ''); };
+    const draw = () => {
+      const q = $('#csq', m).value.trim().toLowerCase();
+      const list = C.filter(c => !q || [c.name, c.field, c.region, c.stage, ...c.keywords].join(' ').toLowerCase().includes(q));
+      $('#csr', m).innerHTML = list.length ? `<table class="tbl stack" style="margin-top:0"><tr><th><label><input type="checkbox" id="csAll" aria-label="검색 결과 전체 선택"> 전체</label></th><th>기업명</th><th>분야</th><th>지역·단계</th><th>키워드</th></tr>${list.map(c => `<tr>
+        <td class="pick"><label><input type="checkbox" data-csp="${c.id}" ${have.has(c.id) ? 'checked disabled' : picked.has(c.id) ? 'checked' : ''} aria-label="${esc(c.name)} 선택"> <b class="mname">${esc(c.name)}</b></label></td>
+        <td class="nm" data-l="기업명"><b>${esc(c.name)}</b>${have.has(c.id) ? ' <small class="meta">이미 매칭됨</small>' : ''}</td><td data-l="분야">${esc(c.field)}</td><td data-l="지역·단계">${esc(c.region)} · ${esc(c.stage)}</td><td data-l="키워드">${c.keywords.map(esc).join(', ')}</td></tr>`).join('')}</table>`
+        : '<p class="meta">검색 결과가 없어요.</p>';
+      const free = () => $$('[data-csp]', m).filter(i => !i.disabled); // 이미 매칭된 기업은 제외
+      const syncAll = () => { const a = $('#csAll', m); if (!a) return; const f = free(), n = f.filter(i => i.checked).length; a.disabled = !f.length; a.checked = f.length > 0 && n === f.length; a.indeterminate = n > 0 && n < f.length; };
+      $$('[data-csp]', m).forEach(i => i.onchange = () => { i.checked ? picked.add(i.dataset.csp) : picked.delete(i.dataset.csp); sync(); syncAll(); });
+      if ($('#csAll', m)) $('#csAll', m).onchange = e => { free().forEach(i => { i.checked = e.target.checked; e.target.checked ? picked.add(i.dataset.csp) : picked.delete(i.dataset.csp); }); sync(); syncAll(); };
+      syncAll();
+    };
+    $('#csq', m).oninput = draw;
+    $('#mc', m).onclick = $('#mc2', m).onclick = () => { m.hidden = true; $('#openCs') && $('#openCs').focus(); };
+    $('#csAdd', m).onclick = () => {
+      S.manual[p.id] = [...new Set([...(S.manual[p.id] || []), ...picked])];
+      m.hidden = true; save(); render(); toast(`${picked.size}곳을 매칭에 가져왔어요`);
+    };
+    draw(); sync(); $('#csq', m).focus();
   }
 
   function viewDetail() {
@@ -357,16 +444,18 @@
         <dt>키워드</dt><dd>${p.keywords.map(k => `<span class="tag">${esc(k)}</span>`).join(' ')}</dd><dt>지원 내용</dt><dd>${esc(p.desc)}</dd>${p.url ? `<dt>공고 원문</dt><dd><a href="${esc(p.url)}" target="_blank" rel="noopener">K-Startup에서 보기 ↗</a></dd>` : ''}</dl>
         <div style="margin-top:16px"><button class="btn sm" id="ai">AI 초안: 공고 3줄 요약</button> <span class="meta">내 PC의 Ollama(${esc(CFG.OLLAMA_MODEL || 'gemma3:4b')})를 사용해요</span></div>
         <div id="aiBox"></div></section>
-      <section class="box"><div class="row sp"><h2>모집공고·지원서류</h2><button class="btn sm" id="dlAll">지원서류 전체 받기</button></div>
-        <p class="meta">공고별 모집공고문과 지원서류 양식을 내려받아요. (교육용 가상 양식, Word로 열려요)</p>
-        <div class="files">${FILES.map(f => `<div class="file"><span class="fi" aria-hidden="true">${f.icon}</span><div class="fb"><b>${esc(f.label)}</b><div class="meta">${esc(f.note)}</div></div><button class="btn sm ${f.id === 'notice' ? 'pri' : ''}" data-dl="${f.id}" aria-label="${esc(f.label)} 다운로드">다운로드</button></div>`).join('')}</div></section>
-      <section class="box"><h2>매칭 입주기업 ${ms.length}곳</h2>
-        <p class="meta">지역(전국 공고는 모두)·창업 단계가 같고 관심 키워드가 겹치는 기업이에요. 신청 자격 확정은 아니니 담당자가 확인해 주세요. 메모에는 <b>개인정보를 적지 마세요</b> (200자까지, 팀이 같이 보는 기록이에요).</p>
+      <section class="box"><div class="row sp"><h2>모집공고·지원서류</h2><div class="row"><button class="btn sm pri" id="upBtn">실제 공고 파일 일괄 등록</button><button class="btn sm" id="dlAll">지원서류 전체 받기</button></div></div>
+        <input type="file" id="upFiles" multiple accept=".pdf,.hwp,.hwpx,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip,.jpg,.jpeg,.png" hidden>
+        <p class="meta" id="fileNote">공고별 모집공고문과 지원서류 양식이에요. 실제 공고 파일을 등록하면 같은 서류 칸이 실제 파일로 바뀌어요.</p>
+        <div class="files" id="fileCards"></div></section>
+      <section class="box"><div class="row sp"><h2>매칭 입주기업 ${ms.length}곳</h2><button class="btn sm" id="openCs">🔍 입주기업 검색해서 가져오기</button></div>
+        <p class="meta">지역(전국 공고는 모두)·창업 단계가 같고 관심 키워드가 공고에 들어 있는 기업이에요. 맞는 기업이 없으면 검색 창을 열어 직접 가져올 수 있어요. 신청 자격 확정은 아니니 담당자가 확인해 주세요. 메모에는 <b>개인정보를 적지 마세요</b> (200자까지, 팀이 같이 보는 기록이에요).</p>
         ${ms.length ? `<div class="scroll-x"><table class="stack"><tr><th></th><th>기업명</th><th>분야</th><th>지역·단계</th><th>매칭 이유</th><th>안내 상태</th><th>메모</th></tr>
-        ${ms.map(({ c, common }) => { const n = S.notified[nKey(p.id, c.id)], m = M[nKey(p.id, c.id)]; return `<tr><td class="pick"><label><input type="checkbox" data-sel="${c.id}" ${sel.includes(c.id) ? 'checked' : ''} aria-label="${esc(c.name)} 선택"> <b class="mname">${esc(c.name)}</b></label></td><td data-l="기업명" class="nm"><b>${esc(c.name)}</b></td><td data-l="분야">${esc(c.field)}</td><td data-l="지역·단계">${esc(c.region)} · ${esc(c.stage)}</td><td data-l="매칭 이유">키워드 일치: ${common.map(esc).join(', ')}</td><td data-l="안내 상태">${n ? `<span class="good">안내 완료</span><br><small>${n.date}</small>` : '<span class="meta">미안내</span>'}</td>
+        ${ms.map(({ c, common }) => { const n = S.notified[nKey(p.id, c.id)], m = M[nKey(p.id, c.id)]; return `<tr><td class="pick"><label><input type="checkbox" data-sel="${c.id}" ${sel.includes(c.id) ? 'checked' : ''} aria-label="${esc(c.name)} 선택"> <b class="mname">${esc(c.name)}</b></label></td><td data-l="기업명" class="nm"><b>${esc(c.name)}</b></td><td data-l="분야">${esc(c.field)}</td><td data-l="지역·단계">${esc(c.region)} · ${esc(c.stage)}</td><td data-l="매칭 이유">${common.length ? '키워드 일치: ' + common.map(esc).join(', ') : '직접 추가'}${(S.manual[p.id] || []).includes(c.id) ? ` <button class="btn sm ghost" data-unman="${c.id}" aria-label="${esc(c.name)} 매칭에서 빼기">빼기</button>` : ''}</td><td data-l="안내 상태">${n ? `<span class="good">안내 완료</span><br><small>${n.date}</small>` : '<span class="meta">미안내</span>'}</td>
           <td data-l="메모"><textarea class="memo" maxlength="200" data-memo="${c.id}" placeholder="메모 (200자)" aria-label="${esc(c.name)} 메모">${esc(m ? m.text : '')}</textarea><div class="meta" data-ms="${c.id}">${m ? '수정 ' + esc(m.at) : ''}</div></td></tr>`; }).join('')}</table></div>`
-        : '<div class="empty">맞는 입주기업이 없어요. 지역·창업 단계·키워드를 확인해 보세요.</div>'}</section>
-      <section class="box"><h2>선택 기업 공통 안내</h2>
+        : '<div class="empty">자동으로 맞는 입주기업이 없어요. 오른쪽 위 검색 버튼으로 기업을 찾아 가져올 수 있어요.</div>'}
+</section>
+      <section class="box"><h2>기업 공통 안내 메시지 작성</h2>
         ${cs.length ? `<p class="meta">선택: ${cs.map(c => esc(c.name)).join(', ')}</p><textarea id="msg" aria-label="안내 문구">${esc(msg)}</textarea>
         <div class="row" style="margin-top:16px"><button class="btn" id="mcopy">복사</button>
         <button class="btn ${allDone ? '' : 'pri'}" id="mdone">${allDone ? '안내 완료 취소' : '안내 완료'}</button>
@@ -378,6 +467,12 @@
       const a = S.sel[p.id] || [];
       S.sel[p.id] = i.checked ? [...a, i.dataset.sel] : a.filter(x => x !== i.dataset.sel);
       delete S.msg[p.id]; save(); render();
+    });
+    $('#openCs').onclick = () => openCompanySearch(p, ms);
+    $$('[data-unman]').forEach(b => b.onclick = () => {
+      S.manual[p.id] = (S.manual[p.id] || []).filter(x => x !== b.dataset.unman);
+      S.sel[p.id] = (S.sel[p.id] || []).filter(x => x !== b.dataset.unman); delete S.msg[p.id];
+      save(); render(); toast('매칭에서 뺐어요');
     });
     $$('[data-memo]').forEach(t => t.onchange = async () => { // 기업 메모: 로컬 저장 → 시트 저장
       const c = cById(t.dataset.memo), key = nKey(p.id, c.id), text = t.value.trim().slice(0, 200), at = now();
@@ -395,8 +490,11 @@
         save(); render(); toast(allDone ? '안내 완료를 취소했어요' : '안내 완료로 기록했어요');
       };
     }
-    $$('[data-dl]').forEach(b => b.onclick = () => download(p, FILES.find(f => f.id === b.dataset.dl)));
-    $('#dlAll').onclick = async () => { for (const f of FILES.filter(x => x.id !== 'notice')) { await download(p, f); await new Promise(r => setTimeout(r, 400)); } };
+    const upIn = $('#upFiles');
+    $('#upBtn').onclick = () => upIn.click(); // 버튼 → 파일 여러 개 선택 → 서류 칸으로 자동 배치
+    upIn.onchange = async () => { if (!upIn.files.length) return; await addUploads(p, [...upIn.files]); upIn.value = ''; drawFileCards(p); };
+    drawFileCards(p);
+    $('#dlAll').onclick = async () => { const list = await listUploads(p.id).catch(() => []); for (const f of FILES.filter(x => x.id !== 'notice')) { const rs = list.filter(r => r.type === f.id); if (rs.length) rs.forEach(r => saveBlob(r.name, r.blob)); else await download(p, f); await new Promise(r => setTimeout(r, 400)); } };
     $('#ai').onclick = () => askOllama(p);
     if (draftText) showDraft(p);
   }
@@ -425,34 +523,59 @@
     ({ prog: tabProg, work: tabWork, brief: tabBrief })[S.tab]($('#tabbody'));
   }
   const PALETTE = ['#FF385C', '#222222', '#FFB400', '#008489', '#7B61FF', '#717171', '#00A699'];
+  const BAR_COLORS = ['#FF385C', '#FF8A3D', '#FFB400', '#8BC34A', '#00A699', '#008489', '#2D9CDB', '#3F51B5', '#7B61FF', '#B04BD8', '#E0479E', '#795548', '#607D8B', '#4CAF50', '#C13515', '#00796B', '#5C6BC0']; // 막대마다 다른 색
   function tabProg(el) {
     const count = f => { const m = {}; P.forEach(p => { m[f(p)] = (m[f(p)] || 0) + 1; }); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
     const reg = count(p => p.region), fld = count(p => p.field), mx = reg[0][1];
     const open = P.filter(p => dday(p) >= 0);
     const dist = [['이번 주(7일 안)', open.filter(p => dday(p) <= 7).length], ['2주 안', open.filter(p => dday(p) > 7 && dday(p) <= 14).length], ['그 이후', open.filter(p => dday(p) > 14).length]];
-    el.innerHTML = `<div class="box bars"><h2>지역별 공고 수</h2><p class="meta">막대를 누르면 레이더에서 그 지역 공고만 봐요</p>
-      ${reg.map(([k, n]) => `<button class="bar" data-reg="${esc(k)}"><span>${esc(k)}</span><span class="fill" style="width:${n / mx * 100}%"></span><b>${n}</b></button>`).join('')}</div>
-      <div class="box"><h2>지원 분야 비율</h2><div class="pie">${fld.map(([k, n], i) => `<span style="width:${n / P.length * 100}%;background:${PALETTE[i % 7]}" title="${esc(k)} ${n}"></span>`).join('')}</div>
-      <div class="legend">${fld.map(([k, n], i) => `<span><i class="dot" style="background:${PALETTE[i % 7]}"></i>${esc(k)} ${n}건 (${Math.round(n / P.length * 100)}%)</span>`).join('')}</div></div>
-      <div class="box"><h2>마감 분포</h2><p class="meta">접수 중인 공고 ${open.length}건 기준</p><div class="summary" style="grid-template-columns:repeat(3,1fr);margin:0">${dist.map(([l, n]) => `<div class="sum"><span>${l}</span><b>${n}</b></div>`).join('')}</div></div>`;
+    el.innerHTML = `<div class="box"><h2>마감 분포</h2><p class="meta">접수 중인 공고 ${open.length}건 기준</p><div class="summary" style="grid-template-columns:repeat(3,1fr);margin:0">${dist.map(([l, n]) => `<div class="sum"><span>${l}</span><b>${n}</b></div>`).join('')}</div></div>
+      <div class="two-col"><div class="box bars"><h2>지역별 공고 수</h2><p class="meta">막대를 누르면 레이더에서 그 지역 공고만 봐요</p>
+      ${reg.map(([k, n], i) => `<button class="bar" data-reg="${esc(k)}" aria-label="${esc(k)} ${n}건"><span>${esc(k)}</span><span class="track"><span class="fill" style="width:${n / mx * 100}%;background:${BAR_COLORS[i % BAR_COLORS.length]}"></span></span><b>${n}</b></button>`).join('')}</div>
+      <div class="box bars wide"><h2>지원 분야 비율</h2><p class="meta">막대를 누르면 레이더에서 그 분야 공고만 봐요</p>
+      ${fld.map(([k, n], i) => `<button class="bar" data-fld="${esc(k)}" aria-label="${esc(k)} ${n}건, ${Math.round(n / P.length * 100)}%"><span title="${esc(k)}">${esc(k)}</span><span class="track"><span class="fill" style="width:${n / fld[0][1] * 100}%;background:${PALETTE[i % 7]}"></span></span><b>${Math.round(n / P.length * 100)}% <small class="meta">${n}건</small></b></button>`).join('')}</div></div>
+`;
+    $$('[data-fld]', el).forEach(b => b.onclick = () => { S.filters = { field: [b.dataset.fld] }; S.q = ''; S.summary = 'all'; S.kwOn = false; S.view = 'radar'; showFilter = true; save(); render(); });
     $$('[data-reg]', el).forEach(b => b.onclick = () => { S.filters = { region: [b.dataset.reg] }; S.q = ''; S.summary = 'all'; S.kwOn = false; S.view = 'radar'; showFilter = true; save(); render(); });
   }
   function tasks() {
     const out = [];
     P.filter(p => dday(p) >= 0).forEach(p => {
       const ms = matches(p), done = ms.filter(m => isDone(p.id, m.c.id)).length;
-      if (dday(p) <= 7 && ms.length && !done) out.push({ p, why: `마감 7일 안인데 매칭 기업 ${ms.length}곳에 아직 안내하지 않았어요` });
+      if (dday(p) <= 7 && ms.length && !done) out.push({ p, kind: 'due', why: `마감 7일 안인데 매칭 기업 ${ms.length}곳에 아직 안내하지 않았어요` });
       const sel = S.sel[p.id] || [];
-      if (sel.length && sel.some(cid => !isDone(p.id, cid))) out.push({ p, why: '기업을 골라 놓고 안내 완료를 누르지 않았어요' });
-      if (S.scraps[p.id] && !hasNotified(p.id)) out.push({ p, why: '스크랩만 하고 안내하지 않았어요' });
+      if (sel.length && sel.some(cid => !isDone(p.id, cid))) out.push({ p, kind: 'sel', why: '기업을 골라 놓고 안내 완료를 누르지 않았어요' });
+      if (S.scraps[p.id] && !hasNotified(p.id)) out.push({ p, kind: 'scrap', why: '스크랩만 하고 안내하지 않았어요' });
     });
+    out.forEach(t => { t.key = t.p.id + '|' + t.kind; t.done = (S.taskDone || {})[t.key] || null; }); // 담당자가 직접 완료 처리한 할 일
     return out.sort((a, b) => dday(a.p) - dday(b.p));
   }
-  function tabWork(el) {
-    const t = tasks();
-    el.innerHTML = `<div class="box"><div class="meta">이번 주 안내 완료</div><div class="big">${doneThisWeek().length}건</div></div>
-      <h2>다음에 할 일 ${t.length}건</h2>` + (t.length ? t.map(x => `<button class="task" data-go="${x.p.id}"><b>${esc(x.p.name)}</b><span class="badge ${dday(x.p) <= 3 ? 'b-red' : 'b-oc'}">${ddayLabel(x.p)}</span><span class="meta">${x.why}</span></button>`).join('') : '<div class="empty">지금 해야 할 일이 없어요. 👍</div>');
-    $$('[data-go]', el).forEach(b => b.onclick = () => openDetail(b.dataset.go));
+  function tabWork(el) { // 내 업무: 할 일 표 + 전체·개별 선택 후 완료 처리
+    const all = tasks(), t = all.filter(x => !x.done), fin = all.filter(x => x.done);
+    const row = (x, done, i) => `<tr><td class="no" data-l="번호">${i + 1}</td><td class="pick"><label><input type="checkbox" data-tk="${esc(x.key)}" aria-label="${esc(x.p.name)} 선택"> <b class="mname">${esc(x.p.name)}</b></label></td>
+      <td data-l="공고" class="nm"><a href="#" data-go="${x.p.id}">${esc(x.p.name)}</a></td>
+      <td data-l="마감"><span class="badge ${dday(x.p) <= 3 ? 'b-red' : 'b-oc'}">${ddayLabel(x.p)}</span> <small class="meta">${x.p.end}</small></td>
+      <td data-l="할 일">${esc(x.why)}</td><td data-l="상태">${done ? `<span class="good">완료</span> <small class="meta">${esc(x.done)}</small>` : '<span class="meta">할 일</span>'}</td></tr>`;
+    const table = (list, done) => `<div class="scroll-x"><table class="stack tbl worktable"><tr><th class="no">번호</th><th><label><input type="checkbox" data-tkall="${done ? 'fin' : 'todo'}" aria-label="전체 선택"> 전체</label></th><th>공고</th><th>마감</th><th>할 일</th><th>상태</th></tr>${list.map((x, i) => row(x, done, i)).join('')}</table></div>`;
+    const finWeek = fin.filter(x => inWeek(x.done)).length;
+    el.innerHTML = `<div class="summary">${[['남은 할 일', t.length + '건'], ['완료한 일', fin.length + '건'], ['이번 주 완료', finWeek + '건'], ['이번 주 안내 완료', doneThisWeek().length + '건']].map(([l, n]) => `<div class="sum"><span>${l}</span><b>${n}</b></div>`).join('')}</div>
+      <div class="box"><div class="row sp"><h2 style="margin:0">다음에 할 일 ${t.length}건</h2>${t.length ? '<button class="btn pri" id="tkDone" disabled>선택 완료 처리</button>' : ''}</div>
+      ${t.length ? table(t, false) : '<div class="empty" style="margin-top:16px">지금 해야 할 일이 없어요.</div>'}</div>
+      ${fin.length ? `<div class="box"><div class="row sp"><h2 style="margin:0">완료한 일 ${fin.length}건</h2><button class="btn" id="tkUndo" disabled>선택 되돌리기</button></div>${table(fin, true)}</div>` : ''}`;
+    const boxes = scope => $$(`[data-tk]`, el).filter(i => i.closest('.box') === scope);
+    $$('[data-tkall]', el).forEach(all => {
+      const scope = all.closest('.box'), btn = $('#tkDone, #tkUndo', scope) || scope.querySelector('button');
+      const sync = () => { const bs = boxes(scope), n = bs.filter(i => i.checked).length; all.checked = n === bs.length && n > 0; all.indeterminate = n > 0 && n < bs.length; btn.disabled = !n; btn.textContent = (all.dataset.tkall === 'todo' ? '선택 완료 처리' : '선택 되돌리기') + (n ? ` (${n})` : ''); };
+      all.onchange = () => { boxes(scope).forEach(i => { i.checked = all.checked; }); sync(); };
+      boxes(scope).forEach(i => i.onchange = sync);
+    });
+    const apply = (id, done) => { const b = $(id, el); if (!b) return; b.onclick = () => {
+      const keys = boxes(b.closest('.box')).filter(i => i.checked).map(i => i.dataset.tk);
+      S.taskDone = S.taskDone || {}; keys.forEach(k => { if (done) S.taskDone[k] = today(); else delete S.taskDone[k]; });
+      save(); render(); toast(`${keys.length}건을 ${done ? '완료 처리' : '할 일로 되돌림'}했어요`);
+    }; };
+    apply('#tkDone', true); apply('#tkUndo', false);
+    $$('[data-go]', el).forEach(a => a.onclick = e => { e.preventDefault(); openDetail(a.dataset.go); });
   }
   function briefData() {
     const [a, b] = weekRange();
@@ -470,9 +593,9 @@
     const { a, b, ps, done } = briefData();
     el.innerHTML = `<div class="box"><div class="row sp"><div><h2>${a} ~ ${b}</h2><p class="meta">이번 주(월~일)에 스크랩했거나 접수 마감인 공고예요.</p></div>
       <div class="row no-print"><button class="btn pri" id="bcopy">한 번에 복사</button><button class="btn" id="bprint">인쇄</button></div></div>
-      ${ps.length ? `<table class="stack"><tr><th>공고</th><th>마감일</th><th>안내한 기업</th><th>안내 여부</th></tr>${ps.map(p => { const ns = matches(p).filter(m => isDone(p.id, m.c.id)); return `<tr><td class="nm"><a href="#" data-go="${p.id}">${esc(p.name)}</a></td><td data-l="마감일">${p.end} (${ddayLabel(p)})</td><td data-l="안내한 기업">${ns.map(m => esc(m.c.name)).join(', ') || '-'}</td><td data-l="안내 여부">${ns.length ? '<span class="good">안내함</span>' : '미안내'}</td></tr>`; }).join('')}</table>` : '<div class="empty">이번 주에 스크랩한 공고가 없어요. 레이더에서 ♡를 눌러 관심 공고를 담아 보세요.</div>'}
+      ${ps.length ? `<div class="scroll-x"><table class="stack tbl"><tr><th class="no">번호</th><th>공고</th><th>마감일</th><th>안내한 기업</th><th>안내 여부</th></tr>${ps.map((p, i) => { const ns = matches(p).filter(m => isDone(p.id, m.c.id)); return `<tr><td class="no" data-l="번호">${i + 1}</td><td class="nm"><a href="#" data-go="${p.id}">${esc(p.name)}</a></td><td data-l="마감일">${p.end} (${ddayLabel(p)})</td><td data-l="안내한 기업">${ns.map(m => esc(m.c.name)).join(', ') || '-'}</td><td data-l="안내 여부">${ns.length ? '<span class="good">안내함</span>' : '미안내'}</td></tr>`; }).join('')}</table></div>` : '<div class="empty">이번 주에 스크랩한 공고가 없어요. 레이더에서 ♡를 눌러 관심 공고를 담아 보세요.</div>'}
       <h3 style="margin-top:24px">이번 주 안내 완료 ${done.length}건</h3>
-      ${done.length ? `<table class="stack"><tr><th>날짜</th><th>공고</th><th>기업</th></tr>${done.map(([k, v]) => { const [pid, cid] = k.split('|'); return `<tr><td data-l="날짜">${v.date}</td><td data-l="공고">${esc(byId(pid).name)}</td><td data-l="기업">${esc(cById(cid).name)}</td></tr>`; }).join('')}</table>` : '<p class="meta">아직 없어요.</p>'}</div>`;
+      ${done.length ? `<div class="scroll-x"><table class="stack tbl"><tr><th class="no">번호</th><th>날짜</th><th>공고</th><th>기업</th></tr>${done.map(([k, v], i) => { const [pid, cid] = k.split('|'); return `<tr><td class="no" data-l="번호">${i + 1}</td><td data-l="날짜">${v.date}</td><td data-l="공고">${esc(byId(pid).name)}</td><td data-l="기업">${esc(cById(cid).name)}</td></tr>`; }).join('')}</table></div>` : '<p class="meta">아직 없어요.</p>'}</div>`;
     $('#bcopy').onclick = () => copy(briefText());
     $('#bprint').onclick = () => { try { print(); } catch (e) { toast('이 화면에서는 인쇄가 막혀 있어요. 복사를 이용해 주세요'); } };
     $$('[data-go]', el).forEach(x => x.onclick = e => { e.preventDefault(); openDetail(x.dataset.go); });
@@ -543,7 +666,9 @@
         else { const mx = CRIT.find(x => x[0] === k)[2]; f.scores[k] = el.value === '' ? '' : Math.max(0, Math.min(mx, +el.value)); }
       });
     };
-    const draw = () => {
+    const keyOf = el => !el ? null : el.dataset.fi !== undefined ? `[data-fi="${el.dataset.fi}"][data-f="${el.dataset.f}"]` : el.dataset.d ? `[data-d="${el.dataset.d}"]` : el.dataset.del ? `[data-del="${el.dataset.del}"]` : el.id ? '#' + el.id : null;
+    const draw = (focusSel) => { // 다시 그려도 Tab 위치(포커스)를 잃지 않게 기억했다가 되돌림
+      const keep = focusSel || (m.contains(document.activeElement) ? keyOf(document.activeElement) : null);
       const full = DOCS.every(d => docs.has(d)), scoreOpen = full && (skipDoc || dp);
       m.innerHTML = `<div style="max-width:720px"><div class="row sp"><h2>${esc(c.name)} 평가 입력</h2><button class="btn" id="mc">닫기</button></div>
         <p class="meta">${esc(p.name)}</p>
@@ -551,7 +676,7 @@
         <p>${full ? '<span class="good">적정성 검토 통과</span>' : '<span class="bad">필수 서류가 모두 체크돼야 다음 단계로 가요</span>'}</p>
         <h3>② 서류평가</h3>${!full ? '<p class="meta">서류를 먼저 완료해 주세요.</p>' : skipDoc ? '<p class="meta">신청 기업 수가 2배수 이내라 생략돼요.</p>' : `<label><input type="checkbox" id="dp" ${dp ? 'checked' : ''}> 서류평가 통과</label>`}
         <h3 style="margin-top:16px">③ 발표평가 평가표 <span class="meta" style="font-weight:400">(평가위원별 1장, 평균으로 순위를 매겨요)</span></h3>
-        ${scoreOpen ? forms.map((f, i) => `<div class="evalform"><div class="row sp"><b>평가표 ${i + 1} · 합계 ${formTotal(f)} / 100</b><button class="btn sm ghost" data-del="${i}">평가표 삭제</button></div>
+        ${scoreOpen ? forms.map((f, i) => `<div class="evalform"><div class="row sp"><b data-tot="${i}">평가표 ${i + 1} · 합계 ${formTotal(f)} / 100</b><button class="btn sm ghost" data-del="${i}">평가표 삭제</button></div>
           <div class="grid" style="grid-template-columns:1fr 1fr"><div><label>평가위원 (가명, 예: 위원A)</label><input type="text" data-fi="${i}" data-f="evaluator" value="${esc(f.evaluator)}" style="width:100%"></div>
           <div><label>서명 (가명 입력)</label><input type="text" data-fi="${i}" data-f="sign" value="${esc(f.sign)}" style="width:100%"></div></div>
           <div class="grid">${CRIT.map(([k, l, mx]) => `<div><label>${l} (0~${mx})</label><input type="number" class="score" min="0" max="${mx}" data-fi="${i}" data-f="${k}" value="${f.scores[k] ?? ''}" style="width:100%"></div>`).join('')}</div></div>`).join('') + '<button class="btn sm" id="addform">+ 평가표 추가</button>'
@@ -560,9 +685,13 @@
         <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn" id="mc2">취소</button><button class="btn pri" id="msave">저장</button></div></div>`;
       $$('[data-d]', m).forEach(i => i.onchange = () => { read(); i.checked ? docs.add(i.dataset.d) : docs.delete(i.dataset.d); draw(); });
       if ($('#dp', m)) $('#dp', m).onchange = e => { read(); dp = e.target.checked; draw(); };
-      $$('[data-fi]', m).forEach(i => i.onchange = () => { read(); draw(); });
+      $$('[data-fi]', m).forEach(i => {
+        const fix = () => { read(); const f = forms[+i.dataset.fi], t = $(`[data-tot="${i.dataset.fi}"]`, m); if (t) t.textContent = `평가표 ${+i.dataset.fi + 1} · 합계 ${formTotal(f)} / 100`; };
+        i.oninput = fix;
+        i.onchange = () => { fix(); const k = i.dataset.f; if (k !== 'evaluator' && k !== 'sign') i.value = forms[+i.dataset.fi].scores[k]; }; // 배점 넘는 점수는 최댓값으로 보여 줌
+      });
       $$('[data-del]', m).forEach(b => b.onclick = () => { read(); forms.splice(+b.dataset.del, 1); draw(); });
-      if ($('#addform', m)) $('#addform', m).onclick = () => { read(); forms.push(emptyForm()); draw(); };
+      if ($('#addform', m)) $('#addform', m).onclick = () => { read(); forms.push(emptyForm()); draw(`[data-fi="${forms.length - 1}"][data-f="evaluator"]`); };
       $('#mc2', m).onclick = () => { m.hidden = true; };
       $('#mc', m).onclick = () => { m.hidden = true; };
       $('#msave', m).onclick = async () => {
@@ -579,6 +708,8 @@
         console.log('[평가 저장]', { supabase: !!sb, 완성된평가표: complete.length, 삭제: removed.length, 결과: r.msg });
         m.hidden = true; render(); toast(c.name + ' 평가를 저장했어요' + (r.msg ? ' · ' + r.msg : ''));
       };
+      const back = keep && $(keep, m); // 기억한 칸으로 포커스 복원, 처음 열 때는 첫 칸
+      (back || $('input, button', m)).focus();
     };
     draw();
   }
@@ -614,6 +745,7 @@
       target: targets.join(', ') || '일반인', targets: targets.length ? targets : ['일반인'],
       start: dfmt(it.pbanc_rcpt_bgng_dt), end: dfmt(it.pbanc_rcpt_end_dt), org: it.pbanc_ntrp_nm || '-',
       keywords: [...new Set(name.split(/[\s·ㆍ,/()]+/).filter(w => w.length >= 2))].slice(0, 5), desc: String(it.pbanc_ctnt || '').replace(/\s+/g, ' ').slice(0, 90),
+      search: [it.pbanc_ctnt, it.aply_trgt_ctnt, it.prfn_matr].filter(Boolean).join(' ').replace(/\s+/g, ' ').slice(0, 2000), // 매칭용 본문
       url: /^https?:\/\//.test(it.detl_pg_url || '') ? it.detl_pg_url : '' // 공고 상세 링크 (http/https만 허용)
     };
   }
@@ -633,6 +765,15 @@
   // ---------- 모달 닫기 · 라우팅 ----------
   $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') $('#mc') && $('#mc').click(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#modal').hidden) $('#mc') && $('#mc').click(); });
+  document.addEventListener('keydown', e => { // 모달이 열려 있으면 Tab·Shift+Tab이 모달 안에서만 돌게 함
+    const m = $('#modal'); if (e.key !== 'Tab' || m.hidden) return;
+    const els = $$('input, button, select, textarea, a[href], [tabindex]:not([tabindex="-1"])', m).filter(el => !el.disabled && el.offsetParent !== null);
+    if (!els.length) return;
+    const first = els[0], last = els[els.length - 1], cur = document.activeElement;
+    if (!m.contains(cur)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && cur === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && cur === last) { e.preventDefault(); first.focus(); }
+  });
   const closeMenu = () => { $('#nav').classList.remove('open'); $('#burger').setAttribute('aria-expanded', 'false'); $('#burger').setAttribute('aria-label', '메뉴 열기'); };
   $('#burger').onclick = e => { e.stopPropagation(); const open = $('#nav').classList.toggle('open'); $('#burger').setAttribute('aria-expanded', open); $('#burger').setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기'); };
   document.addEventListener('click', e => { if (!e.target.closest('#nav')) closeMenu(); });
