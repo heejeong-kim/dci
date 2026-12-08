@@ -442,7 +442,7 @@
       <section class="box"><dl class="kv"><dt>지원 분야</dt><dd>${esc(p.field)}</dd><dt>지역 · 단계</dt><dd>${esc(p.region)} · ${esc(p.stage)} · 대상 ${esc(p.target)}</dd>
         <dt>접수 기간</dt><dd>${p.start} ~ ${p.end}</dd><dt>내부 준비 마감</dt><dd><b>${prepDeadline(p)}</b> <small class="meta">주말·공휴일 제외 3영업일 전</small></dd>
         <dt>키워드</dt><dd>${p.keywords.map(k => `<span class="tag">${esc(k)}</span>`).join(' ')}</dd><dt>지원 내용</dt><dd>${esc(p.desc)}</dd>${p.url ? `<dt>공고 원문</dt><dd><a href="${esc(p.url)}" target="_blank" rel="noopener">K-Startup에서 보기 ↗</a></dd>` : ''}</dl>
-        <div style="margin-top:16px"><button class="btn sm" id="ai">AI 초안: 공고 3줄 요약</button> <span class="meta">내 PC의 Ollama(${esc(CFG.OLLAMA_MODEL || 'gemma4:31b-cloud')})를 사용해요</span></div>
+        <div style="margin-top:16px"><button class="btn sm" id="ai">AI 초안: 공고 3줄 요약</button> <span class="meta">내 PC의 Ollama(${esc(CFG.OLLAMA_MODEL || 'gemma3:4b')})를 사용해요</span></div>
         <div id="aiBox"></div></section>
       <section class="box"><div class="row sp"><h2>모집공고·지원서류</h2><div class="row"><button class="btn sm pri" id="upBtn">실제 공고 파일 일괄 등록</button><button class="btn sm" id="dlAll">지원서류 전체 받기</button></div></div>
         <input type="file" id="upFiles" multiple accept=".pdf,.hwp,.hwpx,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip,.jpg,.jpeg,.png" hidden>

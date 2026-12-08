@@ -6,5 +6,5 @@ window.RADAR_CONFIG = {
   SUPABASE_ANON_KEY: '',    // Supabase publishable key (secret/service_role 키는 절대 넣지 않음)
   USE_API: false,           // true면 server.js의 /api/programs로 K-Startup 실제 공고를 받아 옴
   OLLAMA_URL: 'http://localhost:11434/api/chat', // 내 PC의 Ollama 주소
-  OLLAMA_MODEL: 'gemma4:31b-cloud'
+  OLLAMA_MODEL: 'gemma3:4b'
 };
