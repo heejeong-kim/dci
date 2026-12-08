@@ -506,7 +506,7 @@
       if (!r.ok) throw new Error(r.status);
       const j = await r.json(); draftText = (j.message && j.message.content || '').trim();
       if (!draftText) throw new Error('빈 응답'); showDraft(p);
-    } catch (e) { box.innerHTML = '<p class="bad">Ollama가 꺼져 있거나 브라우저가 막고 있어요. Ollama를 켜고, 레이더를 서버 주소(예: http://localhost:3000)로 열었는지 확인해 주세요.</p>'; }
+    } catch (e) { box.innerHTML = '<p class="bad">Ollama가 꺼져 있거나 브라우저가 막고 있어요. Ollama를 켜고, 레이더를 서버 주소(예: http://localhost:8000)로 열었는지 확인해 주세요.</p>'; }
   }
   function showDraft(p) {
     $('#aiBox').innerHTML = `<div class="draft"><b>AI 초안</b> <span class="meta">— 내용을 확인한 뒤 써 주세요</span><textarea id="draft" style="min-height:90px;margin-top:8px">${esc(draftText)}</textarea>
