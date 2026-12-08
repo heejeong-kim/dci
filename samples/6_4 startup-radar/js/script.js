@@ -476,7 +476,9 @@
   const formDone = f => f.evaluator.trim() && CRIT.every(([k]) => f.scores[k] !== undefined && f.scores[k] !== '');
   function appState(pid) {
     const a = S.apps[pid] = S.apps[pid] || { recruit: 3, docs: {}, dpass: {}, evals: {} };
+    a.docs = a.docs || {}; a.dpass = a.dpass || {}; a.recruit = +a.recruit || 3; // 이전 저장값이 비어 있거나 모양이 달라도 멈추지 않게 보정
     if (!a.evals) { a.evals = {}; Object.entries(a.scores || {}).forEach(([cid, sc]) => { a.evals[cid] = [{ evaluator: '위원A', sign: '', scores: sc }]; }); delete a.scores; }
+    Object.keys(a.evals).forEach(cid => { a.evals[cid] = (Array.isArray(a.evals[cid]) ? a.evals[cid] : []).filter(f => f && typeof f === 'object').map(f => ({ evaluator: String(f.evaluator || ''), sign: String(f.sign || ''), scores: f.scores && typeof f.scores === 'object' ? f.scores : {} })); });
     return a;
   }
   function applicants(p) {
@@ -613,7 +615,7 @@
   function render() {
     const v = S.view === 'detail' ? 'radar' : S.view;
     $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
-    ({ radar: viewRadar, detail: viewDetail, status: viewStatus, apply: viewApply, history: viewHistory })[S.view]();
+    ({ radar: viewRadar, detail: viewDetail, status: viewStatus, apply: viewApply, history: viewHistory }[S.view] || (() => { S.view = 'radar'; viewRadar(); }))(); // 다른 샘플에서 저장된 알 수 없는 화면 이름이면 레이더로
     renderBar(); syncPill(); favCount();
   }
   let lastFav = -1;

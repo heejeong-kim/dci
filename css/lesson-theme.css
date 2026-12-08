@@ -1744,3 +1744,8 @@
 .hero-tags li { display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border-radius: 999px; background: rgba(201,130,105,.14); color: var(--accent-dark, #a9654e); font: 700 14px/1 var(--f-head); }
 .hero-tags li::before { content: "#"; margin-right: 4px; opacity: .6; }
 @media (max-width: 600px) { .hero-tags li { height: 30px; padding: 0 12px; font-size: 13px; } }
+
+/* 꼭 확인: 붉은 아웃라인 강조 박스 */
+.lesson-page .callout.alert { margin: 14px 0; padding: 16px 20px; border: 2px solid #d4372c; border-radius: 12px; background: #fff6f5; color: var(--ink); }
+.lesson-page .callout.alert > b:first-child { display: inline-block; margin-right: 8px; padding: 2px 10px; border-radius: 999px; background: #d4372c; color: #fff; font-size: 13px; }
+.lesson-page .callout.alert ul.checks { margin: 10px 0 0; }
