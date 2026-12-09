@@ -30,7 +30,8 @@ _backup/                 날짜별 백업 + README.md 변경 이력(로컬에만
 - 교안 구성·기능이 바뀌면 `PRD.md`를 함께 최신화하고, 규칙이 바뀌면 이 파일을 최신화함
 - 백업: 그날 첫 수정 전에 `_backup/YYYY-MM-DD/`에 한 번만 백업함
 - 변경 이력: 커밋마다 `_backup/README.md` 커밋 표 맨 위에 한 줄(시각 · 커밋 · 내용) 추가하고 "커밋 N건" 숫자를 올림
-- 배포: GitHub `heejeong-kim/dci` 저장소 루트(https://heejeong-kim.github.io/dci/)와 로컬 `03 webview` 폴더를 항상 같은 내용으로 맞춤, `_backup/`·`.DS_Store`·`.env`는 올리지 않음
+- 배포: GitHub `heejeong-kim/dci` 저장소 루트(https://heejeong-kim.github.io/dci/)와 로컬 `03 webview` 폴더를 항상 같은 내용으로 맞춤, `_backup/`·`_tools/`·`.DS_Store`·`.env`는 올리지 않음
+- 교안 1~7교시(`pages/lesson-01~07.html`)는 GitHub에만 비밀번호로 잠가(암호화) 올리고 로컬 원본은 그대로 둠. 올릴 때 `node _tools/lock-lessons.mjs <저장소 클론>/pages`로 잠근 파일을 만들어 복사함. 비밀번호는 로컬 `_tools/.lock-pass`에만 있고(`_tools/`는 깃허브에 올리지 않음) 문서·코드·페이지에는 쓰지 않음
 - 커밋·푸시는 수정할 때마다 로컬과 깃허브에 함께 함(2026-12-07 강사 지시). 단 `samples/` 변경은 올리기 전에 강사에게 확인함
 - 끝나면 바뀐 파일과 확인 방법을 짧게 알려 줌
 
