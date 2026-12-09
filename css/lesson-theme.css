@@ -1757,3 +1757,4 @@
 .lesson-page .case-carousel { cursor: grab; }
 .lesson-page .case-carousel.is-dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; user-select: none; }
 .lesson-page .callout.alert p.alert-note { margin: 8px 0 0; font-size: 13.5px; line-height: 1.65; }
+.lesson-page .callout.alert p.alert-box { margin-top: 12px; padding: 10px 14px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; font-size: 14.5px; font-weight: 600; }
