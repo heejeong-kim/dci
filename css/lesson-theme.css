@@ -1756,3 +1756,4 @@
 .lesson-page .kcard.kcard-req { border: 2px solid #d98a1f; background: #fff7e8; }
 .lesson-page .case-carousel { cursor: grab; }
 .lesson-page .case-carousel.is-dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; user-select: none; }
+.lesson-page .callout.alert p.alert-note { margin: 8px 0 0; font-size: 13.5px; line-height: 1.65; }
